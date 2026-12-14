@@ -88,10 +88,10 @@ export default function KurikulumDashboardPage() {
   if (loading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-44 rounded-2xl bg-slate-200"></div>
+        <div className="h-44 rounded-2xl bg-line"></div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[...Array(8)].map((_, i) => (
-            <div key={i} className="h-28 rounded-xl bg-slate-200"></div>
+            <div key={i} className="h-28 rounded-xl bg-line"></div>
           ))}
         </div>
       </div>
@@ -100,50 +100,50 @@ export default function KurikulumDashboardPage() {
 
   const s = data?.statistik || {};
   const statsList = [
-    { type: "guru", label: "Guru Pengajar", val: s.total_guru || 0, icon: "👨‍🏫", bg: "hover:border-blue-300 group-hover:bg-blue-50/50", actionText: "Lihat detail guru" },
-    { type: "siswa", label: "Siswa Aktif", val: s.total_siswa || 0, icon: "👩‍🎓", bg: "hover:border-indigo-300 group-hover:bg-indigo-50/50", actionText: "Distribusi jurusan" },
-    { type: "kelas", label: "Rombel Kelas", val: s.total_kelas || 0, icon: "🏫", bg: "hover:border-sky-300 group-hover:bg-sky-50/50", actionText: "Ke Data Akademik →" },
-    { type: "jurusan", label: "Konsentrasi Jurusan", val: s.total_jurusan || 0, icon: "⚙️", bg: "hover:border-teal-300 group-hover:bg-teal-50/50", actionText: "Kelola rombel →" },
-    { type: "mapel", label: "Mata Pelajaran", val: s.total_mapel || 0, icon: "📚", bg: "hover:border-emerald-300 group-hover:bg-emerald-50/50", actionText: "Alokasi pengampu →" },
-    { type: "materi", label: "Materi Ajar Terbit", val: s.total_materi || 0, icon: "📖", bg: "hover:border-amber-300 group-hover:bg-amber-50/50", actionText: "Pantau materi →" },
-    { type: "tugas", label: "Tugas Pembelajaran", val: s.total_tugas || 0, icon: "📝", bg: "hover:border-orange-300 group-hover:bg-orange-50/50", actionText: "Pantau tugas →" },
-    { type: "evaluasi", label: "Kuis & Ujian Aktif", val: (s.total_kuis || 0) + (s.total_ujian || 0), icon: "🎯", bg: "hover:border-violet-300 group-hover:bg-violet-50/50", actionText: "Pantau evaluasi →" },
+    { type: "guru", label: "Guru Pengajar", val: s.total_guru || 0, icon: "👨‍🏫", bg: "hover:border-primary-border group-hover:bg-primary-soft/50", actionText: "Lihat detail guru" },
+    { type: "siswa", label: "Siswa Aktif", val: s.total_siswa || 0, icon: "👩‍🎓", bg: "hover:border-accent-indigo-border group-hover:bg-accent-indigo-soft/50", actionText: "Distribusi jurusan" },
+    { type: "kelas", label: "Rombel Kelas", val: s.total_kelas || 0, icon: "🏫", bg: "hover:border-info-border group-hover:bg-info-soft/50", actionText: "Ke Data Akademik →" },
+    { type: "jurusan", label: "Konsentrasi Jurusan", val: s.total_jurusan || 0, icon: "⚙️", bg: "hover:border-accent-teal-border group-hover:bg-accent-teal-soft/50", actionText: "Kelola rombel →" },
+    { type: "mapel", label: "Mata Pelajaran", val: s.total_mapel || 0, icon: "📚", bg: "hover:border-success-border group-hover:bg-success-soft/50", actionText: "Alokasi pengampu →" },
+    { type: "materi", label: "Materi Ajar Terbit", val: s.total_materi || 0, icon: "📖", bg: "hover:border-warning-border group-hover:bg-warning-soft/50", actionText: "Pantau materi →" },
+    { type: "tugas", label: "Tugas Pembelajaran", val: s.total_tugas || 0, icon: "📝", bg: "hover:border-warning-border group-hover:bg-warning-soft/50", actionText: "Pantau tugas →" },
+    { type: "evaluasi", label: "Kuis & Ujian Aktif", val: (s.total_kuis || 0) + (s.total_ujian || 0), icon: "🎯", bg: "hover:border-accent-purple-border group-hover:bg-accent-purple-soft/50", actionText: "Pantau evaluasi →" },
   ];
 
   return (
     <div className="mx-auto max-w-7xl space-y-7">
       {/* Hero Welcome Banner */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#003399] via-[#1048b3] to-[#1e3a8a] p-8 text-white shadow-md">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary via-primary-hover to-primary-soft-strong p-8 text-on-primary shadow-md">
         <div className="relative z-10 max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-on-primary/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
             🎓 Pusat Monitoring & Evaluasi Akademik
           </span>
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight">
             Portal Kurikulum Edu Class
           </h1>
-          <p className="mt-2 text-sm text-blue-100 leading-relaxed">
+          <p className="mt-2 text-sm text-on-primary-muted leading-relaxed">
             Kelola penugasan guru pengampu, penetapan wali kelas, serta pantau keterlaksanaan modul belajar dan rekap nilai siswa secara interaktif.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/kurikulum/pengampu"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#003399] shadow-sm transition hover:bg-blue-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-surface px-4 py-2.5 text-xs font-bold text-primary-text shadow-sm transition hover:bg-primary-soft"
             >
               📚 Atur Alokasi Guru Pengampu
             </Link>
             <Link
               href="/kurikulum/akademik"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-xl border border-on-primary/30 bg-on-primary/10 px-4 py-2.5 text-xs font-semibold text-on-primary backdrop-blur-sm transition hover:bg-on-primary/20"
             >
               🏫 Kelola Wali Kelas Rombel
             </Link>
           </div>
         </div>
-        <div className="absolute -right-8 -bottom-10 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div>
+        <div className="absolute -right-8 -bottom-10 h-64 w-64 rounded-full bg-on-primary/10 blur-2xl"></div>
       </section>
 
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="rounded-xl border border-danger-border bg-danger-soft p-4 text-sm text-danger-strong">
           {error}
         </div>
       )}
@@ -152,24 +152,24 @@ export default function KurikulumDashboardPage() {
       <section>
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 className="text-base font-bold text-slate-800">Cardbox Statistik Akademik</h2>
-            <p className="text-xs text-slate-400">Klik setiap kartu untuk berinteraksi dan melihat rincian datanya</p>
+            <h2 className="text-base font-bold text-ink">Cardbox Statistik Akademik</h2>
+            <p className="text-xs text-ink-subtle">Klik setiap kartu untuk berinteraksi dan melihat rincian datanya</p>
           </div>
-          <span className="text-xs text-slate-400 font-medium">Tahun Ajaran 2025/2026 Ganjil</span>
+          <span className="text-xs text-ink-subtle font-medium">Tahun Ajaran 2025/2026 Ganjil</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {statsList.map((st, idx) => (
             <div
               key={idx}
               onClick={() => handleCardClick(st.type)}
-              className="group cursor-pointer rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-1 hover:shadow-md hover:border-[#003399]/40 active:scale-[0.98]"
+              className="group cursor-pointer rounded-2xl border border-line bg-surface p-5 shadow-xs transition duration-200 hover:-translate-y-1 hover:shadow-md hover:border-primary/40 active:scale-[0.98]"
             >
               <div className="flex items-center justify-between">
                 <span className="text-2xl transition group-hover:scale-110">{st.icon}</span>
-                <span className="text-2xl font-black text-slate-800">{st.val}</span>
+                <span className="text-2xl font-black text-ink">{st.val}</span>
               </div>
-              <p className="mt-3 text-xs font-bold text-slate-700">{st.label}</p>
-              <div className="mt-2 flex items-center justify-between text-[11px] font-semibold text-[#003399]">
+              <p className="mt-3 text-xs font-bold text-ink-body">{st.label}</p>
+              <div className="mt-2 flex items-center justify-between text-[11px] font-semibold text-primary-text">
                 <span>{st.actionText}</span>
                 <span className="transition group-hover:translate-x-1">→</span>
               </div>
@@ -181,15 +181,15 @@ export default function KurikulumDashboardPage() {
       {/* Grid 2 Kolom: Distribusi Jurusan & Aktivitas Terkini */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Distribusi Jurusan & Rombel */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div className="rounded-2xl border border-line bg-surface p-6 shadow-xs">
+          <div className="flex items-center justify-between border-b border-line-subtle pb-4">
             <div>
-              <h3 className="font-bold text-slate-800 text-sm">Distribusi Rombel & Siswa per Jurusan</h3>
-              <p className="text-xs text-slate-400 mt-0.5">Struktur konsentrasi keahlian terdaftar</p>
+              <h3 className="font-bold text-ink text-sm">Distribusi Rombel & Siswa per Jurusan</h3>
+              <p className="text-xs text-ink-subtle mt-0.5">Struktur konsentrasi keahlian terdaftar</p>
             </div>
             <Link
               href="/kurikulum/akademik"
-              className="text-xs font-bold text-[#003399] hover:underline"
+              className="text-xs font-bold text-primary-text hover:underline"
             >
               Lihat Detail →
             </Link>
@@ -200,40 +200,40 @@ export default function KurikulumDashboardPage() {
               data.jurusan_stats.map((js: any) => (
                 <div
                   key={js.kode_jurusan}
-                  className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/60 p-4 transition hover:bg-slate-50"
+                  className="flex items-center justify-between rounded-xl border border-line-subtle bg-app/60 p-4 transition hover:bg-app"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#003399]/10 text-xs font-black text-[#003399]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-xs font-black text-primary-text">
                       {js.kode_jurusan}
                     </span>
                     <div>
-                      <h4 className="text-xs font-bold text-slate-800">{js.nama_jurusan}</h4>
-                      <p className="text-[11px] text-slate-400 mt-0.5">{js.total_kelas} Rombel Kelas</p>
+                      <h4 className="text-xs font-bold text-ink">{js.nama_jurusan}</h4>
+                      <p className="text-[11px] text-ink-subtle mt-0.5">{js.total_kelas} Rombel Kelas</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="inline-block rounded-full bg-blue-100/80 px-2.5 py-1 text-xs font-bold text-[#003399]">
+                    <span className="inline-block rounded-full bg-on-primary-muted/80 px-2.5 py-1 text-xs font-bold text-primary-text">
                       {js.total_siswa} Siswa
                     </span>
                   </div>
                 </div>
               ))
             ) : (
-              <p className="text-center py-6 text-xs text-slate-400">Belum ada data jurusan.</p>
+              <p className="text-center py-6 text-xs text-ink-subtle">Belum ada data jurusan.</p>
             )}
           </div>
         </div>
 
         {/* Aktivitas Pembelajaran Terkini */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div className="rounded-2xl border border-line bg-surface p-6 shadow-xs">
+          <div className="flex items-center justify-between border-b border-line-subtle pb-4">
             <div>
-              <h3 className="font-bold text-slate-800 text-sm">Aktivitas Pembelajaran Terkini</h3>
-              <p className="text-xs text-slate-400 mt-0.5">Materi & tugas yang baru dipublikasikan guru</p>
+              <h3 className="font-bold text-ink text-sm">Aktivitas Pembelajaran Terkini</h3>
+              <p className="text-xs text-ink-subtle mt-0.5">Materi & tugas yang baru dipublikasikan guru</p>
             </div>
             <Link
               href="/kurikulum/monitoring"
-              className="text-xs font-bold text-[#003399] hover:underline"
+              className="text-xs font-bold text-primary-text hover:underline"
             >
               Semua Aktivitas →
             </Link>
@@ -244,30 +244,30 @@ export default function KurikulumDashboardPage() {
               data.aktivitas.map((act: any, idx: number) => (
                 <div
                   key={idx}
-                  className="flex items-start justify-between rounded-xl border border-slate-100 p-3.5 transition hover:bg-slate-50/80"
+                  className="flex items-start justify-between rounded-xl border border-line-subtle p-3.5 transition hover:bg-app/80"
                 >
                   <div className="flex items-start gap-3">
                     <span
                       className={`mt-0.5 inline-block rounded-md px-2 py-0.5 text-[10px] font-bold uppercase ${
                         act.tipe === "Materi"
-                          ? "bg-amber-100 text-amber-800"
-                          : "bg-blue-100 text-blue-800"
+                          ? "bg-warning-soft-strong text-warning-strong"
+                          : "bg-on-primary-muted text-primary-text"
                       }`}
                     >
                       {act.tipe}
                     </span>
                     <div>
-                      <h4 className="text-xs font-bold text-slate-800 leading-snug">{act.judul}</h4>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
-                        {act.guru} • <span className="font-medium text-slate-700">{act.mapel}</span> ({act.kelas})
+                      <h4 className="text-xs font-bold text-ink leading-snug">{act.judul}</h4>
+                      <p className="text-[11px] text-ink-muted mt-0.5">
+                        {act.guru} • <span className="font-medium text-ink-body">{act.mapel}</span> ({act.kelas})
                       </p>
                     </div>
                   </div>
-                  <span className="shrink-0 text-[10px] text-slate-400 font-medium">{act.created_at}</span>
+                  <span className="shrink-0 text-[10px] text-ink-subtle font-medium">{act.created_at}</span>
                 </div>
               ))
             ) : (
-              <p className="text-center py-6 text-xs text-slate-400">Belum ada aktivitas pembelajaran tercatat.</p>
+              <p className="text-center py-6 text-xs text-ink-subtle">Belum ada aktivitas pembelajaran tercatat.</p>
             )}
           </div>
         </div>
@@ -275,16 +275,16 @@ export default function KurikulumDashboardPage() {
 
       {/* MODAL INTERAKTIF CARDBOX: DETAIL GURU PENGAJAR */}
       {activeModal === "guru" && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl animate-in fade-in duration-200">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay/50 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-xl rounded-2xl bg-surface p-6 shadow-2xl animate-in fade-in duration-200">
+            <div className="flex items-center justify-between border-b border-line-subtle pb-3">
               <div className="flex items-center gap-2">
                 <span className="text-xl">👨‍🏫</span>
-                <h3 className="text-base font-bold text-slate-800">Daftar Guru Pengajar Aktif</h3>
+                <h3 className="text-base font-bold text-ink">Daftar Guru Pengajar Aktif</h3>
               </div>
               <button
                 onClick={() => setActiveModal(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="rounded-lg p-1 text-ink-subtle hover:bg-surface-muted hover:text-ink-secondary"
               >
                 ✕
               </button>
@@ -292,34 +292,34 @@ export default function KurikulumDashboardPage() {
 
             <div className="mt-4 max-h-80 overflow-y-auto space-y-2">
               {modalLoading ? (
-                <p className="py-6 text-center text-xs text-slate-400">Memuat data guru...</p>
+                <p className="py-6 text-center text-xs text-ink-subtle">Memuat data guru...</p>
               ) : modalDetailData && modalDetailData.length > 0 ? (
                 modalDetailData.map((g: any) => (
-                  <div key={g.id} className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/50 p-3">
+                  <div key={g.id} className="flex items-center justify-between rounded-xl border border-line-subtle bg-app/50 p-3">
                     <div>
-                      <p className="text-xs font-bold text-slate-800">{g.nama}</p>
-                      <p className="text-[11px] text-slate-400">NIP: {g.info || "-"}</p>
+                      <p className="text-xs font-bold text-ink">{g.nama}</p>
+                      <p className="text-[11px] text-ink-subtle">NIP: {g.info || "-"}</p>
                     </div>
-                    <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                    <span className="rounded-full bg-success-soft px-2.5 py-0.5 text-[10px] font-bold text-success">
                       Aktif Mengajar
                     </span>
                   </div>
                 ))
               ) : (
-                <p className="py-6 text-center text-xs text-slate-400">Tidak ada data guru.</p>
+                <p className="py-6 text-center text-xs text-ink-subtle">Tidak ada data guru.</p>
               )}
             </div>
 
-            <div className="mt-5 flex justify-end gap-2 border-t border-slate-100 pt-3">
+            <div className="mt-5 flex justify-end gap-2 border-t border-line-subtle pt-3">
               <button
                 onClick={() => setActiveModal(null)}
-                className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                className="rounded-xl border border-line px-4 py-2 text-xs font-semibold text-ink-secondary hover:bg-app"
               >
                 Tutup
               </button>
               <Link
                 href="/kurikulum/pengampu"
-                className="rounded-xl bg-[#003399] px-4 py-2 text-xs font-bold text-white hover:bg-blue-800"
+                className="rounded-xl bg-primary px-4 py-2 text-xs font-bold text-on-primary hover:bg-primary-hover"
               >
                 Atur Alokasi Guru →
               </Link>
@@ -330,16 +330,16 @@ export default function KurikulumDashboardPage() {
 
       {/* MODAL INTERAKTIF CARDBOX: DISTRIBUSI SISWA PER JURUSAN */}
       {activeModal === "siswa" && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl animate-in fade-in duration-200">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay/50 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-lg rounded-2xl bg-surface p-6 shadow-2xl animate-in fade-in duration-200">
+            <div className="flex items-center justify-between border-b border-line-subtle pb-3">
               <div className="flex items-center gap-2">
                 <span className="text-xl">👩‍🎓</span>
-                <h3 className="text-base font-bold text-slate-800">Distribusi Siswa per Konsentrasi</h3>
+                <h3 className="text-base font-bold text-ink">Distribusi Siswa per Konsentrasi</h3>
               </div>
               <button
                 onClick={() => setActiveModal(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="rounded-lg p-1 text-ink-subtle hover:bg-surface-muted hover:text-ink-secondary"
               >
                 ✕
               </button>
@@ -347,26 +347,26 @@ export default function KurikulumDashboardPage() {
 
             <div className="mt-4 space-y-3">
               {data?.jurusan_stats?.map((js: any) => (
-                <div key={js.kode_jurusan} className="flex items-center justify-between rounded-xl border border-slate-100 p-3">
+                <div key={js.kode_jurusan} className="flex items-center justify-between rounded-xl border border-line-subtle p-3">
                   <div>
-                    <p className="text-xs font-bold text-slate-800">{js.nama_jurusan} ({js.kode_jurusan})</p>
-                    <p className="text-[11px] text-slate-400">{js.total_kelas} Rombel Kelas</p>
+                    <p className="text-xs font-bold text-ink">{js.nama_jurusan} ({js.kode_jurusan})</p>
+                    <p className="text-[11px] text-ink-subtle">{js.total_kelas} Rombel Kelas</p>
                   </div>
-                  <span className="font-black text-[#003399] text-sm">{js.total_siswa} Siswa</span>
+                  <span className="font-black text-primary-text text-sm">{js.total_siswa} Siswa</span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-5 flex justify-end gap-2 border-t border-slate-100 pt-3">
+            <div className="mt-5 flex justify-end gap-2 border-t border-line-subtle pt-3">
               <button
                 onClick={() => setActiveModal(null)}
-                className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                className="rounded-xl border border-line px-4 py-2 text-xs font-semibold text-ink-secondary hover:bg-app"
               >
                 Tutup
               </button>
               <Link
                 href="/kurikulum/akademik"
-                className="rounded-xl bg-[#003399] px-4 py-2 text-xs font-bold text-white hover:bg-blue-800"
+                className="rounded-xl bg-primary px-4 py-2 text-xs font-bold text-on-primary hover:bg-primary-hover"
               >
                 Lihat Data Rombel Lengkap →
               </Link>

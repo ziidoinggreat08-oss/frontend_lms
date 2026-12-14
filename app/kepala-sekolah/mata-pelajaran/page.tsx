@@ -121,16 +121,16 @@ export default function KepalaSekolahMapelPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface p-6 rounded-3xl border border-line/80 shadow-xs">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[11px] font-bold text-[#003399] mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-soft text-[11px] font-bold text-primary-text mb-2">
             <span>📖</span>
             <span>Kurikulum & Bahan Kajian (Read-Only)</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-black text-ink tracking-tight">
             Data Mata Pelajaran
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-ink-muted mt-1">
             Daftar seluruh kurikulum mata pelajaran umum dan kejuruan vokasi di SMK Citra Negara.
           </p>
         </div>
@@ -138,14 +138,14 @@ export default function KepalaSekolahMapelPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50 transition shadow-2xs"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-line bg-surface text-ink-body text-xs font-bold hover:bg-app transition shadow-2xs"
           >
             <span>🖨️</span>
             <span>Cetak Rekap Mapel</span>
           </button>
           <button
             onClick={fetchMapel}
-            className="p-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition"
+            className="p-2.5 rounded-xl border border-line bg-surface text-ink-secondary hover:bg-app transition"
             title="Refresh Data"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -156,10 +156,10 @@ export default function KepalaSekolahMapelPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
+      <div className="bg-surface p-5 rounded-3xl border border-line/80 shadow-xs space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="sm:col-span-2 relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-ink-subtle">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
@@ -169,7 +169,7 @@ export default function KepalaSekolahMapelPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari kode mapel, nama mata pelajaran, atau guru..."
-              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#003399] transition"
+              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-line bg-app text-xs text-ink placeholder:text-ink-subtle focus:bg-surface focus:outline-none focus:border-primary transition"
             />
           </div>
 
@@ -177,7 +177,7 @@ export default function KepalaSekolahMapelPage() {
             <select
               value={kelompokFilter}
               onChange={(e) => setKelompokFilter(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-700 focus:bg-white focus:outline-none focus:border-[#003399] transition"
+              className="w-full px-3 py-2.5 rounded-xl border border-line bg-app text-xs text-ink-body focus:bg-surface focus:outline-none focus:border-primary transition"
             >
               <option value="all">Semua Kelompok Mapel</option>
               <option value="umum">Muatan Umum (Normatif/Adaptif)</option>
@@ -186,12 +186,12 @@ export default function KepalaSekolahMapelPage() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
+        <div className="flex items-center justify-between text-xs text-ink-muted pt-1">
           <span>Menampilkan <b>{filteredList.length}</b> dari {mapelList.length} mata pelajaran</span>
           {(search || kelompokFilter !== "all") && (
             <button
               onClick={() => { setSearch(""); setKelompokFilter("all"); }}
-              className="text-[#003399] font-bold hover:underline"
+              className="text-primary-text font-bold hover:underline"
             >
               Reset Filter
             </button>
@@ -200,21 +200,21 @@ export default function KepalaSekolahMapelPage() {
       </div>
 
       {/* Table Card */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-surface rounded-3xl border border-line/80 shadow-xs overflow-hidden">
         {loading ? (
-          <div className="py-20 text-center text-slate-400 text-xs">
-            <div className="w-8 h-8 border-3 border-[#003399] border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+          <div className="py-20 text-center text-ink-subtle text-xs">
+            <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
             Memuat data mata pelajaran...
           </div>
         ) : filteredList.length === 0 ? (
-          <div className="py-16 text-center text-slate-400 text-xs">
+          <div className="py-16 text-center text-ink-subtle text-xs">
             Tidak ada mata pelajaran yang cocok.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/70 text-slate-500 font-bold uppercase text-[10px] tracking-wider">
+                <tr className="border-b border-line bg-app/70 text-ink-muted font-bold uppercase text-[10px] tracking-wider">
                   <th className="py-3.5 px-4 w-12 text-center">No</th>
                   <th className="py-3.5 px-4">Kode Mapel</th>
                   <th className="py-3.5 px-4">Nama Mata Pelajaran</th>
@@ -224,34 +224,34 @@ export default function KepalaSekolahMapelPage() {
                   <th className="py-3.5 px-4 text-center">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line-subtle">
                 {filteredList.map((mapel, idx) => (
-                  <tr key={mapel.id} className="hover:bg-slate-50/80 transition">
-                    <td className="py-3 px-4 text-center text-slate-400 font-medium">{idx + 1}</td>
-                    <td className="py-3 px-4 font-mono font-bold text-[#003399]">{mapel.kode_mapel}</td>
+                  <tr key={mapel.id} className="hover:bg-app/80 transition">
+                    <td className="py-3 px-4 text-center text-ink-subtle font-medium">{idx + 1}</td>
+                    <td className="py-3 px-4 font-mono font-bold text-primary-text">{mapel.kode_mapel}</td>
                     <td className="py-3 px-4">
-                      <p className="font-bold text-slate-800">{mapel.nama_mapel}</p>
-                      <p className="text-[10px] text-slate-400 max-w-sm truncate mt-0.5">{mapel.deskripsi}</p>
+                      <p className="font-bold text-ink">{mapel.nama_mapel}</p>
+                      <p className="text-[10px] text-ink-subtle max-w-sm truncate mt-0.5">{mapel.deskripsi}</p>
                     </td>
                     <td className="py-3 px-4">
                       <span className={`px-2 py-0.5 rounded-md font-bold text-[10px] uppercase ${
                         mapel.kelompok === "kejuruan"
-                          ? "bg-purple-50 text-purple-700 border border-purple-200"
-                          : "bg-blue-50 text-[#003399] border border-blue-200"
+                          ? "bg-accent-purple-soft text-accent-purple border border-accent-purple-border"
+                          : "bg-primary-soft text-primary-text border border-primary-border"
                       }`}>
                         {mapel.kelompok}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-slate-700 font-medium">
+                    <td className="py-3 px-4 text-ink-body font-medium">
                       {mapel.guru_pengampu || "Tim Pengajar Kurikulum"}
                     </td>
-                    <td className="py-3 px-4 text-slate-600 text-[11px]">
+                    <td className="py-3 px-4 text-ink-secondary text-[11px]">
                       {mapel.target_kelas || "Rombel Terkait"}
                     </td>
                     <td className="py-3 px-4 text-center">
                       <button
                         onClick={() => setSelectedMapel(mapel)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-[#003399] text-slate-700 hover:text-white font-bold text-[11px] transition"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-muted hover:bg-primary text-ink-body hover:text-on-primary font-bold text-[11px] transition"
                       >
                         <span>👁️</span>
                         <span>Detail</span>
@@ -267,44 +267,44 @@ export default function KepalaSekolahMapelPage() {
 
       {/* ================= MODAL DETAIL MAPEL ================= */}
       {selectedMapel && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl border border-slate-200 max-w-md w-full p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay/50 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-surface rounded-3xl border border-line max-w-md w-full p-6 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-line-subtle">
               <div>
-                <span className="font-mono font-bold text-[#003399] bg-blue-50 px-2 py-0.5 rounded-md text-xs">
+                <span className="font-mono font-bold text-primary-text bg-primary-soft px-2 py-0.5 rounded-md text-xs">
                   {selectedMapel.kode_mapel}
                 </span>
-                <h3 className="text-base font-extrabold text-slate-800 mt-1">
+                <h3 className="text-base font-extrabold text-ink mt-1">
                   {selectedMapel.nama_mapel}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedMapel(null)}
-                className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center transition"
+                className="w-8 h-8 rounded-full bg-surface-muted text-ink-muted hover:bg-line flex items-center justify-center transition"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3.5 rounded-2xl bg-slate-50 space-y-2">
+              <div className="p-3.5 rounded-2xl bg-app space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Kelompok Kurikulum:</span>
-                  <span className="font-bold text-slate-800 uppercase">{selectedMapel.kelompok}</span>
+                  <span className="text-ink-subtle">Kelompok Kurikulum:</span>
+                  <span className="font-bold text-ink uppercase">{selectedMapel.kelompok}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Guru Pengampu:</span>
-                  <span className="font-bold text-[#003399]">{selectedMapel.guru_pengampu || "Budi Santoso, S.Kom."}</span>
+                  <span className="text-ink-subtle">Guru Pengampu:</span>
+                  <span className="font-bold text-primary-text">{selectedMapel.guru_pengampu || "Budi Santoso, S.Kom."}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Distribusi Kelas:</span>
-                  <span className="font-medium text-slate-700">{selectedMapel.target_kelas || "Rombel Terkait"}</span>
+                  <span className="text-ink-subtle">Distribusi Kelas:</span>
+                  <span className="font-medium text-ink-body">{selectedMapel.target_kelas || "Rombel Terkait"}</span>
                 </div>
               </div>
 
               <div>
-                <p className="font-bold text-slate-700 mb-1">Deskripsi Silabus & Capaian Pembelajaran:</p>
-                <p className="p-3 rounded-2xl bg-slate-50 border border-slate-100 text-slate-600 leading-relaxed">
+                <p className="font-bold text-ink-body mb-1">Deskripsi Silabus & Capaian Pembelajaran:</p>
+                <p className="p-3 rounded-2xl bg-app border border-line-subtle text-ink-secondary leading-relaxed">
                   {selectedMapel.deskripsi || "Mata pelajaran ini disusun sesuai panduan kurikulum nasional dan vokasi industri."}
                 </p>
               </div>
@@ -312,7 +312,7 @@ export default function KepalaSekolahMapelPage() {
 
             <button
               onClick={() => setSelectedMapel(null)}
-              className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
+              className="w-full py-2.5 px-4 rounded-xl bg-surface-muted hover:bg-line text-ink-body text-xs font-bold transition"
             >
               Tutup Pratinjau
             </button>

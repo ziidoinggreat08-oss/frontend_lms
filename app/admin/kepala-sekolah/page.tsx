@@ -129,30 +129,30 @@ export default function KepalaSekolahPage() {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm p-6 max-w-6xl mx-auto mt-6 text-slate-800 border border-slate-100">
+    <div className="bg-surface rounded-xl shadow-sm p-6 max-w-6xl mx-auto mt-6 text-ink border border-line-subtle">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-[#1d3557]">Manajemen Kepala Sekolah</h1>
-          <p className="text-xs text-slate-500 mt-1">Kelola data pimpinan sekolah dan akun akses sistem</p>
+          <h1 className="text-2xl font-bold text-ink-strong">Manajemen Kepala Sekolah</h1>
+          <p className="text-xs text-ink-muted mt-1">Kelola data pimpinan sekolah dan akun akses sistem</p>
         </div>
         <button
           onClick={openCreate}
-          className="bg-[#003399] hover:bg-blue-800 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm"
+          className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm"
         >
           <span>+</span> Tambah Kepala Sekolah
         </button>
       </div>
 
       {message && (
-        <div className="mb-4 p-3 bg-emerald-50 text-emerald-700 rounded-lg border border-emerald-200 text-sm flex items-center gap-2">
+        <div className="mb-4 p-3 bg-success-soft text-success rounded-lg border border-success-border text-sm flex items-center gap-2">
           <span>✓</span> {message}
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200">
+      <div className="overflow-x-auto rounded-lg border border-line">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
-            <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-xs">
+            <tr className="bg-app border-b border-line text-ink-muted uppercase text-xs">
               <th className="p-4 font-semibold">NIP</th>
               <th className="p-4 font-semibold">Nama Lengkap</th>
               <th className="p-4 font-semibold">Akun (Username / Email)</th>
@@ -163,34 +163,34 @@ export default function KepalaSekolahPage() {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={5} className="p-8 text-center text-slate-500">Memuat data...</td>
+                <td colSpan={5} className="p-8 text-center text-ink-muted">Memuat data...</td>
               </tr>
             ) : data.length === 0 ? (
               <tr>
-                <td colSpan={5} className="p-8 text-center text-slate-500">Belum ada data kepala sekolah</td>
+                <td colSpan={5} className="p-8 text-center text-ink-muted">Belum ada data kepala sekolah</td>
               </tr>
             ) : (
               data.map((item) => (
-                <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50/80 transition">
-                  <td className="p-4 text-xs font-mono text-slate-600">
-                    {item.nip || <span className="text-slate-500 italic">Tanpa NIP</span>}
+                <tr key={item.id} className="border-b border-line-subtle hover:bg-app/80 transition">
+                  <td className="p-4 text-xs font-mono text-ink-secondary">
+                    {item.nip || <span className="text-ink-muted italic">Tanpa NIP</span>}
                   </td>
-                  <td className="p-4 font-semibold text-slate-800">{item.nama_lengkap}</td>
+                  <td className="p-4 font-semibold text-ink">{item.nama_lengkap}</td>
                   <td className="p-4 text-xs">
-                    <p className="font-medium text-slate-800">{item.username}</p>
-                    <p className="text-slate-500">{item.email}</p>
+                    <p className="font-medium text-ink">{item.username}</p>
+                    <p className="text-ink-muted">{item.email}</p>
                   </td>
-                  <td className="p-4 text-xs text-slate-600">{item.no_telepon || "-"}</td>
+                  <td className="p-4 text-xs text-ink-secondary">{item.no_telepon || "-"}</td>
                   <td className="p-4 text-right whitespace-nowrap">
                     <button
                       onClick={() => openEdit(item)}
-                      className="text-blue-600 hover:text-blue-800 mr-4 font-medium text-xs hover:underline"
+                      className="text-info hover:text-primary-text mr-4 font-medium text-xs hover:underline"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => remove(item.id)}
-                      className="text-red-600 hover:text-red-800 font-medium text-xs hover:underline"
+                      className="text-danger hover:text-danger-strong font-medium text-xs hover:underline"
                     >
                       Hapus
                     </button>
@@ -203,30 +203,30 @@ export default function KepalaSekolahPage() {
       </div>
 
       {isOpen && (
-        <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50 backdrop-blur-xs">
+        <div className="fixed inset-0 bg-overlay/50 flex items-center justify-center p-4 z-50 backdrop-blur-xs">
           <form
             onSubmit={save}
-            className="bg-white p-6 rounded-xl w-full max-w-lg shadow-2xl border border-slate-100 animate-in fade-in zoom-in-95 duration-150"
+            className="bg-surface p-6 rounded-xl w-full max-w-lg shadow-2xl border border-line-subtle animate-in fade-in zoom-in-95 duration-150"
           >
-            <h2 className="text-xl font-bold mb-5 text-[#1d3557] border-b pb-3">
+            <h2 className="text-xl font-bold mb-5 text-ink-strong border-b pb-3">
               {editingId ? "Edit Kepala Sekolah" : "Tambah Kepala Sekolah"}
             </h2>
 
             {error && (
-              <div className="mb-4 p-2.5 bg-red-50 text-red-600 rounded-lg border border-red-200 text-xs">
+              <div className="mb-4 p-2.5 bg-danger-soft text-danger rounded-lg border border-danger-border text-xs">
                 {error}
               </div>
             )}
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                   Nama Lengkap *
                 </label>
                 <input
                   type="text"
                   placeholder="Contoh: Dr. H. Ahmad Sudrajat, M.Pd"
-                  className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
+                  className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info focus:ring-1 focus:ring-info text-sm"
                   value={form.nama_lengkap}
                   onChange={(e) => setForm({ ...form, nama_lengkap: e.target.value })}
                   required
@@ -235,26 +235,26 @@ export default function KepalaSekolahPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                     NIP
                   </label>
                   <input
                     type="text"
                     placeholder="Nomor Induk Pegawai"
-                    className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
+                    className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info focus:ring-1 focus:ring-info text-sm"
                     value={form.nip}
                     onChange={(e) => setForm({ ...form, nip: e.target.value })}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                     No. Telepon
                   </label>
                   <input
                     type="text"
                     placeholder="0812xxxxxxxx"
-                    className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
+                    className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info focus:ring-1 focus:ring-info text-sm"
                     value={form.no_telepon}
                     onChange={(e) => setForm({ ...form, no_telepon: e.target.value })}
                   />
@@ -263,13 +263,13 @@ export default function KepalaSekolahPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                     Username *
                   </label>
                   <input
                     type="text"
                     placeholder="Username login"
-                    className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
+                    className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info focus:ring-1 focus:ring-info text-sm"
                     value={form.username}
                     onChange={(e) => setForm({ ...form, username: e.target.value })}
                     required
@@ -277,13 +277,13 @@ export default function KepalaSekolahPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                     Email *
                   </label>
                   <input
                     type="email"
                     placeholder="kepsek@educlass.com"
-                    className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
+                    className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info focus:ring-1 focus:ring-info text-sm"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     required
@@ -292,13 +292,13 @@ export default function KepalaSekolahPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                   {editingId ? "Password Baru (Opsional)" : "Password *"}
                 </label>
                 <input
                   type="password"
                   placeholder={editingId ? "Kosongkan jika tidak ingin mengubah password" : "Minimal 6 karakter"}
-                  className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
+                  className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info focus:ring-1 focus:ring-info text-sm"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   {...(!editingId ? { required: true } : {})}
@@ -306,17 +306,17 @@ export default function KepalaSekolahPage() {
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 mt-7 pt-4 border-t border-slate-100">
+            <div className="flex justify-end gap-3 mt-7 pt-4 border-t border-line-subtle">
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-50 transition"
+                className="px-4 py-2 border border-line-strong text-ink-body rounded-lg text-sm font-semibold hover:bg-app transition"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 bg-[#003399] hover:bg-blue-800 text-white rounded-lg text-sm font-semibold transition shadow-sm"
+                className="px-5 py-2 bg-primary hover:bg-primary-hover text-on-primary rounded-lg text-sm font-semibold transition shadow-sm"
               >
                 Simpan
               </button>

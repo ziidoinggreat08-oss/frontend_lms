@@ -387,21 +387,21 @@ export default function KelasPage() {
   }, [jurusanList, data, selectedJurusanId, selectedTingkat, searchQuery]);
 
   return (
-    <div className="bg-slate-50 min-h-screen p-4 sm:p-6 lg:p-8 space-y-6">
+    <div className="bg-app min-h-screen p-4 sm:p-6 lg:p-8 space-y-6">
       {/* Header Utama */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface p-6 rounded-2xl shadow-sm border border-line/80">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-md bg-blue-50 text-[#003399]">
+            <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-md bg-primary-soft text-primary-text">
               Manajemen Rombel
             </span>
-            <span className="text-slate-400 text-xs">/</span>
-            <span className="text-xs text-slate-500 font-medium">Struktur Akademik</span>
+            <span className="text-ink-subtle text-xs">/</span>
+            <span className="text-xs text-ink-muted font-medium">Struktur Akademik</span>
           </div>
-          <h1 className="text-2xl font-black text-[#1d3557] mt-1 tracking-tight">
+          <h1 className="text-2xl font-black text-ink-strong mt-1 tracking-tight">
             Data Kelas & Rombongan Belajar
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-ink-muted mt-1">
             Pengelolaan rombel kelas terstruktur per jurusan dan per angkatan (Tingkat X, XI, XII).
           </p>
         </div>
@@ -409,7 +409,7 @@ export default function KelasPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => openCreate()}
-            className="bg-[#003399] hover:bg-blue-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 shadow-sm shadow-blue-900/10 active:scale-95 cursor-pointer"
+            className="bg-primary hover:bg-primary-hover text-on-primary px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 shadow-sm shadow-primary-soft-strong/10 active:scale-95 cursor-pointer"
           >
             <span className="text-lg leading-none">+</span>
             <span>Tambah Rombel Kelas</span>
@@ -419,79 +419,79 @@ export default function KelasPage() {
 
       {/* Ringkasan Statistik */}
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-lg bg-blue-50 flex items-center justify-center text-[#003399] font-bold text-lg">
+        <div className="bg-surface p-4 rounded-xl border border-line/80 shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-lg bg-primary-soft flex items-center justify-center text-primary-text font-bold text-lg">
             🏢
           </div>
           <div>
-            <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Rombel</div>
-            <div className="text-xl font-black text-[#1d3557]">{stats.totalKelas} <span className="text-xs font-normal text-slate-400">Kelas</span></div>
+            <div className="text-xs font-semibold text-ink-subtle uppercase tracking-wider">Total Rombel</div>
+            <div className="text-xl font-black text-ink-strong">{stats.totalKelas} <span className="text-xs font-normal text-ink-subtle">Kelas</span></div>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 font-bold text-lg">
+        <div className="bg-surface p-4 rounded-xl border border-line/80 shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-lg bg-success-soft flex items-center justify-center text-success-bright font-bold text-lg">
             👥
           </div>
           <div>
-            <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Siswa</div>
-            <div className="text-xl font-black text-[#1d3557]">{stats.totalSiswa} <span className="text-xs font-normal text-slate-400">Siswa</span></div>
+            <div className="text-xs font-semibold text-ink-subtle uppercase tracking-wider">Total Siswa</div>
+            <div className="text-xl font-black text-ink-strong">{stats.totalSiswa} <span className="text-xs font-normal text-ink-subtle">Siswa</span></div>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold text-sm">
+        <div className="bg-surface p-4 rounded-xl border border-line/80 shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-lg bg-accent-indigo-soft flex items-center justify-center text-accent-indigo font-bold text-sm">
             X
           </div>
           <div>
-            <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Tingkat X</div>
-            <div className="text-xl font-black text-indigo-700">{stats.perTingkat.X} <span className="text-xs font-normal text-slate-400">Rombel</span></div>
+            <div className="text-xs font-semibold text-ink-subtle uppercase tracking-wider">Tingkat X</div>
+            <div className="text-xl font-black text-accent-indigo">{stats.perTingkat.X} <span className="text-xs font-normal text-ink-subtle">Rombel</span></div>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600 font-bold text-sm">
+        <div className="bg-surface p-4 rounded-xl border border-line/80 shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-lg bg-warning-soft flex items-center justify-center text-warning-bright font-bold text-sm">
             XI
           </div>
           <div>
-            <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Tingkat XI</div>
-            <div className="text-xl font-black text-amber-700">{stats.perTingkat.XI} <span className="text-xs font-normal text-slate-400">Rombel</span></div>
+            <div className="text-xs font-semibold text-ink-subtle uppercase tracking-wider">Tingkat XI</div>
+            <div className="text-xl font-black text-warning">{stats.perTingkat.XI} <span className="text-xs font-normal text-ink-subtle">Rombel</span></div>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-3.5 col-span-2 sm:col-span-1">
-          <div className="w-11 h-11 rounded-lg bg-rose-50 flex items-center justify-center text-rose-600 font-bold text-sm">
+        <div className="bg-surface p-4 rounded-xl border border-line/80 shadow-xs flex items-center gap-3.5 col-span-2 sm:col-span-1">
+          <div className="w-11 h-11 rounded-lg bg-danger-soft flex items-center justify-center text-danger font-bold text-sm">
             XII
           </div>
           <div>
-            <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Tingkat XII</div>
-            <div className="text-xl font-black text-rose-700">{stats.perTingkat.XII} <span className="text-xs font-normal text-slate-400">Rombel</span></div>
+            <div className="text-xs font-semibold text-ink-subtle uppercase tracking-wider">Tingkat XII</div>
+            <div className="text-xl font-black text-accent-rose">{stats.perTingkat.XII} <span className="text-xs font-normal text-ink-subtle">Rombel</span></div>
           </div>
         </div>
       </div>
 
       {/* Pesan Notifikasi Sukses */}
       {message && (
-        <div className="p-3.5 bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200 text-sm font-medium flex items-center gap-2 animate-in fade-in duration-200 shadow-xs">
-          <span className="text-emerald-600 font-bold">✓</span>
+        <div className="p-3.5 bg-success-soft text-success-strong rounded-xl border border-success-border text-sm font-medium flex items-center gap-2 animate-in fade-in duration-200 shadow-xs">
+          <span className="text-success-bright font-bold">✓</span>
           <span>{message}</span>
         </div>
       )}
 
       {/* Filter Bar Navigasi Terstruktur */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-3.5">
+      <div className="bg-surface p-4 rounded-2xl border border-line/80 shadow-xs space-y-3.5">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {/* Tabs Filter Jurusan */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 shrink-0">
+            <span className="text-xs font-bold text-ink-subtle uppercase tracking-wider mr-1 shrink-0">
               Jurusan:
             </span>
             <button
               onClick={() => setSelectedJurusanId("all")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                 selectedJurusanId === "all"
-                  ? "bg-[#003399] text-white shadow-xs"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-800"
+                  ? "bg-primary text-on-primary shadow-xs"
+                  : "bg-surface-muted text-ink-secondary hover:bg-line hover:text-ink"
               }`}
             >
               Semua Jurusan ({jurusanList.length})
@@ -504,8 +504,8 @@ export default function KelasPage() {
                   onClick={() => setSelectedJurusanId(String(jur.id))}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                     selectedJurusanId === String(jur.id)
-                      ? "bg-[#003399] text-white shadow-xs"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-800"
+                      ? "bg-primary text-on-primary shadow-xs"
+                      : "bg-surface-muted text-ink-secondary hover:bg-line hover:text-ink"
                   }`}
                 >
                   {jur.kode_jurusan} ({count})
@@ -515,11 +515,11 @@ export default function KelasPage() {
           </div>
 
           {/* Mode Tampilan (Card vs Table) */}
-          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg shrink-0 self-start lg:self-auto">
+          <div className="flex items-center gap-1 bg-surface-muted p-1 rounded-lg shrink-0 self-start lg:self-auto">
             <button
               onClick={() => setViewMode("card")}
               className={`px-2.5 py-1 rounded text-xs font-semibold transition cursor-pointer ${
-                viewMode === "card" ? "bg-white text-[#003399] shadow-xs" : "text-slate-500 hover:text-slate-800"
+                viewMode === "card" ? "bg-surface text-primary-text shadow-xs" : "text-ink-muted hover:text-ink"
               }`}
             >
               ⊞ Grid Rombel
@@ -527,7 +527,7 @@ export default function KelasPage() {
             <button
               onClick={() => setViewMode("table")}
               className={`px-2.5 py-1 rounded text-xs font-semibold transition cursor-pointer ${
-                viewMode === "table" ? "bg-white text-[#003399] shadow-xs" : "text-slate-500 hover:text-slate-800"
+                viewMode === "table" ? "bg-surface text-primary-text shadow-xs" : "text-ink-muted hover:text-ink"
               }`}
             >
               ☰ Tabel List
@@ -535,10 +535,10 @@ export default function KelasPage() {
           </div>
         </div>
 
-        <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="pt-3 border-t border-line-subtle flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           {/* Tabs Filter Tingkat / Angkatan */}
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">
+            <span className="text-xs font-bold text-ink-subtle uppercase tracking-wider mr-1">
               Angkatan:
             </span>
             {(["all", "X", "XI", "XII"] as const).map((tk) => (
@@ -547,8 +547,8 @@ export default function KelasPage() {
                 onClick={() => setSelectedTingkat(tk)}
                 className={`px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
                   selectedTingkat === tk
-                    ? "bg-[#1d3557] text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? "bg-primary-deep text-on-primary"
+                    : "bg-surface-muted text-ink-secondary hover:bg-line"
                 }`}
               >
                 {tk === "all" ? "Semua Tingkat" : `Kelas ${tk}`}
@@ -563,13 +563,13 @@ export default function KelasPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari rombel kelas..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:bg-white focus:border-[#003399] focus:ring-1 focus:ring-[#003399]"
+              className="w-full pl-8 pr-3 py-1.5 text-xs bg-app border border-line rounded-lg focus:outline-none focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary"
             />
-            <span className="absolute left-2.5 top-2 text-slate-400 text-xs">🔍</span>
+            <span className="absolute left-2.5 top-2 text-ink-subtle text-xs">🔍</span>
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1.5 text-slate-400 hover:text-slate-600 text-xs"
+                className="absolute right-2.5 top-1.5 text-ink-subtle hover:text-ink-secondary text-xs"
               >
                 ✕
               </button>
@@ -580,37 +580,37 @@ export default function KelasPage() {
 
       {/* Konten Terstruktur Berdasarkan Jurusan & Angkatan */}
       {loading ? (
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center text-slate-400 text-sm">
-          <div className="animate-spin w-8 h-8 border-3 border-[#003399] border-t-transparent rounded-full mx-auto mb-3"></div>
+        <div className="bg-surface rounded-2xl border border-line/80 p-12 text-center text-ink-subtle text-sm">
+          <div className="animate-spin w-8 h-8 border-3 border-primary border-t-transparent rounded-full mx-auto mb-3"></div>
           Memuat susunan data rombel kelas...
         </div>
       ) : structuredData.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center text-slate-500">
+        <div className="bg-surface rounded-2xl border border-line/80 p-12 text-center text-ink-muted">
           <div className="text-3xl mb-2">📂</div>
-          <p className="font-semibold text-slate-700">Tidak ada rombel kelas yang ditemukan</p>
-          <p className="text-xs text-slate-400 mt-1">Coba sesuaikan filter jurusan, angkatan, atau kata kunci pencarian Anda.</p>
+          <p className="font-semibold text-ink-body">Tidak ada rombel kelas yang ditemukan</p>
+          <p className="text-xs text-ink-subtle mt-1">Coba sesuaikan filter jurusan, angkatan, atau kata kunci pencarian Anda.</p>
         </div>
       ) : (
         <div className="space-y-8">
           {structuredData.map(({ jurusan, tingkatGroups, totalInJurusan, totalSiswaJurusan }) => (
             <div
               key={jurusan.id}
-              className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden"
+              className="bg-surface rounded-2xl border border-line/80 shadow-xs overflow-hidden"
             >
               {/* Header Kartu Jurusan */}
-              <div className="p-5 bg-gradient-to-r from-slate-50 to-white border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-5 bg-gradient-to-r from-app to-surface border-b border-line/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#003399] text-white flex items-center justify-center font-black text-sm shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center font-black text-sm shadow-xs">
                     {jurusan.kode_jurusan}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="text-lg font-bold text-[#1d3557]">{jurusan.nama_jurusan}</h2>
-                      <span className="text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-[#003399] border border-blue-100">
+                      <h2 className="text-lg font-bold text-ink-strong">{jurusan.nama_jurusan}</h2>
+                      <span className="text-xs font-semibold px-2 py-0.5 rounded bg-primary-soft text-primary-text border border-on-primary-muted">
                         {jurusan.kode_jurusan}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-ink-subtle mt-0.5">
                       Total {totalInJurusan} Rombongan Belajar • {totalSiswaJurusan} Siswa Terdaftar
                     </p>
                   </div>
@@ -619,7 +619,7 @@ export default function KelasPage() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => openCreate(jurusan.id)}
-                    className="text-xs font-semibold bg-blue-50 text-[#003399] hover:bg-[#003399] hover:text-white px-3 py-1.5 rounded-lg border border-blue-200/80 transition flex items-center gap-1.5 cursor-pointer"
+                    className="text-xs font-semibold bg-primary-soft text-primary-text hover:bg-primary hover:text-on-primary px-3 py-1.5 rounded-lg border border-primary-border/80 transition flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>+</span> Tambah Rombel di {jurusan.kode_jurusan}
                   </button>
@@ -634,39 +634,39 @@ export default function KelasPage() {
                     const kelasList = tingkatGroups[tk];
                     return (
                       <div key={tk} className="space-y-3">
-                        <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <div className="flex items-center justify-between border-b border-line-subtle pb-2">
                           <div className="flex items-center gap-2">
                             <span
-                              className={`text-xs font-black px-2 py-0.5 rounded text-white ${
+                              className={`text-xs font-black px-2 py-0.5 rounded text-on-primary ${
                                 tk === "X"
-                                  ? "bg-indigo-600"
+                                  ? "bg-accent-indigo"
                                   : tk === "XI"
-                                  ? "bg-amber-600"
-                                  : "bg-rose-600"
+                                  ? "bg-warning-bright"
+                                  : "bg-danger"
                               }`}
                             >
                               Tingkat {tk}
                             </span>
-                            <span className="text-xs font-semibold text-slate-600">
+                            <span className="text-xs font-semibold text-ink-secondary">
                               Angkatan {tk} ({kelasList.length} Rombel)
                             </span>
                           </div>
                           <button
                             onClick={() => openCreate(jurusan.id, tk)}
-                            className="text-[11px] font-medium text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1 cursor-pointer"
+                            className="text-[11px] font-medium text-info hover:text-primary-text hover:underline flex items-center gap-1 cursor-pointer"
                           >
                             <span>+ Tambah Rombel {tk}</span>
                           </button>
                         </div>
 
                         {kelasList.length === 0 ? (
-                          <div className="p-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 text-center">
-                            <p className="text-xs text-slate-400">
+                          <div className="p-4 rounded-xl border border-dashed border-line bg-app/60 text-center">
+                            <p className="text-xs text-ink-subtle">
                               Belum ada rombel kelas untuk Tingkat {tk} di jurusan ini.
                             </p>
                             <button
                               onClick={() => openCreate(jurusan.id, tk)}
-                              className="mt-1 text-xs text-[#003399] font-semibold hover:underline cursor-pointer"
+                              className="mt-1 text-xs text-primary-text font-semibold hover:underline cursor-pointer"
                             >
                               + Buat rombel pertama
                             </button>
@@ -677,49 +677,49 @@ export default function KelasPage() {
                             {kelasList.map((k) => (
                               <div
                                 key={k.id}
-                                className="group bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md hover:border-blue-300 transition duration-150 relative flex flex-col justify-between"
+                                className="group bg-surface rounded-xl border border-line p-4 hover:shadow-md hover:border-primary-border transition duration-150 relative flex flex-col justify-between"
                               >
                                 <div>
                                   <div className="flex items-start justify-between gap-2 mb-2">
-                                    <div className="text-base font-black text-[#1d3557] group-hover:text-[#003399] transition">
+                                    <div className="text-base font-black text-ink-strong group-hover:text-primary-text transition">
                                       {k.nama_kelas}
                                     </div>
-                                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
+                                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-surface-muted text-ink-secondary">
                                       {k.tingkat}
                                     </span>
                                   </div>
 
-                                  <div className="space-y-1.5 text-xs text-slate-500 mb-4">
+                                  <div className="space-y-1.5 text-xs text-ink-muted mb-4">
                                     <div className="flex items-center gap-1.5">
-                                      <span className="text-slate-400">👥</span>
+                                      <span className="text-ink-subtle">👥</span>
                                       <span>
-                                        <strong className="text-slate-700">{k.jumlah_siswa || 0}</strong> Siswa
+                                        <strong className="text-ink-body">{k.jumlah_siswa || 0}</strong> Siswa
                                       </span>
                                     </div>
                                     <div className="flex items-center gap-1.5 truncate" title={k.wali_kelas_nama || "Belum ada wali kelas"}>
-                                      <span className="text-slate-400">👨‍🏫</span>
+                                      <span className="text-ink-subtle">👨‍🏫</span>
                                       <span className="truncate">
-                                        Wali: {k.wali_kelas_nama || <em className="text-slate-400">Belum diset</em>}
+                                        Wali: {k.wali_kelas_nama || <em className="text-ink-subtle">Belum diset</em>}
                                       </span>
                                     </div>
                                     {k.tahun_ajaran && (
-                                      <div className="text-[11px] text-slate-400">
+                                      <div className="text-[11px] text-ink-subtle">
                                         TA: {k.tahun_ajaran}
                                       </div>
                                     )}
                                   </div>
                                 </div>
 
-                                <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                                <div className="pt-3 border-t border-line-subtle flex items-center justify-end gap-2">
                                   <button
                                     onClick={() => openEdit(k)}
-                                    className="px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-50 text-[#003399] hover:bg-blue-100 transition cursor-pointer"
+                                    className="px-2.5 py-1 text-xs font-semibold rounded-md bg-primary-soft text-primary-text hover:bg-on-primary-muted transition cursor-pointer"
                                   >
                                     Edit
                                   </button>
                                   <button
                                     onClick={() => remove(k.id, k.nama_kelas)}
-                                    className="px-2.5 py-1 text-xs font-semibold rounded-md bg-red-50 text-red-600 hover:bg-red-100 transition cursor-pointer"
+                                    className="px-2.5 py-1 text-xs font-semibold rounded-md bg-danger-soft text-danger hover:bg-danger-soft-strong transition cursor-pointer"
                                   >
                                     Hapus
                                   </button>
@@ -729,10 +729,10 @@ export default function KelasPage() {
                           </div>
                         ) : (
                           /* Tampilan Tabel Ringkas */
-                          <div className="overflow-x-auto rounded-xl border border-slate-200">
+                          <div className="overflow-x-auto rounded-xl border border-line">
                             <table className="w-full text-left border-collapse text-xs">
                               <thead>
-                                <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold uppercase">
+                                <tr className="bg-app border-b border-line text-ink-muted font-semibold uppercase">
                                   <th className="p-3">Nama Rombel</th>
                                   <th className="p-3">Tingkat</th>
                                   <th className="p-3">Wali Kelas</th>
@@ -740,31 +740,31 @@ export default function KelasPage() {
                                   <th className="p-3 text-right">Aksi</th>
                                 </tr>
                               </thead>
-                              <tbody className="divide-y divide-slate-100">
+                              <tbody className="divide-y divide-line-subtle">
                                 {kelasList.map((k) => (
-                                  <tr key={k.id} className="hover:bg-slate-50/80 transition">
-                                    <td className="p-3 font-bold text-slate-800">{k.nama_kelas}</td>
+                                  <tr key={k.id} className="hover:bg-app/80 transition">
+                                    <td className="p-3 font-bold text-ink">{k.nama_kelas}</td>
                                     <td className="p-3">
-                                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">
+                                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-surface-muted text-ink-body">
                                         {k.tingkat}
                                       </span>
                                     </td>
-                                    <td className="p-3 text-slate-600">
-                                      {k.wali_kelas_nama || <span className="text-slate-400 italic">Belum diset</span>}
+                                    <td className="p-3 text-ink-secondary">
+                                      {k.wali_kelas_nama || <span className="text-ink-subtle italic">Belum diset</span>}
                                     </td>
-                                    <td className="p-3 text-center font-bold text-slate-700">
+                                    <td className="p-3 text-center font-bold text-ink-body">
                                       {k.jumlah_siswa || 0}
                                     </td>
                                     <td className="p-3 text-right space-x-2">
                                       <button
                                         onClick={() => openEdit(k)}
-                                        className="text-blue-600 hover:text-blue-800 font-semibold cursor-pointer"
+                                        className="text-info hover:text-primary-text font-semibold cursor-pointer"
                                       >
                                         Edit
                                       </button>
                                       <button
                                         onClick={() => remove(k.id, k.nama_kelas)}
-                                        className="text-red-600 hover:text-red-800 font-semibold cursor-pointer"
+                                        className="text-danger hover:text-danger-strong font-semibold cursor-pointer"
                                       >
                                         Hapus
                                       </button>
@@ -786,31 +786,31 @@ export default function KelasPage() {
 
       {/* Modal Form Tambah / Edit Rombel Kelas */}
       {isOpen && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in duration-150">
+        <div className="fixed inset-0 bg-overlay/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in duration-150">
           <form
             onSubmit={save}
-            className="bg-white p-6 sm:p-7 rounded-2xl w-full max-w-lg shadow-2xl border border-slate-100 animate-in zoom-in-95 duration-150"
+            className="bg-surface p-6 sm:p-7 rounded-2xl w-full max-w-lg shadow-2xl border border-line-subtle animate-in zoom-in-95 duration-150"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+            <div className="flex items-center justify-between border-b border-line-subtle pb-4 mb-5">
               <div>
-                <h2 className="text-lg font-bold text-[#1d3557]">
+                <h2 className="text-lg font-bold text-ink-strong">
                   {editingId ? "Edit Rombel Kelas" : "Tambah Rombel Kelas Baru"}
                 </h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-ink-subtle mt-0.5">
                   Isi informasi rombongan belajar secara terstruktur
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-sm font-bold transition cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-surface-muted hover:bg-line text-ink-muted flex items-center justify-center text-sm font-bold transition cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
             {error && (
-              <div className="mb-4 p-3 bg-red-50 text-red-700 rounded-xl border border-red-200 text-xs font-medium">
+              <div className="mb-4 p-3 bg-danger-soft text-danger-strong rounded-xl border border-danger-border text-xs font-medium">
                 {error}
               </div>
             )}
@@ -819,11 +819,11 @@ export default function KelasPage() {
               {/* Jurusan & Tingkat Berdampingan */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-ink-body mb-1.5 uppercase tracking-wider">
                     Jurusan *
                   </label>
                   <select
-                    className="w-full border border-slate-300 p-2.5 rounded-xl outline-none focus:border-[#003399] bg-white text-xs font-semibold"
+                    className="w-full border border-line-strong p-2.5 rounded-xl outline-none focus:border-primary bg-surface text-xs font-semibold"
                     value={form.jurusan_id}
                     onChange={(e) => handleJurusanChange(e.target.value)}
                     required
@@ -838,11 +838,11 @@ export default function KelasPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-ink-body mb-1.5 uppercase tracking-wider">
                     Angkatan / Tingkat *
                   </label>
                   <select
-                    className="w-full border border-slate-300 p-2.5 rounded-xl outline-none focus:border-[#003399] bg-white text-xs font-semibold"
+                    className="w-full border border-line-strong p-2.5 rounded-xl outline-none focus:border-primary bg-surface text-xs font-semibold"
                     value={form.tingkat}
                     onChange={(e) => handleTingkatChange(e.target.value as "X" | "XI" | "XII")}
                     required
@@ -855,14 +855,14 @@ export default function KelasPage() {
               </div>
 
               {/* Rombel Index & Generator */}
-              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 space-y-2.5">
+              <div className="p-3.5 bg-app rounded-xl border border-line/80 space-y-2.5">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                    <label className="text-xs font-bold text-ink-body uppercase tracking-wider">
                       Nomor Rombel Ke-
                     </label>
                     {!editingId && (
-                      <span className="text-[10px] font-semibold px-2 py-0.5 bg-blue-50 text-[#003399] border border-blue-200 rounded-md">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 bg-primary-soft text-primary-text border border-primary-border rounded-md">
                         Otomatis terhitung: {form.nomor_rombel}
                       </span>
                     )}
@@ -893,10 +893,10 @@ export default function KelasPage() {
                           }
                           className={`w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center ${
                             isSelected
-                              ? "bg-[#003399] text-white shadow-xs"
+                              ? "bg-primary text-on-primary shadow-xs"
                               : isUsed && !editingId
-                              ? "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed opacity-50 line-through"
-                              : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer"
+                              ? "bg-surface-muted text-ink-subtle border border-line cursor-not-allowed opacity-50 line-through"
+                              : "bg-surface text-ink-secondary border border-line hover:bg-surface-muted cursor-pointer"
                           }`}
                         >
                           {num}
@@ -908,23 +908,23 @@ export default function KelasPage() {
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                    <label className="text-xs font-bold text-ink-body uppercase tracking-wider">
                       Nama Kelas (Label Resmi) *
                     </label>
                     <button
                       type="button"
                       onClick={() => setIsManualName(!isManualName)}
-                      className="text-[10px] text-blue-600 hover:underline cursor-pointer"
+                      className="text-[10px] text-info hover:underline cursor-pointer"
                     >
                       {isManualName ? "Gunakan Penamaan Otomatis" : "Ubah Format Manual"}
                     </button>
                   </div>
                   <input
                     type="text"
-                    className={`w-full border p-2.5 rounded-xl outline-none text-sm font-bold bg-white transition ${
+                    className={`w-full border p-2.5 rounded-xl outline-none text-sm font-bold bg-surface transition ${
                       isDuplicateName
-                        ? "border-red-500 focus:border-red-600 focus:ring-1 focus:ring-red-500 text-red-900 bg-red-50/20"
-                        : "border-slate-300 focus:border-[#003399] focus:ring-1 focus:ring-[#003399] text-[#1d3557]"
+                        ? "border-danger focus:border-danger focus:ring-1 focus:ring-danger text-danger-strong bg-danger-soft/20"
+                        : "border-line-strong focus:border-primary focus:ring-1 focus:ring-primary text-ink-strong"
                     }`}
                     value={form.nama_kelas}
                     onChange={(e) => {
@@ -935,14 +935,14 @@ export default function KelasPage() {
                     required
                   />
                   {isDuplicateName ? (
-                    <div className="mt-2 p-2.5 bg-red-50 text-red-700 rounded-lg border border-red-200 text-xs font-medium flex items-center gap-1.5 animate-in fade-in duration-100">
+                    <div className="mt-2 p-2.5 bg-danger-soft text-danger-strong rounded-lg border border-danger-border text-xs font-medium flex items-center gap-1.5 animate-in fade-in duration-100">
                       <span>⚠️</span>
                       <span>
                         Kelas <strong>{form.nama_kelas}</strong> sudah terdaftar di sistem. Nomor rombel tidak boleh duplikat.
                       </span>
                     </div>
                   ) : (
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-[11px] text-ink-subtle mt-1">
                       Format standar: <strong>[Tingkat] [Kode Jurusan] [Nomor Rombel]</strong>
                     </p>
                   )}
@@ -952,18 +952,18 @@ export default function KelasPage() {
               {/* Wali Kelas Opsional */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-ink-body uppercase tracking-wider">
                     Wali Kelas (Opsional)
                   </label>
-                  <span className="text-[10px] text-slate-500 font-medium">
+                  <span className="text-[10px] text-ink-muted font-medium">
                     1 guru hanya dapat menjadi walas di 1 kelas
                   </span>
                 </div>
                 <select
                   className={`w-full border p-2.5 rounded-xl outline-none text-xs transition ${
                     isWalasConflict
-                      ? "border-rose-400 bg-rose-50/20 text-rose-900 focus:border-rose-500"
-                      : "border-slate-300 focus:border-[#003399] bg-white"
+                      ? "border-danger bg-danger-soft/20 text-danger-strong focus:border-danger"
+                      : "border-line-strong focus:border-primary bg-surface"
                   }`}
                   value={form.wali_kelas_id}
                   onChange={(e) => setForm({ ...form, wali_kelas_id: e.target.value })}
@@ -981,7 +981,7 @@ export default function KelasPage() {
                         key={g.id}
                         value={g.id}
                         disabled={Boolean(isUnavailable)}
-                        className={isUnavailable ? "text-slate-400 bg-slate-100" : "text-slate-800 font-medium"}
+                        className={isUnavailable ? "text-ink-subtle bg-surface-muted" : "text-ink font-medium"}
                       >
                         {isUnavailable
                           ? `${g.nama_lengkap} (Sudah Walas di ${assignedKelas} - Tidak Tersedia)`
@@ -991,7 +991,7 @@ export default function KelasPage() {
                   })}
                 </select>
                 {isWalasConflict && (
-                  <p className="mt-1.5 text-xs text-rose-600 font-semibold flex items-center gap-1 animate-in fade-in duration-100">
+                  <p className="mt-1.5 text-xs text-danger font-semibold flex items-center gap-1 animate-in fade-in duration-100">
                     <span>⚠️</span>
                     <span>
                       Guru ini sudah menjadi wali kelas di <strong>{assignedWalasMap.get(Number(form.wali_kelas_id))}</strong>. Pilih guru lain atau kosongkan kelas sebelumnya.
@@ -1001,11 +1001,11 @@ export default function KelasPage() {
               </div>
             </div>
 
-            <div className="flex justify-end gap-2.5 mt-6 pt-4 border-t border-slate-100">
+            <div className="flex justify-end gap-2.5 mt-6 pt-4 border-t border-line-subtle">
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="px-4 py-2 border border-slate-300 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-50 transition cursor-pointer"
+                className="px-4 py-2 border border-line-strong text-ink-secondary rounded-xl text-xs font-bold hover:bg-app transition cursor-pointer"
               >
                 Batal
               </button>
@@ -1014,8 +1014,8 @@ export default function KelasPage() {
                 disabled={isDuplicateName || isWalasConflict}
                 className={`px-5 py-2 rounded-xl text-xs font-bold transition shadow-sm ${
                   isDuplicateName || isWalasConflict
-                    ? "bg-slate-300 text-slate-500 cursor-not-allowed"
-                    : "bg-[#003399] hover:bg-blue-800 text-white cursor-pointer"
+                    ? "bg-line-strong text-ink-muted cursor-not-allowed"
+                    : "bg-primary hover:bg-primary-hover text-on-primary cursor-pointer"
                 }`}
               >
                 {editingId ? "Simpan Perubahan" : "Buat Rombel Kelas"}

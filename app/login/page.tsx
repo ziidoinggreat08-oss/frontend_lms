@@ -68,20 +68,20 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col justify-between selection:bg-blue-100 selection:text-[#003399]">
+    <main className="min-h-screen bg-app text-ink flex flex-col justify-between selection:bg-on-primary-muted selection:text-primary-text">
 
       {/* ================= TOP NAV BAR ================= */}
-      <header className="w-full bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+      <header className="w-full bg-surface/80 backdrop-blur-md border-b border-line sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-xl bg-[#003399] flex items-center justify-center text-white text-lg shadow-sm group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary text-lg shadow-sm group-hover:scale-105 transition-transform">
               🎓
             </div>
             <div>
-              <span className="font-bold text-base tracking-tight text-[#172b4d] block leading-tight">
+              <span className="font-bold text-base tracking-tight text-ink-strong block leading-tight">
                 EDU CLASS
               </span>
-              <span className="text-[10px] text-slate-500 font-medium block">
+              <span className="text-[10px] text-ink-muted font-medium block">
                 Learning Management System
               </span>
             </div>
@@ -89,7 +89,7 @@ export default function LoginPage() {
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#003399] px-3.5 py-2 rounded-xl hover:bg-slate-100 transition"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary hover:text-primary-text px-3.5 py-2 rounded-xl hover:bg-surface-muted transition"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -101,62 +101,62 @@ export default function LoginPage() {
 
       {/* ================= MAIN CONTENT ================= */}
       <div className="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-8">
-        <div className="w-full max-w-5xl bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
+        <div className="w-full max-w-5xl bg-surface rounded-3xl border border-line/80 shadow-xl shadow-line/50 overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
 
           {/* ================= LEFT SIDE (BRAND & VALUE) ================= */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-[#1d3557] via-[#102a45] to-[#0b1d30] p-8 lg:p-10 text-white flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-5 bg-gradient-to-br from-primary-deep via-primary-navy to-primary-navy p-8 lg:p-10 text-on-primary flex flex-col justify-between relative overflow-hidden">
             {/* Background decorative circles */}
-            <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-blue-500/10 blur-2xl pointer-events-none" />
-            <div className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-[#003399]/20 blur-2xl pointer-events-none" />
+            <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-info/10 blur-2xl pointer-events-none" />
+            <div className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-primary/20 blur-2xl pointer-events-none" />
 
             <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-blue-200 mb-6">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-on-primary/10 backdrop-blur-md border border-on-primary/15 text-[11px] font-semibold text-on-primary-muted mb-6">
+                <span className="w-2 h-2 rounded-full bg-success-bright animate-pulse"></span>
                 Portal Terpadu Sekolah Digital
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-on-primary leading-tight">
                 Mulai Pembelajaran <br />
-                <span className="text-blue-400">Efektif & Terstruktur</span>
+                <span className="text-info">Efektif & Terstruktur</span>
               </h1>
 
-              <p className="mt-3 text-xs leading-relaxed text-slate-300">
+              <p className="mt-3 text-xs leading-relaxed text-ink-body">
                 Akses materi, kerjakan tugas, pantau kuis & ujian harian, serta rekapitulasi nilai dalam satu ekosistem e-learning terpadu.
               </p>
 
               {/* Feature Points */}
               <div className="mt-8 space-y-4">
-                <div className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                  <div className="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center text-sm shrink-0 mt-0.5">
+                <div className="flex items-start gap-3 p-3 rounded-2xl bg-on-primary/5 border border-on-primary/10 backdrop-blur-sm">
+                  <div className="w-8 h-8 rounded-xl bg-info/20 text-on-primary-muted flex items-center justify-center text-sm shrink-0 mt-0.5">
                     📚
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-white">Materi & Penugasan Lengkap</h3>
-                    <p className="text-[11px] text-slate-300 leading-snug mt-0.5">
+                    <h3 className="text-xs font-bold text-on-primary">Materi & Penugasan Lengkap</h3>
+                    <p className="text-[11px] text-ink-body leading-snug mt-0.5">
                       Modul PDF, lampiran eksternal, dan deadline tugas otomatis.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                  <div className="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-sm shrink-0 mt-0.5">
+                <div className="flex items-start gap-3 p-3 rounded-2xl bg-on-primary/5 border border-on-primary/10 backdrop-blur-sm">
+                  <div className="w-8 h-8 rounded-xl bg-accent-indigo/20 text-accent-indigo-border flex items-center justify-center text-sm shrink-0 mt-0.5">
                     ⏱️
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-white">Kuis & CBT Ujian Mandiri</h3>
-                    <p className="text-[11px] text-slate-300 leading-snug mt-0.5">
+                    <h3 className="text-xs font-bold text-on-primary">Kuis & CBT Ujian Mandiri</h3>
+                    <p className="text-[11px] text-ink-body leading-snug mt-0.5">
                       Sistem asesmen formatif kuis & sumatif ujian dengan timer langsung.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                  <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-sm shrink-0 mt-0.5">
+                <div className="flex items-start gap-3 p-3 rounded-2xl bg-on-primary/5 border border-on-primary/10 backdrop-blur-sm">
+                  <div className="w-8 h-8 rounded-xl bg-success-bright/20 text-success-border flex items-center justify-center text-sm shrink-0 mt-0.5">
                     🔒
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-white">Multi-Role Terproteksi</h3>
-                    <p className="text-[11px] text-slate-300 leading-snug mt-0.5">
+                    <h3 className="text-xs font-bold text-on-primary">Multi-Role Terproteksi</h3>
+                    <p className="text-[11px] text-ink-body leading-snug mt-0.5">
                       Hak akses terpisah untuk Siswa, Guru, Admin, Kurikulum & Pimpinan.
                     </p>
                   </div>
@@ -165,36 +165,36 @@ export default function LoginPage() {
             </div>
 
             {/* Bottom mini badge */}
-            <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400 relative z-10">
+            <div className="mt-8 pt-6 border-t border-on-primary/10 flex items-center justify-between text-[11px] text-ink-muted relative z-10">
               <span>SMK Citra Negara</span>
-              <span className="font-medium text-slate-300">Tahun Ajaran 2026/2027</span>
+              <span className="font-medium text-ink-body">Tahun Ajaran 2026/2027</span>
             </div>
           </div>
 
           {/* ================= RIGHT SIDE (LOGIN FORM) ================= */}
-          <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center bg-white">
+          <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center bg-surface">
             <div className="max-w-md w-full mx-auto">
               
               <div className="mb-8">
-                <h2 className="text-2xl font-extrabold text-[#172b4d] tracking-tight">
+                <h2 className="text-2xl font-extrabold text-ink-strong tracking-tight">
                   Selamat Datang! 👋
                 </h2>
-                <p className="text-xs text-slate-500 mt-1.5 font-medium leading-relaxed">
+                <p className="text-xs text-ink-muted mt-1.5 font-medium leading-relaxed">
                   Masukkan NIS / Username / Email serta kata sandi Anda untuk melanjutkan ke dasbor akun.
                 </p>
               </div>
 
               {/* Error Message Box */}
               {error && (
-                <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-3 animate-in fade-in duration-200">
-                  <div className="w-6 h-6 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold shrink-0 mt-0.5">
+                <div className="mb-6 p-4 rounded-2xl bg-danger-soft border border-accent-rose-border text-danger-strong text-xs flex items-start gap-3 animate-in fade-in duration-200">
+                  <div className="w-6 h-6 rounded-full bg-accent-rose-soft text-danger flex items-center justify-center font-bold shrink-0 mt-0.5">
                     ⚠️
                   </div>
                   <div className="space-y-1">
-                    <p className="font-semibold text-rose-900">Kendala Masuk Akun</p>
-                    <p className="leading-relaxed text-rose-700">{error}</p>
+                    <p className="font-semibold text-danger-strong">Kendala Masuk Akun</p>
+                    <p className="leading-relaxed text-accent-rose">{error}</p>
                     {error.includes("Laragon") && (
-                      <p className="mt-1 text-[11px] bg-rose-100/70 p-2 rounded-lg text-rose-900 font-medium">
+                      <p className="mt-1 text-[11px] bg-accent-rose-soft/70 p-2 rounded-lg text-danger-strong font-medium">
                         👉 Solusi: Buka aplikasi Laragon di komputer Anda, lalu klik tombol <b>&quot;Start All&quot;</b> agar database MySQL aktif.
                       </p>
                     )}
@@ -205,11 +205,11 @@ export default function LoginPage() {
               {/* Form */}
               <form onSubmit={handleLogin} className="space-y-5">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Email, Username, atau NIS Siswa <span className="text-rose-500">*</span>
+                  <label className="block text-xs font-bold text-ink-body mb-1.5">
+                    Email, Username, atau NIS Siswa <span className="text-danger">*</span>
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink-subtle">
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                       </svg>
@@ -220,20 +220,20 @@ export default function LoginPage() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Contoh: 10245678 / ahmad_siswa / guru@sekolah.sch.id"
                       required
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#003399] focus:ring-4 focus:ring-blue-100 transition shadow-sm"
+                      className="w-full pl-10 pr-4 py-3 bg-app border border-line rounded-xl text-xs text-ink placeholder:text-ink-subtle focus:bg-surface focus:outline-none focus:border-primary focus:ring-4 focus:ring-on-primary-muted transition shadow-sm"
                     />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-bold text-slate-700">
-                      Kata Sandi <span className="text-rose-500">*</span>
+                    <label className="block text-xs font-bold text-ink-body">
+                      Kata Sandi <span className="text-danger">*</span>
                     </label>
-                    <span className="text-[11px] text-slate-400">Default: admin123</span>
+                    <span className="text-[11px] text-ink-subtle">Default: admin123</span>
                   </div>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink-subtle">
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                       </svg>
@@ -244,12 +244,12 @@ export default function LoginPage() {
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Masukkan kata sandi akun Anda"
                       required
-                      className="w-full pl-10 pr-11 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#003399] focus:ring-4 focus:ring-blue-100 transition shadow-sm"
+                      className="w-full pl-10 pr-11 py-3 bg-app border border-line rounded-xl text-xs text-ink placeholder:text-ink-subtle focus:bg-surface focus:outline-none focus:border-primary focus:ring-4 focus:ring-on-primary-muted transition shadow-sm"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 transition"
+                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-ink-subtle hover:text-ink-secondary transition"
                       aria-label="Tampilkan password"
                     >
                       {showPassword ? (
@@ -271,9 +271,9 @@ export default function LoginPage() {
                     <input
                       type="checkbox"
                       id="remember"
-                      className="w-4 h-4 rounded border-slate-300 text-[#003399] focus:ring-[#003399] accent-[#003399] cursor-pointer"
+                      className="w-4 h-4 rounded border-line-strong text-primary-text focus:ring-primary accent-primary cursor-pointer"
                     />
-                    <span className="text-slate-600 font-medium">Ingat saya di perangkat ini</span>
+                    <span className="text-ink-secondary font-medium">Ingat saya di perangkat ini</span>
                   </label>
 
                   <a
@@ -282,7 +282,7 @@ export default function LoginPage() {
                       e.preventDefault();
                       alert("Silakan hubungi staf administrator atau tim kurikulum sekolah untuk mereset kata sandi akun Anda.");
                     }}
-                    className="font-semibold text-[#003399] hover:underline"
+                    className="font-semibold text-primary-text hover:underline"
                   >
                     Lupa Password?
                   </a>
@@ -291,15 +291,15 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className={`w-full py-3.5 px-4 rounded-xl text-xs font-bold text-white transition-all shadow-md shadow-blue-900/15 flex items-center justify-center gap-2 ${
+                  className={`w-full py-3.5 px-4 rounded-xl text-xs font-bold text-on-primary transition-all shadow-md shadow-primary-soft-strong/15 flex items-center justify-center gap-2 ${
                     isLoading
-                      ? "bg-slate-400 cursor-not-allowed"
-                      : "bg-[#003399] hover:bg-[#002673] active:scale-[0.99]"
+                      ? "bg-ink-subtle cursor-not-allowed"
+                      : "bg-primary hover:bg-primary-active active:scale-[0.99]"
                   }`}
                 >
                   {isLoading ? (
                     <>
-                      <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                      <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-on-primary" fill="none" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
@@ -317,22 +317,22 @@ export default function LoginPage() {
               </form>
 
               {/* Roles quick guide */}
-              <div className="mt-8 pt-6 border-t border-slate-100">
-                <p className="text-[11px] font-semibold text-slate-500 mb-2.5 text-center">
+              <div className="mt-8 pt-6 border-t border-line-subtle">
+                <p className="text-[11px] font-semibold text-ink-muted mb-2.5 text-center">
                   Panduan Kredensial Akses Peran:
                 </p>
                 <div className="grid grid-cols-3 gap-2 text-center text-[10px]">
-                  <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                    <p className="font-bold text-slate-700">Siswa</p>
-                    <p className="text-slate-500">NIS / Username</p>
+                  <div className="p-2 rounded-xl bg-app border border-line-subtle">
+                    <p className="font-bold text-ink-body">Siswa</p>
+                    <p className="text-ink-muted">NIS / Username</p>
                   </div>
-                  <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                    <p className="font-bold text-slate-700">Guru</p>
-                    <p className="text-slate-500">Email / Username</p>
+                  <div className="p-2 rounded-xl bg-app border border-line-subtle">
+                    <p className="font-bold text-ink-body">Guru</p>
+                    <p className="text-ink-muted">Email / Username</p>
                   </div>
-                  <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                    <p className="font-bold text-slate-700">Admin</p>
-                    <p className="text-slate-500">admin / Email</p>
+                  <div className="p-2 rounded-xl bg-app border border-line-subtle">
+                    <p className="font-bold text-ink-body">Admin</p>
+                    <p className="text-ink-muted">admin / Email</p>
                   </div>
                 </div>
               </div>
@@ -344,11 +344,11 @@ export default function LoginPage() {
       </div>
 
       {/* ================= FOOTER ================= */}
-      <footer className="w-full bg-[#10294d] text-white py-6 border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <footer className="w-full bg-primary-navy text-on-primary py-6 border-t border-ink">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-subtle">
           <div className="flex items-center gap-2">
             <span className="text-base">🎓</span>
-            <span className="font-bold text-white tracking-wide">EDU CLASS</span>
+            <span className="font-bold text-on-primary tracking-wide">EDU CLASS</span>
             <span>— Sistem Pembelajaran Terpadu SMK Citra Negara</span>
           </div>
           <div>

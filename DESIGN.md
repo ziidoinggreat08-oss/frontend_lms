@@ -119,3 +119,37 @@ Cardbox statistik di dasbor dirancang memiliki *micro-interaction*:
 3. **Siswa**: Berorientasi pada fokus belajar (*Student-Centric*), minim distraksi, banner motivasi belajar, pengingat tenggat tugas berwarna tegas, dan tombol aksi pengumpulan tugas yang mencolok.
 4. **Kurikulum**: Berorientasi pada pengawasan mutu (*Monitoring & Analytics*), visualisasi statistik rombel, alokasi pengajar, pratinjau soal ujian tanpa hak merusak data, dan format rekapitulasi nilai siap cetak.
 5. **Kepala Sekolah**: Berorientasi pada pembacaan eksekutif (*Executive Summary*), grafik ringkasan makro, indikator kinerja sekolah, dan tombol ekspor dokumen resmi.
+
+---
+
+## 5. 🎛️ Sentralisasi Token CSS (`app/globals.css`)
+
+Seluruh warna, background, border, warna status semantik, aksen, dan tipografi aplikasi kini dipusatkan di `app/globals.css` melalui blok `:root` (Light Mode), `html.dark` (Dark Mode), dan `@theme inline` (Tailwind CSS v4).
+
+- **Typography**: `--font-family-sans`, `--font-family-display`, `--font-family-mono` (di-load langsung lewat `@import url(...)` di `globals.css`).
+- **Brand & Surface**: `bg-primary`, `bg-primary-hover`, `bg-primary-deep`, `bg-primary-midnight`, `bg-app`, `bg-surface`, `bg-surface-muted`, `border-line`, `text-ink`, `text-ink-muted`, `text-on-primary`.
+- **Semantic Status**: `bg-success-soft text-success`, `bg-warning-soft text-warning`, `bg-danger-soft text-danger`, `bg-info-soft text-info`.
+- **Accents**: `bg-accent-indigo-soft text-accent-indigo`, `bg-accent-teal-soft text-accent-teal`, `bg-accent-purple-soft text-accent-purple`, `bg-accent-rose-soft text-accent-rose`.
+
+> **Aturan**: Dilarang menulis warna hex langsung (`#003399`, dll.) atau kelas palet bawaan (`bg-white`, `bg-slate-50`, `text-slate-800`, dll.) di file `page.tsx` / `layout.tsx`. Seluruh perubahan tema dan font cukup dilakukan di `app/globals.css`.
+
+---
+
+## 6. 🟣 Pembaruan Tema Utama: Obsidian Purple (`#14121A`, `#9333EA`, `#DDD6FE`)
+
+Mulai pembaruan ini, tema utama aplikasi menggunakan **Obsidian Purple** yang dikendalikan penuh dari `app/globals.css`:
+
+| Peran Visual | Token CSS | Nilai HEX / RGBA | Penggunaan |
+|:---|:---|:---:|:---|
+| **Background Utama** | `--bg-app` (`bg-app`) | `#14121A` | Kanvas utama seluruh halaman website. |
+| **Surface Kartu & Modal** | `--bg-surface` (`bg-surface`) | `#1C1926` | Kartu, tabel, header, modal dialog, dan input. |
+| **Surface Sekunder & Border** | `--bg-surface-muted`, `--border-line` | `#242031`, `#2D283E` | Baris hover, divider, dan garis tepi kartu. |
+| **Accent / Primary CTA** | `--primary` (`bg-primary`) | `#9333EA` | Tombol utama, item navigasi aktif, badge utama, ikon sorot. |
+| **Accent Hover / Active** | `--primary-hover`, `--primary-active` | `#A855F7`, `#7E22CE` | Interaksi hover & tekan pada tombol utama. |
+| **Highlight & Teks Sekunder** | `--primary-text`, `--on-primary-muted` | `#DDD6FE` | Teks highlight, label aktif, dan aksen lavender lembut. |
+| **Teks Utama** | `--text-ink`, `--text-ink-strong` | `#F5F3FF`, `#FFFFFF` | Judul dan teks konten utama berdaya kontras tinggi ($\ge 4.5:1$). |
+
+### Aturan Pemisahan Token Background vs Teks (Obsidian Purple)
+- Token `primary-deep` (`#1E182B`) dan `primary-midnight` (`#161221`) **HANYA** boleh digunakan untuk background banner/sidebar (`bg-primary-deep`, `bg-primary-midnight`), **dilarang** digunakan untuk warna teks (`text-*`).
+- **Teks Judul & Angka KPI**: Wajib menggunakan `text-ink-strong` (`#FFFFFF`) atau `text-ink` (`#F5F3FF`).
+- **Teks Highlight, Link, & Label Aksen**: Wajib menggunakan `text-primary-text` (`#DDD6FE`) agar memiliki kontras tinggi ($\ge 10:1$) di atas latar `#14121A` dan `#1C1926`.

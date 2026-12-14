@@ -89,16 +89,16 @@ export default function KepalaSekolahLaporanPage() {
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Top action buttons (hidden when printing) */}
-      <div className="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
+      <div className="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface p-6 rounded-3xl border border-line/80 shadow-xs">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[11px] font-bold text-[#003399] mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-soft text-[11px] font-bold text-primary-text mb-2">
             <span>📄</span>
             <span>Pelaporan Resmi Sekolah (Read-Only)</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-black text-ink tracking-tight">
             Laporan Kinerja & Akademik Lembaga
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-ink-muted mt-1">
             Format laporan resmi eksekutif siap cetak atau ekspor ke dokumen administrasi sekolah.
           </p>
         </div>
@@ -106,14 +106,14 @@ export default function KepalaSekolahLaporanPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition shadow-2xs"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-line bg-surface hover:bg-app text-ink-body text-xs font-bold transition shadow-2xs"
           >
             <span>📥</span>
             <span>Unduh CSV / Data</span>
           </button>
           <button
             onClick={handlePrint}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#003399] hover:bg-[#002673] text-white text-xs font-bold transition shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-active text-on-primary text-xs font-bold transition shadow-sm"
           >
             <span>🖨️</span>
             <span>Cetak Dokumen Resmi</span>
@@ -122,20 +122,20 @@ export default function KepalaSekolahLaporanPage() {
       </div>
 
       {/* ================= PRINTABLE OFFICIAL REPORT SHEET ================= */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 p-8 sm:p-12 shadow-sm print:border-none print:shadow-none print:p-0">
+      <div className="bg-surface rounded-3xl border border-line/80 p-8 sm:p-12 shadow-sm print:border-none print:shadow-none print:p-0">
         {/* Kop Surat Sekolah */}
-        <div className="border-b-2 border-slate-900 pb-5 text-center flex flex-col sm:flex-row items-center justify-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-[#003399] text-white text-3xl font-black flex items-center justify-center shrink-0">
+        <div className="border-b-2 border-ink-strong pb-5 text-center flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="w-16 h-16 rounded-2xl bg-primary text-on-primary text-3xl font-black flex items-center justify-center shrink-0">
             🎓
           </div>
           <div>
-            <h2 className="text-xl font-black text-slate-900 tracking-tight uppercase">
+            <h2 className="text-xl font-black text-ink-strong tracking-tight uppercase">
               SMK CITRA NEGARA KOTA DEPOK
             </h2>
-            <p className="text-xs font-semibold text-slate-700 uppercase tracking-wide">
+            <p className="text-xs font-semibold text-ink-body uppercase tracking-wide">
               SISTEM INFORMASI PEMBELAJARAN TERPADU &bull; EDU CLASS
             </p>
-            <p className="text-[11px] text-slate-500 mt-0.5">
+            <p className="text-[11px] text-ink-muted mt-0.5">
               Jl. Tanah Baru II No. 99, Beji, Kecamatan Beji, Kota Depok, Jawa Barat 16421 &bull; Telp: (021) 7720-3344
             </p>
           </div>
@@ -143,59 +143,59 @@ export default function KepalaSekolahLaporanPage() {
 
         {/* Judul Laporan */}
         <div className="text-center my-6">
-          <h3 className="text-base font-extrabold text-slate-900 uppercase underline decoration-2">
+          <h3 className="text-base font-extrabold text-ink-strong uppercase underline decoration-2">
             LAPORAN EKSEKUTIF KINERJA AKADEMIK DAN KELEMBAGAAN
           </h3>
-          <p className="text-xs text-slate-600 mt-1 font-medium">
+          <p className="text-xs text-ink-secondary mt-1 font-medium">
             Tahun Ajaran 2025/2026 &bull; Semester Ganjil
           </p>
         </div>
 
         {/* Ringkasan Makro */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6 p-4 rounded-2xl bg-app border border-line text-center">
           <div>
-            <p className="text-[10px] text-slate-400 font-bold uppercase">Total Rombel</p>
-            <p className="text-lg font-black text-slate-800">{laporanData?.rombel?.length || 6} Kelas</p>
+            <p className="text-[10px] text-ink-subtle font-bold uppercase">Total Rombel</p>
+            <p className="text-lg font-black text-ink">{laporanData?.rombel?.length || 6} Kelas</p>
           </div>
           <div>
-            <p className="text-[10px] text-slate-400 font-bold uppercase">Total Pendidik</p>
-            <p className="text-lg font-black text-slate-800">{laporanData?.guru?.length || 4} Guru</p>
+            <p className="text-[10px] text-ink-subtle font-bold uppercase">Total Pendidik</p>
+            <p className="text-lg font-black text-ink">{laporanData?.guru?.length || 4} Guru</p>
           </div>
           <div>
-            <p className="text-[10px] text-slate-400 font-bold uppercase">Estimasi Siswa</p>
-            <p className="text-lg font-black text-[#003399]">183 Siswa</p>
+            <p className="text-[10px] text-ink-subtle font-bold uppercase">Estimasi Siswa</p>
+            <p className="text-lg font-black text-primary-text">183 Siswa</p>
           </div>
           <div>
-            <p className="text-[10px] text-slate-400 font-bold uppercase">Ketuntasan KKM</p>
-            <p className="text-lg font-black text-emerald-600">88.5% Tuntas</p>
+            <p className="text-[10px] text-ink-subtle font-bold uppercase">Ketuntasan KKM</p>
+            <p className="text-lg font-black text-success-bright">88.5% Tuntas</p>
           </div>
         </div>
 
         {/* Tabel 1: Distribusi Siswa per Rombel */}
         <div className="my-6">
-          <h4 className="text-xs font-bold text-slate-800 mb-2 uppercase flex items-center gap-2">
+          <h4 className="text-xs font-bold text-ink mb-2 uppercase flex items-center gap-2">
             <span>1.</span>
             <span>Distribusi Rombongan Belajar (Kelas & Konsentrasi Jurusan)</span>
           </h4>
-          <table className="w-full text-left text-xs border border-slate-200">
+          <table className="w-full text-left text-xs border border-line">
             <thead>
-              <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
-                <th className="p-2 border-r border-slate-200 w-10 text-center">No</th>
-                <th className="p-2 border-r border-slate-200">Nama Kelas</th>
-                <th className="p-2 border-r border-slate-200">Tingkat</th>
-                <th className="p-2 border-r border-slate-200">Konsentrasi Keahlian</th>
-                <th className="p-2 border-r border-slate-200">Wali Kelas Pengampu</th>
+              <tr className="bg-surface-muted text-ink-body font-bold border-b border-line">
+                <th className="p-2 border-r border-line w-10 text-center">No</th>
+                <th className="p-2 border-r border-line">Nama Kelas</th>
+                <th className="p-2 border-r border-line">Tingkat</th>
+                <th className="p-2 border-r border-line">Konsentrasi Keahlian</th>
+                <th className="p-2 border-r border-line">Wali Kelas Pengampu</th>
                 <th className="p-2 text-center">Jumlah Siswa</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-line">
               {laporanData?.rombel?.map((r: any, idx: number) => (
-                <tr key={idx} className="hover:bg-slate-50">
-                  <td className="p-2 border-r border-slate-200 text-center">{idx + 1}</td>
-                  <td className="p-2 border-r border-slate-200 font-bold">{r.nama_kelas}</td>
-                  <td className="p-2 border-r border-slate-200">{r.tingkat}</td>
-                  <td className="p-2 border-r border-slate-200">{r.jurusan}</td>
-                  <td className="p-2 border-r border-slate-200">{r.wali_kelas}</td>
+                <tr key={idx} className="hover:bg-app">
+                  <td className="p-2 border-r border-line text-center">{idx + 1}</td>
+                  <td className="p-2 border-r border-line font-bold">{r.nama_kelas}</td>
+                  <td className="p-2 border-r border-line">{r.tingkat}</td>
+                  <td className="p-2 border-r border-line">{r.jurusan}</td>
+                  <td className="p-2 border-r border-line">{r.wali_kelas}</td>
                   <td className="p-2 text-center font-bold">{r.jumlah_siswa} Siswa</td>
                 </tr>
               ))}
@@ -205,32 +205,32 @@ export default function KepalaSekolahLaporanPage() {
 
         {/* Tabel 2: Beban Mengajar Dewan Guru */}
         <div className="my-6">
-          <h4 className="text-xs font-bold text-slate-800 mb-2 uppercase flex items-center gap-2">
+          <h4 className="text-xs font-bold text-ink mb-2 uppercase flex items-center gap-2">
             <span>2.</span>
             <span>Rekapitulasi Ketenagaan dan Beban Mengajar Pendidik</span>
           </h4>
-          <table className="w-full text-left text-xs border border-slate-200">
+          <table className="w-full text-left text-xs border border-line">
             <thead>
-              <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
-                <th className="p-2 border-r border-slate-200 w-10 text-center">No</th>
-                <th className="p-2 border-r border-slate-200">NIP</th>
-                <th className="p-2 border-r border-slate-200">Nama Guru & Gelar</th>
-                <th className="p-2 border-r border-slate-200 text-center">L/P</th>
-                <th className="p-2 border-r border-slate-200 text-center">Mata Pelajaran</th>
-                <th className="p-2 border-r border-slate-200 text-center">Jumlah Rombel</th>
+              <tr className="bg-surface-muted text-ink-body font-bold border-b border-line">
+                <th className="p-2 border-r border-line w-10 text-center">No</th>
+                <th className="p-2 border-r border-line">NIP</th>
+                <th className="p-2 border-r border-line">Nama Guru & Gelar</th>
+                <th className="p-2 border-r border-line text-center">L/P</th>
+                <th className="p-2 border-r border-line text-center">Mata Pelajaran</th>
+                <th className="p-2 border-r border-line text-center">Jumlah Rombel</th>
                 <th className="p-2 text-center">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-line">
               {laporanData?.guru?.map((g: any, idx: number) => (
-                <tr key={idx} className="hover:bg-slate-50">
-                  <td className="p-2 border-r border-slate-200 text-center">{idx + 1}</td>
-                  <td className="p-2 border-r border-slate-200 font-mono text-[11px]">{g.nip}</td>
-                  <td className="p-2 border-r border-slate-200 font-bold">{g.nama_lengkap}</td>
-                  <td className="p-2 border-r border-slate-200 text-center">{g.jenis_kelamin}</td>
-                  <td className="p-2 border-r border-slate-200 text-center font-semibold">{g.total_mapel} Mapel</td>
-                  <td className="p-2 border-r border-slate-200 text-center">{g.total_kelas} Rombel</td>
-                  <td className="p-2 text-center font-bold text-emerald-700">{g.status}</td>
+                <tr key={idx} className="hover:bg-app">
+                  <td className="p-2 border-r border-line text-center">{idx + 1}</td>
+                  <td className="p-2 border-r border-line font-mono text-[11px]">{g.nip}</td>
+                  <td className="p-2 border-r border-line font-bold">{g.nama_lengkap}</td>
+                  <td className="p-2 border-r border-line text-center">{g.jenis_kelamin}</td>
+                  <td className="p-2 border-r border-line text-center font-semibold">{g.total_mapel} Mapel</td>
+                  <td className="p-2 border-r border-line text-center">{g.total_kelas} Rombel</td>
+                  <td className="p-2 text-center font-bold text-success">{g.status}</td>
                 </tr>
               ))}
             </tbody>
@@ -238,19 +238,19 @@ export default function KepalaSekolahLaporanPage() {
         </div>
 
         {/* Tanda Tangan Resmi Kepala Sekolah */}
-        <div className="mt-12 pt-6 flex justify-between items-end text-xs text-slate-700">
+        <div className="mt-12 pt-6 flex justify-between items-end text-xs text-ink-body">
           <div>
-            <p className="text-[11px] text-slate-400">Dokumen Sah Terverifikasi Edu Class</p>
-            <p className="text-[10px] text-slate-400">Dicetak pada: {new Date().toLocaleDateString("id-ID", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</p>
+            <p className="text-[11px] text-ink-subtle">Dokumen Sah Terverifikasi Edu Class</p>
+            <p className="text-[10px] text-ink-subtle">Dicetak pada: {new Date().toLocaleDateString("id-ID", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</p>
           </div>
 
           <div className="text-center w-64 space-y-1">
             <p>Kota Depok, {new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}</p>
             <p className="font-bold">Kepala Sekolah SMK Citra Negara,</p>
             <div className="h-20 flex items-center justify-center">
-              <span className="font-serif italic text-slate-300 select-none text-xl">[ Tanda Tangan ]</span>
+              <span className="font-serif italic text-ink-muted select-none text-xl">[ Tanda Tangan ]</span>
             </div>
-            <p className="font-black text-slate-900 underline uppercase">
+            <p className="font-black text-ink-strong underline uppercase">
               {laporanData?.sekolah?.kepala_sekolah || "Drs. H. Mulyadi, M.M."}
             </p>
             <p className="font-mono text-[11px]">NIP. {laporanData?.sekolah?.nip_kepsek || "196803121995121001"}</p>

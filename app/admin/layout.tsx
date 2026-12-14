@@ -38,7 +38,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (!user) {
     return (
-      <div className="flex h-screen items-center justify-center text-slate-500 text-sm">
+      <div className="flex h-screen items-center justify-center text-ink-muted text-sm">
         Memuat portal admin...
       </div>
     );
@@ -50,15 +50,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const navItemClass = (active: boolean) =>
     `flex items-center gap-3 w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition duration-150 ${
       active
-        ? "bg-[#003399] text-white shadow-sm"
-        : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+        ? "bg-primary text-on-primary shadow-sm"
+        : "text-ink-body hover:bg-surface-muted hover:text-ink-strong"
     }`;
 
   const subNavItemClass = (active: boolean) =>
     `flex items-center gap-2.5 w-full text-left px-3.5 py-2 rounded-lg text-xs font-medium transition duration-150 ${
       active
-        ? "bg-blue-50 text-[#003399] font-bold"
-        : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+        ? "bg-primary-soft text-primary-text font-bold"
+        : "text-ink-secondary hover:text-ink-strong hover:bg-app"
     }`;
 
   const getPageTitle = () => {
@@ -75,16 +75,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#f8fafc] text-slate-800">
+    <div className="flex h-screen overflow-hidden bg-app text-ink">
       {/* Sidebar Admin */}
-      <aside className="w-[260px] bg-white border-r border-slate-200 shadow-xs flex flex-col z-10 shrink-0">
-        <div className="flex h-16 items-center px-6 border-b border-slate-100 gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#003399] text-white font-black text-lg shadow-xs">
+      <aside className="w-[260px] bg-surface border-r border-line shadow-xs flex flex-col z-10 shrink-0">
+        <div className="flex h-16 items-center px-6 border-b border-line-subtle gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-on-primary font-black text-lg shadow-xs">
             🎓
           </div>
           <div>
-            <h1 className="text-base font-extrabold text-[#003399] tracking-wider leading-none">EDU CLASS</h1>
-            <p className="text-[10px] text-slate-400 font-medium mt-0.5">Portal Administrator</p>
+            <h1 className="text-base font-extrabold text-primary-text tracking-wider leading-none">EDU CLASS</h1>
+            <p className="text-[10px] text-ink-subtle font-medium mt-0.5">Portal Administrator</p>
           </div>
         </div>
 
@@ -99,7 +99,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
           {/* Pengguna Sekolah */}
           <div>
-            <h3 className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-2 px-3">
+            <h3 className="text-ink-subtle text-[10px] font-bold uppercase tracking-wider mb-2 px-3">
               Manajemen Pengguna
             </h3>
             <div className="space-y-1">
@@ -116,7 +116,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
           {/* Master Akademik (Accordion) */}
           <div>
-            <h3 className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-2 px-3">
+            <h3 className="text-ink-subtle text-[10px] font-bold uppercase tracking-wider mb-2 px-3">
               Data Akademik
             </h3>
             <div className="space-y-1">
@@ -124,8 +124,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 onClick={() => setIsDataAkademikOpen(!isDataAkademikOpen)}
                 className={`flex items-center justify-between w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition ${
                   (isActive("/admin/jurusan") || isActive("/admin/kelas") || isActive("/admin/mata-pelajaran")) && !isDataAkademikOpen
-                    ? "bg-[#003399] text-white shadow-sm"
-                    : "text-slate-700 hover:bg-slate-100"
+                    ? "bg-primary text-on-primary shadow-sm"
+                    : "text-ink-body hover:bg-surface-muted"
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -138,7 +138,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               </button>
 
               {isDataAkademikOpen && (
-                <div className="mt-1 pl-3 space-y-1 border-l-2 border-slate-100 ml-4">
+                <div className="mt-1 pl-3 space-y-1 border-l-2 border-line-subtle ml-4">
                   <Link href="/admin/jurusan" className={subNavItemClass(isActive("/admin/jurusan"))}>
                     <span>🏢</span>
                     <span>Jurusan</span>
@@ -158,7 +158,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
           {/* Pimpinan & Staf */}
           <div>
-            <h3 className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-2 px-3">
+            <h3 className="text-ink-subtle text-[10px] font-bold uppercase tracking-wider mb-2 px-3">
               Pimpinan &amp; Staf
             </h3>
             <div className="space-y-1">
@@ -175,7 +175,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
           {/* Akun Administrator */}
           <div>
-            <h3 className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-2 px-3">
+            <h3 className="text-ink-subtle text-[10px] font-bold uppercase tracking-wider mb-2 px-3">
               Akun Saya
             </h3>
             <div className="space-y-1">
@@ -188,19 +188,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
 
         {/* User Card & Logout */}
-        <div className="border-t border-slate-100 p-4 bg-slate-50/70 mt-auto shrink-0">
+        <div className="border-t border-line-subtle p-4 bg-app/70 mt-auto shrink-0">
           <div className="flex items-center gap-3 mb-3">
-            <div className="h-8 w-8 rounded-full bg-[#003399] flex items-center justify-center font-bold text-xs text-white shrink-0 shadow-xs">
+            <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center font-bold text-xs text-on-primary shrink-0 shadow-xs">
               {user.username?.charAt(0).toUpperCase() || "A"}
             </div>
             <div className="overflow-hidden">
-              <p className="text-xs font-bold text-slate-800 truncate">{user.username}</p>
-              <p className="text-[10px] text-slate-400 capitalize">{user.role || "Administrator"}</p>
+              <p className="text-xs font-bold text-ink truncate">{user.username}</p>
+              <p className="text-[10px] text-ink-subtle capitalize">{user.role || "Administrator"}</p>
             </div>
           </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 transition"
+            className="w-full flex items-center justify-center gap-2 rounded-xl border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger hover:bg-danger-soft transition"
           >
             Logout Keluar
           </button>
@@ -209,15 +209,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       {/* Main Content Area */}
       <div className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-8 shadow-xs shrink-0 backdrop-blur-md">
+        <header className="flex h-16 items-center justify-between border-b border-line bg-surface/95 px-8 shadow-xs shrink-0 backdrop-blur-md">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Edu Class / Admin</p>
-            <h2 className="text-base font-bold text-[#003399] capitalize leading-tight">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-ink-subtle">Edu Class / Admin</p>
+            <h2 className="text-base font-bold text-primary-text capitalize leading-tight">
               {getPageTitle()}
             </h2>
           </div>
-          <div className="flex items-center gap-2 text-xs text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full font-medium">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+          <div className="flex items-center gap-2 text-xs text-ink-secondary bg-surface-muted px-3 py-1.5 rounded-full font-medium">
+            <span className="w-2 h-2 rounded-full bg-success-bright inline-block animate-pulse"></span>
             Semester Aktif: 2025/2026 Ganjil
           </div>
         </header>

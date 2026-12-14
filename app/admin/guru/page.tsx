@@ -17,6 +17,14 @@ type Guru = {
   username: string;
   mata_pelajaran_ids?: number[];
   mata_pelajaran?: string[];
+  kelas_ids?: number[];
+  kelas_diampu?: string[];
+};
+
+type KelasOption = {
+  id: number;
+  nama_kelas: string;
+  tingkat?: string;
 };
 
 type MataPelajaran = {
@@ -30,6 +38,7 @@ type MataPelajaran = {
 export default function GuruPage() {
   const [data, setData] = useState<Guru[]>([]);
   const [mapelList, setMapelList] = useState<MataPelajaran[]>([]);
+  const [kelasList, setKelasList] = useState<KelasOption[]>([]);
   const [form, setForm] = useState({
     nip: "",
     nama_lengkap: "",
@@ -41,6 +50,7 @@ export default function GuruPage() {
     alamat: "",
     status: "aktif" as "aktif" | "nonaktif",
     mata_pelajaran_ids: [] as number[],
+    kelas_ids: [] as number[],
   });
   const [editingId, setEditingId] = useState<number | null>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -78,9 +88,24 @@ export default function GuruPage() {
     }
   };
 
+  const loadKelas = async () => {
+    try {
+      const res = await fetch(`${API_URL}/api/kelas`, {
+        headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` },
+      });
+      if (res.ok) {
+        const json = await res.json();
+        setKelasList(json || []);
+      }
+    } catch (e) {
+      console.error("Gagal memuat kelas:", e);
+    }
+  };
+
   useEffect(() => {
     loadData();
     loadMapel();
+    loadKelas();
   }, []);
 
   const openCreate = () => {
@@ -95,6 +120,7 @@ export default function GuruPage() {
       alamat: "",
       status: "aktif",
       mata_pelajaran_ids: [],
+      kelas_ids: [],
     });
     setEditingId(null);
     setError("");
@@ -113,6 +139,7 @@ export default function GuruPage() {
       alamat: item.alamat || "",
       status: item.status || "aktif",
       mata_pelajaran_ids: item.mata_pelajaran_ids || [],
+      kelas_ids: item.kelas_ids || [],
     });
     setEditingId(item.id);
     setError("");
@@ -133,6 +160,23 @@ export default function GuruPage() {
     setForm((prev) => ({
       ...prev,
       mata_pelajaran_ids: prev.mata_pelajaran_ids.filter((item) => item !== id),
+    }));
+  };
+
+  const handleAddKelas = (id: number) => {
+    if (!id) return;
+    if (!form.kelas_ids.includes(id)) {
+      setForm((prev) => ({
+        ...prev,
+        kelas_ids: [...prev.kelas_ids, id],
+      }));
+    }
+  };
+
+  const handleRemoveKelas = (id: number) => {
+    setForm((prev) => ({
+      ...prev,
+      kelas_ids: prev.kelas_ids.filter((item) => item !== id),
     }));
   };
 
@@ -192,33 +236,34 @@ export default function GuruPage() {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm p-6 max-w-6xl mx-auto mt-6 text-slate-800 border border-slate-100">
+    <div className="bg-surface rounded-xl shadow-sm p-6 max-w-6xl mx-auto mt-6 text-ink border border-line-subtle">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-[#1d3557]">Manajemen Guru</h1>
-          <p className="text-xs text-slate-500 mt-1">Kelola data tenaga pendidik, mata pelajaran yang diampu, dan akun login pengajar</p>
+          <h1 className="text-2xl font-bold text-ink-strong">Manajemen Guru</h1>
+          <p className="text-xs text-ink-muted mt-1">Kelola data tenaga pendidik, mata pelajaran yang diampu, dan akun login pengajar</p>
         </div>
         <button
           onClick={openCreate}
-          className="bg-[#003399] hover:bg-blue-800 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm"
+          className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm"
         >
           <span>+</span> Tambah Guru
         </button>
       </div>
 
       {message && (
-        <div className="mb-4 p-3 bg-emerald-50 text-emerald-700 rounded-lg border border-emerald-200 text-sm flex items-center gap-2">
+        <div className="mb-4 p-3 bg-success-soft text-success rounded-lg border border-success-border text-sm flex items-center gap-2">
           <span>✓</span> {message}
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200">
+      <div className="overflow-x-auto rounded-lg border border-line">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
-            <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-xs">
+            <tr className="bg-app border-b border-line text-ink-muted uppercase text-xs">
               <th className="p-4 font-semibold">NIP</th>
               <th className="p-4 font-semibold">Nama Lengkap</th>
               <th className="p-4 font-semibold">Mata Pelajaran Diampu</th>
+              <th className="p-4 font-semibold">Kelas Diampu</th>
               <th className="p-4 font-semibold">Akun (Username / Email)</th>
               <th className="p-4 font-semibold">L/P</th>
               <th className="p-4 font-semibold">No. Telepon</th>
@@ -229,49 +274,65 @@ export default function GuruPage() {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={8} className="p-8 text-center text-slate-500">Memuat data...</td>
+                <td colSpan={9} className="p-8 text-center text-ink-muted">Memuat data...</td>
               </tr>
             ) : data.length === 0 ? (
               <tr>
-                <td colSpan={8} className="p-8 text-center text-slate-500">Belum ada data guru</td>
+                <td colSpan={9} className="p-8 text-center text-ink-muted">Belum ada data guru</td>
               </tr>
             ) : (
               data.map((item) => (
-                <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50/80 transition">
-                  <td className="p-4 text-xs font-mono text-slate-600">
-                    {item.nip || <span className="text-slate-400 italic">Tanpa NIP</span>}
+                <tr key={item.id} className="border-b border-line-subtle hover:bg-app/80 transition">
+                  <td className="p-4 text-xs font-mono text-ink-secondary">
+                    {item.nip || <span className="text-ink-subtle italic">Tanpa NIP</span>}
                   </td>
-                  <td className="p-4 font-semibold text-slate-800">{item.nama_lengkap}</td>
+                  <td className="p-4 font-semibold text-ink">{item.nama_lengkap}</td>
                   <td className="p-4">
                     {item.mata_pelajaran && item.mata_pelajaran.length > 0 ? (
                       <div className="flex flex-wrap gap-1.5 max-w-xs">
                         {item.mata_pelajaran.map((nama, idx) => (
                           <span
                             key={idx}
-                            className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-[#003399] border border-blue-200"
+                            className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-soft text-primary-text border border-primary-border"
                           >
                             📖 {nama}
                           </span>
                         ))}
                       </div>
                     ) : (
-                      <span className="text-slate-400 text-xs italic">Belum ada mapel</span>
+                      <span className="text-ink-subtle text-xs italic">Belum ada mapel</span>
+                    )}
+                  </td>
+                  <td className="p-4">
+                    {item.kelas_diampu && item.kelas_diampu.length > 0 ? (
+                      <div className="flex flex-wrap gap-1.5 max-w-xs">
+                        {item.kelas_diampu.map((namaKelas, idx) => (
+                          <span
+                            key={idx}
+                            className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-indigo-soft text-accent-indigo border border-accent-indigo-border"
+                          >
+                            🏫 {namaKelas}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="text-ink-subtle text-xs italic">Belum ada kelas</span>
                     )}
                   </td>
                   <td className="p-4 text-xs">
-                    <p className="font-medium text-slate-800">{item.username}</p>
-                    <p className="text-slate-500">{item.email}</p>
+                    <p className="font-medium text-ink">{item.username}</p>
+                    <p className="text-ink-muted">{item.email}</p>
                   </td>
                   <td className="p-4 text-xs font-medium">
                     {item.jenis_kelamin === "L" ? "Laki-laki" : "Perempuan"}
                   </td>
-                  <td className="p-4 text-xs text-slate-600">{item.no_telepon || "-"}</td>
+                  <td className="p-4 text-xs text-ink-secondary">{item.no_telepon || "-"}</td>
                   <td className="p-4">
                     <span
                       className={`inline-block border px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                         item.status === "aktif"
-                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                          : "bg-red-50 text-red-600 border-red-200"
+                          ? "bg-success-soft text-success border-success-border"
+                          : "bg-danger-soft text-danger border-danger-border"
                       }`}
                     >
                       {item.status === "aktif" ? "Aktif" : "Nonaktif"}
@@ -280,13 +341,13 @@ export default function GuruPage() {
                   <td className="p-4 text-right whitespace-nowrap">
                     <button
                       onClick={() => openEdit(item)}
-                      className="text-blue-600 hover:text-blue-800 mr-4 font-medium text-xs hover:underline"
+                      className="text-info hover:text-primary-text mr-4 font-medium text-xs hover:underline"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => remove(item.id)}
-                      className="text-red-600 hover:text-red-800 font-medium text-xs hover:underline"
+                      className="text-danger hover:text-danger-strong font-medium text-xs hover:underline"
                     >
                       Hapus
                     </button>
@@ -299,30 +360,30 @@ export default function GuruPage() {
       </div>
 
       {isOpen && (
-        <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50 backdrop-blur-xs">
+        <div className="fixed inset-0 bg-overlay/50 flex items-center justify-center p-4 z-50 backdrop-blur-xs">
           <form
             onSubmit={save}
-            className="bg-white p-6 rounded-xl w-full max-w-xl shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150"
+            className="bg-surface p-6 rounded-xl w-full max-w-xl shadow-2xl border border-line-subtle max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150"
           >
-            <h2 className="text-xl font-bold mb-5 text-[#1d3557] border-b pb-3">
+            <h2 className="text-xl font-bold mb-5 text-ink-strong border-b pb-3">
               {editingId ? "Edit Data Guru" : "Tambah Guru Baru"}
             </h2>
 
             {error && (
-              <div className="mb-4 p-2.5 bg-red-50 text-red-600 rounded-lg border border-red-200 text-xs">
+              <div className="mb-4 p-2.5 bg-danger-soft text-danger rounded-lg border border-danger-border text-xs">
                 {error}
               </div>
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                   Nama Lengkap *
                 </label>
                 <input
                   type="text"
                   placeholder="Contoh: Dra. Siti Rahmawati, M.Pd"
-                  className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
+                  className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info focus:ring-1 focus:ring-info text-sm"
                   value={form.nama_lengkap}
                   onChange={(e) => setForm({ ...form, nama_lengkap: e.target.value })}
                   required
@@ -330,24 +391,24 @@ export default function GuruPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                   NIP
                 </label>
                 <input
                   type="text"
                   placeholder="Nomor Induk Pegawai"
-                  className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
+                  className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info focus:ring-1 focus:ring-info text-sm"
                   value={form.nip}
                   onChange={(e) => setForm({ ...form, nip: e.target.value })}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                   Jenis Kelamin *
                 </label>
                 <select
-                  className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 bg-white text-sm"
+                  className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info bg-surface text-sm"
                   value={form.jenis_kelamin}
                   onChange={(e) => setForm({ ...form, jenis_kelamin: e.target.value as "L" | "P" })}
                   required
@@ -359,12 +420,12 @@ export default function GuruPage() {
 
               {/* Pemilihan Mata Pelajaran yang Diampu (Multi-Select Badge) */}
               <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                   Mata Pelajaran yang Diampu *
                 </label>
                 
                 <select
-                  className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 bg-white text-sm mb-2"
+                  className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info bg-surface text-sm mb-2"
                   value=""
                   onChange={(e) => handleAddMapel(Number(e.target.value))}
                 >
@@ -379,9 +440,9 @@ export default function GuruPage() {
                 </select>
 
                 {/* Badge Tag Mapel Terpilih */}
-                <div className="min-h-[42px] p-2 bg-slate-50 border border-slate-200 rounded-lg flex flex-wrap gap-2 items-center">
+                <div className="min-h-[42px] p-2 bg-app border border-line rounded-lg flex flex-wrap gap-2 items-center">
                   {form.mata_pelajaran_ids.length === 0 ? (
-                    <span className="text-xs text-amber-600 font-medium italic">
+                    <span className="text-xs text-warning-bright font-medium italic">
                       ⚠️ Belum ada mata pelajaran dipilih (Wajib pilih minimal 1 mata pelajaran)
                     </span>
                   ) : (
@@ -390,13 +451,13 @@ export default function GuruPage() {
                       return (
                         <span
                           key={id}
-                          className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-100 text-[#003399] border border-blue-200 rounded-lg text-xs font-semibold shadow-2xs"
+                          className="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-soft text-primary-text border border-primary-border rounded-lg text-xs font-semibold shadow-2xs"
                         >
                           <span>📖 {mapel ? `${mapel.nama_mapel} (${mapel.kode_mapel})` : `Mapel #${id}`}</span>
                           <button
                             type="button"
                             onClick={() => handleRemoveMapel(id)}
-                            className="w-4 h-4 rounded-full bg-blue-200 hover:bg-blue-300 text-[#003399] flex items-center justify-center font-bold text-xs transition"
+                            className="w-4 h-4 rounded-full bg-primary-border hover:bg-primary-border text-primary-text flex items-center justify-center font-bold text-xs transition"
                             title="Hapus mata pelajaran"
                           >
                             ×
@@ -408,14 +469,64 @@ export default function GuruPage() {
                 </div>
               </div>
 
+              {/* Pemilihan Kelas yang Diampu (Multi-Select Badge) */}
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
+                  Kelas yang Diampu (Opsional)
+                </label>
+
+                <select
+                  className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info bg-surface text-sm mb-2"
+                  value=""
+                  onChange={(e) => handleAddKelas(Number(e.target.value))}
+                >
+                  <option value="">+ Pilih Kelas untuk Ditambahkan...</option>
+                  {kelasList
+                    .filter((k) => !form.kelas_ids.includes(k.id))
+                    .map((k) => (
+                      <option key={k.id} value={k.id}>
+                        {k.nama_kelas}
+                      </option>
+                    ))}
+                </select>
+
+                <div className="min-h-[42px] p-2 bg-app border border-line rounded-lg flex flex-wrap gap-2 items-center">
+                  {form.kelas_ids.length === 0 ? (
+                    <span className="text-xs text-ink-muted italic">
+                      Belum ada kelas dipilih (bisa diatur sekarang atau lewat menu Kurikulum)
+                    </span>
+                  ) : (
+                    form.kelas_ids.map((id) => {
+                      const kls = kelasList.find((k) => k.id === id);
+                      return (
+                        <span
+                          key={id}
+                          className="inline-flex items-center gap-1.5 px-3 py-1 bg-accent-indigo-soft text-accent-indigo border border-accent-indigo-border rounded-lg text-xs font-semibold shadow-2xs"
+                        >
+                          <span>🏫 {kls ? kls.nama_kelas : `Kelas #${id}`}</span>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveKelas(id)}
+                            className="w-4 h-4 rounded-full bg-accent-indigo-border text-accent-indigo flex items-center justify-center font-bold text-xs transition cursor-pointer"
+                            title="Hapus kelas"
+                          >
+                            ×
+                          </button>
+                        </span>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                   Username Akun *
                 </label>
                 <input
                   type="text"
                   placeholder="Username untuk login"
-                  className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
+                  className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info focus:ring-1 focus:ring-info text-sm"
                   value={form.username}
                   onChange={(e) => setForm({ ...form, username: e.target.value })}
                   required
@@ -423,13 +534,13 @@ export default function GuruPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                   Email Akun *
                 </label>
                 <input
                   type="email"
                   placeholder="guru@educlass.com"
-                  className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
+                  className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info focus:ring-1 focus:ring-info text-sm"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   required
@@ -437,13 +548,13 @@ export default function GuruPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                   {editingId ? "Password Baru (Opsional)" : "Password *"}
                 </label>
                 <input
                   type="password"
                   placeholder={editingId ? "Kosongkan jika tidak diubah" : "Minimal 6 karakter"}
-                  className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
+                  className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info focus:ring-1 focus:ring-info text-sm"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   {...(!editingId ? { required: true } : {})}
@@ -451,24 +562,24 @@ export default function GuruPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                   No. Telepon
                 </label>
                 <input
                   type="text"
                   placeholder="0812xxxxxxxx"
-                  className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
+                  className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info focus:ring-1 focus:ring-info text-sm"
                   value={form.no_telepon}
                   onChange={(e) => setForm({ ...form, no_telepon: e.target.value })}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                   Status Kepegawaian *
                 </label>
                 <select
-                  className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 bg-white text-sm"
+                  className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info bg-surface text-sm"
                   value={form.status}
                   onChange={(e) => setForm({ ...form, status: e.target.value as "aktif" | "nonaktif" })}
                   required
@@ -479,30 +590,30 @@ export default function GuruPage() {
               </div>
 
               <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
                   Alamat Rumah
                 </label>
                 <textarea
                   rows={2}
                   placeholder="Alamat domisili lengkap..."
-                  className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm resize-none"
+                  className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info focus:ring-1 focus:ring-info text-sm resize-none"
                   value={form.alamat}
                   onChange={(e) => setForm({ ...form, alamat: e.target.value })}
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 mt-7 pt-4 border-t border-slate-100">
+            <div className="flex justify-end gap-3 mt-7 pt-4 border-t border-line-subtle">
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-50 transition"
+                className="px-4 py-2 border border-line-strong text-ink-body rounded-lg text-sm font-semibold hover:bg-app transition"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 bg-[#003399] hover:bg-blue-800 text-white rounded-lg text-sm font-semibold transition shadow-sm"
+                className="px-5 py-2 bg-primary hover:bg-primary-hover text-on-primary rounded-lg text-sm font-semibold transition shadow-sm"
               >
                 Simpan
               </button>

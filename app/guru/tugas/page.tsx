@@ -219,41 +219,41 @@ export default function GuruTugasPage() {
     : data;
 
   return (
-    <div className="bg-white rounded-xl shadow-xs p-6 max-w-6xl mx-auto text-slate-800 border border-slate-200">
+    <div className="bg-surface rounded-xl shadow-xs p-6 max-w-6xl mx-auto text-ink border border-line">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-[#1d3557]">Tugas Siswa</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-bold text-ink-strong">Tugas Siswa</h1>
+          <p className="text-xs text-ink-muted mt-1">
             Buat tugas proyek, latihan mandiri dengan lampiran multi-file (PDF/Word/Screenshot), dan pantau pengumpulan siswa
           </p>
         </div>
         <button
           onClick={openCreate}
-          className="bg-[#003399] hover:bg-blue-800 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-xs cursor-pointer"
+          className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-xs cursor-pointer"
         >
           <span>+ Buat Tugas Baru</span>
         </button>
       </div>
 
       {message && (
-        <div className="mb-4 p-3 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-lg text-sm font-medium">
+        <div className="mb-4 p-3 bg-success-soft text-success-strong border border-success-border rounded-lg text-sm font-medium">
           ✅ {message}
         </div>
       )}
 
       {error && !isOpen && (
-        <div className="mb-4 p-3 bg-rose-50 text-rose-800 border border-rose-200 rounded-lg text-sm font-medium">
+        <div className="mb-4 p-3 bg-danger-soft text-danger-strong border border-accent-rose-border rounded-lg text-sm font-medium">
           ⚠️ {error}
         </div>
       )}
 
       {/* Filter Kelas */}
-      <div className="flex items-center gap-3 mb-6 bg-slate-50 p-3 rounded-lg border border-slate-200 text-sm">
-        <span className="font-semibold text-slate-600 text-xs">Filter Kelas:</span>
+      <div className="flex items-center gap-3 mb-6 bg-app p-3 rounded-lg border border-line text-sm">
+        <span className="font-semibold text-ink-secondary text-xs">Filter Kelas:</span>
         <select
           value={filterKelas}
           onChange={(e) => setFilterKelas(e.target.value)}
-          className="border border-slate-300 rounded px-2.5 py-1 text-xs bg-white focus:outline-none focus:border-[#003399]"
+          className="border border-line-strong rounded px-2.5 py-1 text-xs bg-surface focus:outline-none focus:border-primary"
         >
           <option value="">Semua Kelas</option>
           {kelasList.map((k) => (
@@ -262,42 +262,42 @@ export default function GuruTugasPage() {
             </option>
           ))}
         </select>
-        <span className="text-xs text-slate-400 ml-auto">Total: {filteredData.length} tugas</span>
+        <span className="text-xs text-ink-subtle ml-auto">Total: {filteredData.length} tugas</span>
       </div>
 
       {/* Daftar Tugas */}
       {loading ? (
-        <div className="p-8 text-center text-slate-400 text-sm">Memuat daftar tugas...</div>
+        <div className="p-8 text-center text-ink-subtle text-sm">Memuat daftar tugas...</div>
       ) : filteredData.length === 0 ? (
-        <div className="p-12 text-center text-slate-500 border border-dashed border-slate-200 rounded-xl">
+        <div className="p-12 text-center text-ink-muted border border-dashed border-line rounded-xl">
           <p className="font-semibold">Belum ada penugasan</p>
-          <p className="text-xs text-slate-400 mt-1">Klik tombol "+ Buat Tugas Baru" untuk mulai memberikan tugas kepada siswa.</p>
+          <p className="text-xs text-ink-subtle mt-1">Klik tombol "+ Buat Tugas Baru" untuk mulai memberikan tugas kepada siswa.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredData.map((item) => (
-            <div key={item.id} className="border border-slate-200 rounded-xl p-4.5 bg-white hover:border-[#003399] transition shadow-2xs flex flex-col justify-between">
+            <div key={item.id} className="border border-line rounded-xl p-4.5 bg-surface hover:border-primary transition shadow-2xs flex flex-col justify-between">
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <span className="px-2 py-0.5 bg-blue-50 text-[#003399] rounded text-[11px] font-bold border border-blue-100">
+                  <span className="px-2 py-0.5 bg-primary-soft text-primary-text rounded text-[11px] font-bold border border-on-primary-muted">
                     {item.nama_mapel}
                   </span>
-                  <span className="text-[11px] text-slate-500 font-medium bg-slate-100 px-2 py-0.5 rounded">
+                  <span className="text-[11px] text-ink-muted font-medium bg-surface-muted px-2 py-0.5 rounded">
                     Kelas {item.nama_kelas}
                   </span>
                 </div>
-                <h3 className="font-bold text-[#1d3557] text-base mb-1 line-clamp-2">{item.judul}</h3>
-                <p className="text-xs text-rose-600 mb-2 font-bold flex items-center gap-1">
+                <h3 className="font-bold text-ink-strong text-base mb-1 line-clamp-2">{item.judul}</h3>
+                <p className="text-xs text-danger mb-2 font-bold flex items-center gap-1">
                   ⏰ Tenggat: {item.deadline}
                 </p>
-                <p className="text-xs text-slate-600 line-clamp-3 mb-3 leading-relaxed">
+                <p className="text-xs text-ink-secondary line-clamp-3 mb-3 leading-relaxed">
                   {item.deskripsi || "Tidak ada deskripsi."}
                 </p>
 
                 {/* Multi-File Lampiran Tugas */}
                 {item.lampiran && item.lampiran.length > 0 && (
-                  <div className="mb-3 pt-2 border-t border-slate-100 space-y-1.5">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                  <div className="mb-3 pt-2 border-t border-line-subtle space-y-1.5">
+                    <span className="text-[10px] font-bold text-ink-subtle uppercase tracking-wider block">
                       Lampiran Soal ({item.lampiran.length} Berkas):
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -307,7 +307,7 @@ export default function GuruTugasPage() {
                           href={getFullFileUrl(f.file_url)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-2 py-1 bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#003399] border border-slate-200 rounded text-[11px] font-semibold flex items-center gap-1 transition"
+                          className="px-2 py-1 bg-app hover:bg-primary-soft text-ink-body hover:text-primary-text border border-line rounded text-[11px] font-semibold flex items-center gap-1 transition"
                           title={f.nama_file}
                         >
                           <span>{f.tipe_file === "gambar" ? "📸" : "📎"}</span>
@@ -319,16 +319,16 @@ export default function GuruTugasPage() {
                 )}
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-emerald-700 font-semibold bg-emerald-50 px-2 py-1 rounded border border-emerald-100">
+              <div className="pt-3 border-t border-line-subtle flex items-center justify-between text-xs">
+                <span className="text-success font-semibold bg-success-soft px-2 py-1 rounded border border-success-soft-strong">
                   📥 {item.total_kumpul} Terkumpul
                 </span>
 
                 <div className="flex gap-2">
-                  <button onClick={() => openEdit(item)} className="px-2.5 py-1 text-blue-700 font-semibold hover:bg-blue-50 rounded transition cursor-pointer">
+                  <button onClick={() => openEdit(item)} className="px-2.5 py-1 text-primary-text font-semibold hover:bg-primary-soft rounded transition cursor-pointer">
                     Edit
                   </button>
-                  <button onClick={() => remove(item.id)} className="px-2.5 py-1 text-rose-600 font-semibold hover:bg-rose-50 rounded transition cursor-pointer">
+                  <button onClick={() => remove(item.id)} className="px-2.5 py-1 text-danger font-semibold hover:bg-danger-soft rounded transition cursor-pointer">
                     Hapus
                   </button>
                 </div>
@@ -340,16 +340,16 @@ export default function GuruTugasPage() {
 
       {/* Modal Form Tambah/Edit Tugas */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="bg-white rounded-2xl shadow-xl border border-slate-100 w-full max-w-2xl overflow-hidden max-h-[92vh] flex flex-col">
-            <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-              <h2 className="text-lg font-bold text-[#1d3557]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay/40 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="bg-surface rounded-2xl shadow-xl border border-line-subtle w-full max-w-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <div className="p-5 border-b border-line-subtle flex items-center justify-between bg-app/50">
+              <h2 className="text-lg font-bold text-ink-strong">
                 {editingId ? "Edit Tugas Siswa" : "Buat Tugas Siswa Baru"}
               </h2>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer text-sm"
+                className="w-8 h-8 rounded-lg text-ink-subtle hover:text-ink-secondary hover:bg-surface-muted flex items-center justify-center transition cursor-pointer text-sm"
               >
                 ✕
               </button>
@@ -357,31 +357,31 @@ export default function GuruTugasPage() {
 
             <form onSubmit={save} className="p-6 overflow-y-auto space-y-4 flex-1">
               {error && (
-                <div className="p-3 bg-rose-50 text-rose-800 border border-rose-200 rounded-lg text-xs font-semibold">
+                <div className="p-3 bg-danger-soft text-danger-strong border border-accent-rose-border rounded-lg text-xs font-semibold">
                   ⚠️ {error}
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Judul Tugas *</label>
+                <label className="block text-xs font-bold text-ink-body uppercase tracking-wider mb-1">Judul Tugas *</label>
                 <input
                   type="text"
                   required
                   placeholder="Contoh: Proyek Praktikum 1 - Membuat Form Registrasi"
                   value={form.judul}
                   onChange={(e) => setForm({ ...form, judul: e.target.value })}
-                  className="w-full text-xs sm:text-sm border border-slate-300 rounded-xl p-2.5 outline-none focus:border-[#003399]"
+                  className="w-full text-xs sm:text-sm border border-line-strong rounded-xl p-2.5 outline-none focus:border-primary"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Mata Pelajaran Diampu *</label>
+                  <label className="block text-xs font-bold text-ink-body uppercase tracking-wider mb-1">Mata Pelajaran Diampu *</label>
                   <select
                     required
                     value={form.mata_pelajaran_id}
                     onChange={(e) => setForm({ ...form, mata_pelajaran_id: e.target.value })}
-                    className="w-full text-xs sm:text-sm border border-slate-300 rounded-xl p-2.5 outline-none focus:border-[#003399] bg-white font-medium"
+                    className="w-full text-xs sm:text-sm border border-line-strong rounded-xl p-2.5 outline-none focus:border-primary bg-surface font-medium"
                     disabled={mapelList.length === 0}
                   >
                     <option value="">-- Pilih Mata Pelajaran --</option>
@@ -394,12 +394,12 @@ export default function GuruTugasPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Kelas Target *</label>
+                  <label className="block text-xs font-bold text-ink-body uppercase tracking-wider mb-1">Kelas Target *</label>
                   <select
                     required
                     value={form.kelas_id}
                     onChange={(e) => setForm({ ...form, kelas_id: e.target.value })}
-                    className="w-full text-xs sm:text-sm border border-slate-300 rounded-xl p-2.5 outline-none focus:border-[#003399] bg-white font-medium"
+                    className="w-full text-xs sm:text-sm border border-line-strong rounded-xl p-2.5 outline-none focus:border-primary bg-surface font-medium"
                   >
                     <option value="">-- Pilih Kelas --</option>
                     {kelasList.map((k) => (
@@ -412,40 +412,40 @@ export default function GuruTugasPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Batas Waktu Pengumpulan (Deadline) *</label>
+                <label className="block text-xs font-bold text-ink-body uppercase tracking-wider mb-1">Batas Waktu Pengumpulan (Deadline) *</label>
                 <input
                   type="datetime-local"
                   required
                   value={form.deadline}
                   onChange={(e) => setForm({ ...form, deadline: e.target.value })}
-                  className="w-full text-xs sm:text-sm border border-slate-300 rounded-xl p-2.5 outline-none focus:border-[#003399] bg-white font-medium"
+                  className="w-full text-xs sm:text-sm border border-line-strong rounded-xl p-2.5 outline-none focus:border-primary bg-surface font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Instruksi Tugas *</label>
+                <label className="block text-xs font-bold text-ink-body uppercase tracking-wider mb-1">Instruksi Tugas *</label>
                 <textarea
                   rows={4}
                   required
                   placeholder="Jelaskan petunjuk pengerjaan, format laporan, kriteria penilaian..."
                   value={form.deskripsi}
                   onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
-                  className="w-full text-xs sm:text-sm border border-slate-300 rounded-xl p-2.5 outline-none focus:border-[#003399]"
+                  className="w-full text-xs sm:text-sm border border-line-strong rounded-xl p-2.5 outline-none focus:border-primary"
                 />
               </div>
 
               {/* Upload Multi-File Lampiran Tugas */}
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+              <div className="p-4 bg-app border border-line rounded-xl space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                    <label className="block text-xs font-bold text-ink-body uppercase tracking-wider">
                       Lampiran Soal / Panduan Multi-File (PDF, Word, Excel, PPT, Screenshot, ZIP)
                     </label>
-                    <p className="text-[11px] text-slate-500">Unggah berkas soal atau screenshot panduan yang dapat diunduh siswa (maks 10MB per berkas).</p>
+                    <p className="text-[11px] text-ink-muted">Unggah berkas soal atau screenshot panduan yang dapat diunduh siswa (maks 10MB per berkas).</p>
                   </div>
                   {uploadingFiles && (
-                    <span className="text-xs text-blue-600 font-bold flex items-center gap-1.5">
-                      <div className="w-3 h-3 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+                    <span className="text-xs text-info font-bold flex items-center gap-1.5">
+                      <div className="w-3 h-3 border-2 border-info border-t-transparent rounded-full animate-spin"></div>
                       Mengunggah...
                     </span>
                   )}
@@ -457,33 +457,33 @@ export default function GuruTugasPage() {
                   accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.webp,.zip,.rar"
                   onChange={handleUploadFiles}
                   disabled={uploadingFiles}
-                  className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#003399] file:text-white hover:file:bg-blue-800 file:cursor-pointer bg-white border border-slate-300 rounded-xl p-1.5 focus:outline-none"
+                  className="w-full text-xs text-ink-secondary file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-primary file:text-on-primary hover:file:bg-primary-hover file:cursor-pointer bg-surface border border-line-strong rounded-xl p-1.5 focus:outline-none"
                 />
 
                 {/* Daftar Berkas Terlampir */}
                 {lampiranList.length > 0 && (
                   <div className="space-y-2 pt-2">
-                    <span className="text-xs font-bold text-slate-600">Daftar Berkas Terlampir ({lampiranList.length}):</span>
+                    <span className="text-xs font-bold text-ink-secondary">Daftar Berkas Terlampir ({lampiranList.length}):</span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {lampiranList.map((file, idx) => (
-                        <div key={idx} className="p-2.5 bg-white border border-slate-200 rounded-lg flex items-center justify-between gap-2 shadow-2xs">
+                        <div key={idx} className="p-2.5 bg-surface border border-line rounded-lg flex items-center justify-between gap-2 shadow-2xs">
                           <div className="flex items-center gap-2 truncate">
                             {file.tipe_file === "gambar" ? (
-                              <img src={getFullFileUrl(file.file_url)} alt="Thumbnail" className="w-8 h-8 rounded object-cover border border-slate-200" />
+                              <img src={getFullFileUrl(file.file_url)} alt="Thumbnail" className="w-8 h-8 rounded object-cover border border-line" />
                             ) : (
                               <span className="text-xl">📎</span>
                             )}
                             <div className="truncate">
-                              <p className="text-xs font-bold text-slate-700 truncate" title={file.nama_file}>{file.nama_file}</p>
+                              <p className="text-xs font-bold text-ink-body truncate" title={file.nama_file}>{file.nama_file}</p>
                               {file.ukuran_file ? (
-                                <p className="text-[10px] text-slate-400">{formatFileSize(file.ukuran_file)}</p>
+                                <p className="text-[10px] text-ink-subtle">{formatFileSize(file.ukuran_file)}</p>
                               ) : null}
                             </div>
                           </div>
                           <button
                             type="button"
                             onClick={() => removeLampiran(idx)}
-                            className="text-rose-600 hover:text-rose-800 p-1 text-xs font-bold cursor-pointer"
+                            className="text-danger hover:text-danger-strong p-1 text-xs font-bold cursor-pointer"
                             title="Hapus berkas ini"
                           >
                             ✕
@@ -495,18 +495,18 @@ export default function GuruTugasPage() {
                 )}
               </div>
 
-              <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
+              <div className="flex justify-end gap-2.5 pt-3 border-t border-line-subtle">
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="px-4 py-2 border border-slate-300 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50 transition cursor-pointer"
+                  className="px-4 py-2 border border-line-strong rounded-xl text-xs font-bold text-ink-secondary hover:bg-app transition cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={uploadingFiles}
-                  className="px-5 py-2 bg-[#003399] hover:bg-blue-800 text-white rounded-xl text-xs font-bold transition shadow-xs cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 bg-primary hover:bg-primary-hover text-on-primary rounded-xl text-xs font-bold transition shadow-xs cursor-pointer disabled:opacity-50"
                 >
                   {editingId ? "Perbarui Tugas" : "Simpan Tugas"}
                 </button>

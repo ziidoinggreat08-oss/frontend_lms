@@ -36,6 +36,9 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<any | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [togglingId, setTogglingId] = useState<number | null>(null);
 
   // Mode pembuatan soal: "manual" atau "word"
   const [inputMode, setInputMode] = useState<"manual" | "word">("manual");
@@ -204,106 +207,205 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
     }
   };
 
+  const toggleStatus = async (item: any) => {
+    const nextStatus = item.status === "draft" ? "aktif" : "draft";
+    setTogglingId(item.id);
+    setError("");
+    try {
+      const r = await fetch(`${API_URL}/api/guru/${tipe}/${item.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", ...headers() },
+        body: JSON.stringify({ status: nextStatus }),
+      });
+      if (!r.ok) {
+        throw new Error((await r.text()) || `Gagal mengubah status ${label.toLowerCase()}`);
+      }
+      await load();
+    } catch (e: any) {
+      setError(e.message || `Gagal mengubah status ${label.toLowerCase()}`);
+    } finally {
+      setTogglingId(null);
+    }
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    setError("");
+    try {
+      const r = await fetch(`${API_URL}/api/guru/${tipe}/${deleteTarget.id}`, {
+        method: "DELETE",
+        headers: headers(),
+      });
+      if (!r.ok) {
+        throw new Error((await r.text()) || `Gagal menghapus ${label.toLowerCase()}`);
+      }
+      setDeleteTarget(null);
+      await load();
+    } catch (e: any) {
+      setError(e.message || `Gagal menghapus ${label.toLowerCase()}`);
+      setDeleteTarget(null);
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   return (
-    <div className="bg-white rounded-xl border p-6 max-w-6xl mx-auto shadow-xs text-slate-800">
+    <div className="bg-surface rounded-xl border border-line p-6 max-w-6xl mx-auto shadow-xs text-ink">
       <div className="flex justify-between items-center gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-[#1d3557]">{label}</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-bold text-ink-strong">{label}</h1>
+          <p className="text-xs text-ink-muted mt-1">
             Buat {label.toLowerCase()} dan soal pilihan ganda secara manual satu per satu atau otomatis melalui impor file Word (.docx).
           </p>
         </div>
         <button
           onClick={create}
-          className="bg-[#003399] hover:bg-blue-800 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer shadow-xs flex items-center gap-2"
+          className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer shadow-xs flex items-center gap-2"
         >
           <span>+ Buat {label}</span>
         </button>
       </div>
 
-      {error && !open && <p className="p-3 mb-4 text-sm bg-rose-50 text-rose-700 rounded-xl border border-rose-200">⚠️ {error}</p>}
+      {error && !open && <p className="p-3 mb-4 text-sm bg-danger-soft text-accent-rose rounded-xl border border-accent-rose-border">⚠️ {error}</p>}
 
-      <table className="w-full text-sm">
-        <thead className="text-left text-xs uppercase font-bold text-slate-500 border-b border-slate-200 bg-slate-50">
-          <tr>
-            <th className="p-3">Judul</th>
-            <th>Mapel / Kelas</th>
-            <th>Jumlah Soal</th>
-            <th>Durasi</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((x) => (
-            <tr key={x.id} className="border-b border-slate-100 hover:bg-slate-50/50">
-              <td className="p-3 font-semibold text-[#1d3557]">{x.judul}</td>
-              <td className="text-slate-600">
-                {x.nama_mapel} / Kelas {x.nama_kelas}
-              </td>
-              <td>
-                <span className="px-2 py-0.5 bg-blue-50 text-[#003399] font-bold text-xs rounded border border-blue-100">
-                  {x.jumlah_soal} Soal
-                </span>
-              </td>
-              <td className="text-slate-600">{x.durasi_menit} menit</td>
-              <td>
-                <span
-                  className={`px-2 py-0.5 rounded text-xs font-bold capitalize ${
-                    x.status === "aktif" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-slate-100 text-slate-600"
-                  }`}
-                >
-                  {x.status}
-                </span>
-              </td>
-            </tr>
-          ))}
-          {!data.length && (
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="text-left text-xs uppercase font-bold text-ink-muted border-b border-line bg-app">
             <tr>
-              <td className="p-8 text-center text-slate-500" colSpan={5}>
-                Belum ada {label.toLowerCase()} yang dibuat.
-              </td>
+              <th className="p-3">Judul</th>
+              <th className="p-3">Mapel / Kelas</th>
+              <th className="p-3">Jumlah Soal</th>
+              <th className="p-3">Durasi</th>
+              <th className="p-3">Status</th>
+              <th className="p-3 text-right">Aksi</th>
             </tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.map((x) => {
+              const sudahDikerjakan = (x.jumlah_pengerjaan ?? 0) > 0;
+              const terkunci = x.status !== "draft" && sudahDikerjakan;
+              return (
+                <tr key={x.id} className="border-b border-line-subtle hover:bg-app/50">
+                  <td className="p-3 font-semibold text-ink-strong">{x.judul}</td>
+                  <td className="p-3 text-ink-secondary">
+                    {x.nama_mapel} / Kelas {x.nama_kelas}
+                  </td>
+                  <td className="p-3">
+                    <span className="px-2 py-0.5 bg-primary-soft text-primary-text font-bold text-xs rounded border border-primary-border">
+                      {x.jumlah_soal} Soal
+                    </span>
+                  </td>
+                  <td className="p-3 text-ink-secondary">{x.durasi_menit} menit</td>
+                  <td className="p-3">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`px-2 py-0.5 rounded text-xs font-bold ${
+                          x.status === "aktif"
+                            ? "bg-success-soft text-success border border-success-border"
+                            : "bg-warning-soft text-warning border border-warning-border"
+                        }`}
+                      >
+                        {x.status === "aktif" ? "Publik" : x.status === "draft" ? "Draft" : x.status}
+                      </span>
+                      {sudahDikerjakan && (
+                        <span className="text-[11px] text-ink-muted">
+                          • {x.jumlah_pengerjaan} dikerjakan
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                  <td className="p-3 text-right">
+                    <div className="inline-flex items-center justify-end gap-2">
+                      {x.status === "draft" ? (
+                        <button
+                          type="button"
+                          disabled={togglingId === x.id}
+                          onClick={() => toggleStatus(x)}
+                          className="px-2.5 py-1 rounded-lg text-xs font-bold bg-success-soft text-success border border-success-border hover:bg-success-soft-strong transition cursor-pointer disabled:opacity-50"
+                        >
+                          {togglingId === x.id ? "Memproses..." : "Publikasikan"}
+                        </button>
+                      ) : !sudahDikerjakan ? (
+                        <button
+                          type="button"
+                          disabled={togglingId === x.id}
+                          onClick={() => toggleStatus(x)}
+                          className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-surface-muted text-ink-secondary border border-line hover:bg-app transition cursor-pointer disabled:opacity-50"
+                        >
+                          {togglingId === x.id ? "Memproses..." : "Jadikan Draft"}
+                        </button>
+                      ) : null}
+
+                      {x.status === "draft" ? (
+                        <button
+                          type="button"
+                          onClick={() => setDeleteTarget(x)}
+                          className="px-2.5 py-1 rounded-lg text-xs font-bold bg-danger-soft text-danger border border-danger-border hover:bg-danger-soft-strong transition cursor-pointer"
+                        >
+                          Hapus
+                        </button>
+                      ) : terkunci ? (
+                        <span
+                          title={`${label} yang sudah dipublikasikan dan dikerjakan siswa tidak dapat diubah atau dihapus`}
+                          className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-surface-muted text-ink-muted border border-line opacity-60 cursor-not-allowed"
+                        >
+                          Terkunci
+                        </span>
+                      ) : null}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+            {!data.length && (
+              <tr>
+                <td className="p-8 text-center text-ink-muted" colSpan={6}>
+                  Belum ada {label.toLowerCase()} yang dibuat.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
 
       {/* Modal Buat Kuis / Ujian */}
       {open && (
-        <div className="fixed inset-0 bg-slate-900/50 z-50 overflow-auto p-4 backdrop-blur-xs flex items-center justify-center">
-          <form onSubmit={save} className="max-w-3xl w-full bg-white rounded-2xl p-6 mx-auto my-4 shadow-xl max-h-[92vh] flex flex-col">
-            <div className="flex justify-between items-center pb-3 border-b border-slate-100">
-              <h2 className="text-xl font-bold text-[#1d3557]">Buat {label} Baru</h2>
-              <button type="button" onClick={() => setOpen(false)} className="text-slate-400 hover:text-slate-600 p-1 text-sm cursor-pointer">
+        <div className="fixed inset-0 bg-overlay/50 z-50 overflow-auto p-4 backdrop-blur-xs flex items-center justify-center">
+          <form onSubmit={save} className="max-w-3xl w-full bg-surface rounded-2xl p-6 mx-auto my-4 shadow-xl max-h-[92vh] flex flex-col">
+            <div className="flex justify-between items-center pb-3 border-b border-line-subtle">
+              <h2 className="text-xl font-bold text-ink-strong">Buat {label} Baru</h2>
+              <button type="button" onClick={() => setOpen(false)} className="text-ink-subtle hover:text-ink-secondary p-1 text-sm cursor-pointer">
                 ✕
               </button>
             </div>
 
             <div className="overflow-y-auto p-1 flex-1 space-y-4 mt-3">
-              {error && <p className="p-3 text-xs bg-rose-50 text-rose-700 rounded-xl border border-rose-200 font-semibold">⚠️ {error}</p>}
+              {error && <p className="p-3 text-xs bg-danger-soft text-accent-rose rounded-xl border border-accent-rose-border font-semibold">⚠️ {error}</p>}
               {parseSuccessMsg && (
-                <p className="p-3 text-xs bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200 font-semibold">
+                <p className="p-3 text-xs bg-success-soft text-success-strong rounded-xl border border-success-border font-semibold">
                   {parseSuccessMsg}
                 </p>
               )}
 
               {/* Data Umum Evaluasi */}
-              <div className="grid md:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div className="grid md:grid-cols-2 gap-3 bg-app p-4 rounded-xl border border-line">
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Judul {label} *</label>
+                  <label className="block text-xs font-bold text-ink-body uppercase mb-1">Judul {label} *</label>
                   <input
                     required
                     placeholder={`Contoh: ${label} Modul 2 - Basis Data`}
-                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs sm:text-sm bg-white outline-none focus:border-[#003399]"
+                    className="w-full border border-line-strong rounded-xl p-2.5 text-xs sm:text-sm bg-surface outline-none focus:border-primary"
                     value={form.judul}
                     onChange={(e) => setForm({ ...form, judul: e.target.value })}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Kelas Target *</label>
+                  <label className="block text-xs font-bold text-ink-body uppercase mb-1">Kelas Target *</label>
                   <select
                     required
-                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs sm:text-sm bg-white outline-none focus:border-[#003399]"
+                    className="w-full border border-line-strong rounded-xl p-2.5 text-xs sm:text-sm bg-surface outline-none focus:border-primary"
                     value={form.kelas_id}
                     onChange={(e) => setForm({ ...form, kelas_id: e.target.value })}
                   >
@@ -317,10 +419,10 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Mata Pelajaran Diampu *</label>
+                  <label className="block text-xs font-bold text-ink-body uppercase mb-1">Mata Pelajaran Diampu *</label>
                   <select
                     required
-                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs sm:text-sm bg-white outline-none focus:border-[#003399]"
+                    className="w-full border border-line-strong rounded-xl p-2.5 text-xs sm:text-sm bg-surface outline-none focus:border-primary"
                     value={form.mata_pelajaran_id}
                     onChange={(e) => setForm({ ...form, mata_pelajaran_id: e.target.value })}
                     disabled={!mapel.length}
@@ -335,21 +437,21 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Durasi Pengerjaan (Menit) *</label>
+                  <label className="block text-xs font-bold text-ink-body uppercase mb-1">Durasi Pengerjaan (Menit) *</label>
                   <input
                     required
                     min={5}
                     type="number"
-                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs sm:text-sm bg-white outline-none focus:border-[#003399]"
+                    className="w-full border border-line-strong rounded-xl p-2.5 text-xs sm:text-sm bg-surface outline-none focus:border-primary"
                     value={form.durasi_menit}
                     onChange={(e) => setForm({ ...form, durasi_menit: Number(e.target.value) })}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Status Publikasi *</label>
+                  <label className="block text-xs font-bold text-ink-body uppercase mb-1">Status Publikasi *</label>
                   <select
-                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs sm:text-sm bg-white outline-none focus:border-[#003399]"
+                    className="w-full border border-line-strong rounded-xl p-2.5 text-xs sm:text-sm bg-surface outline-none focus:border-primary"
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
                   >
@@ -359,11 +461,11 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Petunjuk Pengerjaan (Opsional)</label>
+                  <label className="block text-xs font-bold text-ink-body uppercase mb-1">Petunjuk Pengerjaan (Opsional)</label>
                   <textarea
                     rows={2}
                     placeholder="Contoh: Kerjakan dengan teliti, pilih salah satu jawaban yang paling tepat."
-                    className="w-full border border-slate-300 rounded-xl p-2 text-xs sm:text-sm bg-white outline-none focus:border-[#003399]"
+                    className="w-full border border-line-strong rounded-xl p-2 text-xs sm:text-sm bg-surface outline-none focus:border-primary"
                     value={form.deskripsi}
                     onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
                   />
@@ -372,14 +474,14 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
 
               {/* Tabs Pilihan Metode Pembuatan Soal */}
               <div className="pt-2">
-                <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
+                <div className="flex items-center gap-2 border-b border-line pb-2">
                   <button
                     type="button"
                     onClick={() => setInputMode("manual")}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       inputMode === "manual"
-                        ? "bg-[#003399] text-white shadow-xs"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                        ? "bg-primary text-on-primary shadow-xs"
+                        : "bg-surface-muted text-ink-secondary hover:bg-line"
                     }`}
                   >
                     ✏️ Opsi 1: Input Manual (Satu per Satu)
@@ -389,8 +491,8 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
                     onClick={() => setInputMode("word")}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       inputMode === "word"
-                        ? "bg-[#003399] text-white shadow-xs"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                        ? "bg-primary text-on-primary shadow-xs"
+                        : "bg-surface-muted text-ink-secondary hover:bg-line"
                     }`}
                   >
                     📄 Opsi 2: Impor dari File Word (.docx)
@@ -399,20 +501,20 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
 
                 {/* Tab Opsi Impor Word */}
                 {inputMode === "word" && (
-                  <div className="mt-3 p-4 bg-blue-50/70 border border-blue-200 rounded-xl space-y-3">
+                  <div className="mt-3 p-4 bg-primary-soft/70 border border-primary-border rounded-xl space-y-3">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                       <div>
-                        <h4 className="text-xs font-bold text-blue-950 uppercase tracking-wide">
+                        <h4 className="text-xs font-bold text-ink-strong uppercase tracking-wide">
                           Unggah File Soal dari Word
                         </h4>
-                        <p className="text-[11px] text-blue-800">
+                        <p className="text-[11px] text-primary-text">
                           Sistem akan otomatis mengubah teks soal dan opsi A, B, C, D di Word menjadi kuis interaktif.
                         </p>
                       </div>
                       <a
                         href={`${API_URL}/api/guru/kuis/template-word`}
                         download
-                        className="px-3 py-1.5 bg-white hover:bg-blue-50 text-[#003399] border border-blue-300 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-2xs cursor-pointer shrink-0"
+                        className="px-3 py-1.5 bg-surface hover:bg-primary-soft text-primary-text border border-primary-border rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-2xs cursor-pointer shrink-0"
                       >
                         <span>📥 Unduh Contoh Template Word</span>
                       </a>
@@ -423,17 +525,17 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
                         type="file"
                         accept=".docx"
                         onChange={(e) => setWordFile(e.target.files?.[0] || null)}
-                        className="flex-1 text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#003399] file:text-white hover:file:bg-blue-800 file:cursor-pointer bg-white border border-slate-300 rounded-xl p-1.5 focus:outline-none"
+                        className="flex-1 text-xs text-ink-secondary file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-primary file:text-on-primary hover:file:bg-primary-hover file:cursor-pointer bg-surface border border-line-strong rounded-xl p-1.5 focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={handleParseWord}
                         disabled={!wordFile || parsingWord}
-                        className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
+                        className="px-4 py-2 bg-success-bright hover:bg-success text-on-primary rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
                       >
                         {parsingWord ? (
                           <>
-                            <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                            <div className="w-3.5 h-3.5 border-2 border-on-primary border-t-transparent rounded-full animate-spin"></div>
                             <span>Mengekstrak Soal...</span>
                           </>
                         ) : (
@@ -448,22 +550,22 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
               {/* Daftar Soal & Kunci Jawaban */}
               <div className="space-y-4 pt-2">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  <h3 className="text-xs font-bold text-ink-body uppercase tracking-wider">
                     Daftar Soal ({form.soal.length} Soal Pilihan Ganda)
                   </h3>
-                  <span className="text-[11px] text-slate-500 italic">
+                  <span className="text-[11px] text-ink-muted italic">
                     * Klik radio button bulat di samping opsi untuk menentukan kunci jawaban yang benar.
                   </span>
                 </div>
 
                 {form.soal.map((s, i) => (
-                  <div key={i} className="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-2.5 shadow-2xs">
+                  <div key={i} className="border border-line rounded-xl p-4 bg-app/70 space-y-2.5 shadow-2xs">
                     <div className="flex justify-between items-center">
-                      <b className="text-xs text-[#1d3557] uppercase tracking-wide">Nomor Soal {i + 1}</b>
+                      <b className="text-xs text-ink-strong uppercase tracking-wide">Nomor Soal {i + 1}</b>
                       {form.soal.length > 1 && (
                         <button
                           type="button"
-                          className="text-rose-600 hover:text-rose-800 text-xs font-semibold cursor-pointer"
+                          className="text-danger hover:text-danger-strong text-xs font-semibold cursor-pointer"
                           onClick={() => setForm({ ...form, soal: form.soal.filter((_, n) => n !== i) })}
                         >
                           ✕ Hapus Soal
@@ -474,26 +576,26 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
                     <textarea
                       required
                       placeholder={`Tuliskan teks pertanyaan soal nomor ${i + 1}...`}
-                      className="w-full border border-slate-300 rounded-xl p-2.5 text-xs sm:text-sm bg-white outline-none focus:border-[#003399]"
+                      className="w-full border border-line-strong rounded-xl p-2.5 text-xs sm:text-sm bg-surface outline-none focus:border-primary"
                       rows={2}
                       value={s.pertanyaan}
                       onChange={(e) => setSoal(i, { ...s, pertanyaan: e.target.value })}
                     />
 
-                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-600">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-ink-secondary">
                       <span>Bobot Nilai:</span>
                       <input
                         min={1}
                         type="number"
-                        className="border border-slate-300 rounded-lg p-1 w-16 text-xs bg-white text-center font-bold"
+                        className="border border-line-strong rounded-lg p-1 w-16 text-xs bg-surface text-center font-bold"
                         value={s.bobot}
                         onChange={(e) => setSoal(i, { ...s, bobot: Number(e.target.value) })}
                       />
-                      <span className="text-slate-400 font-normal">poin</span>
+                      <span className="text-ink-subtle font-normal">poin</span>
                     </div>
 
                     <div className="space-y-2 pt-1">
-                      <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
+                      <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider block">
                         Pilihan Jawaban (Pilih 1 kunci yang benar):
                       </span>
                       {s.pilihan.map((p, pi) => (
@@ -501,8 +603,8 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
                           key={pi}
                           className={`flex items-center gap-2.5 p-2 rounded-xl border transition ${
                             p.benar
-                              ? "bg-emerald-50/80 border-emerald-300 text-emerald-950 font-medium"
-                              : "bg-white border-slate-200 text-slate-700"
+                              ? "bg-success-soft/80 border-success-border text-success-strong font-medium"
+                              : "bg-surface border-line text-ink-body"
                           }`}
                         >
                           <label className="flex items-center gap-1.5 cursor-pointer shrink-0">
@@ -516,13 +618,13 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
                                   pilihan: s.pilihan.map((x, n) => ({ ...x, benar: n === pi })),
                                 })
                               }
-                              className="w-4 h-4 text-emerald-600 cursor-pointer"
+                              className="w-4 h-4 text-success-bright cursor-pointer"
                             />
                             <span className="w-5 text-center font-bold text-xs">{p.huruf || String.fromCharCode(65 + pi)}.</span>
                           </label>
                           <input
                             required
-                            className="flex-1 text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white outline-none focus:border-[#003399]"
+                            className="flex-1 text-xs border border-line rounded-lg px-2.5 py-1.5 bg-surface outline-none focus:border-primary"
                             placeholder={`Teks pilihan ${String.fromCharCode(65 + pi)}`}
                             value={p.teks}
                             onChange={(e) =>
@@ -533,7 +635,7 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
                             }
                           />
                           {p.benar && (
-                            <span className="px-2 py-0.5 bg-emerald-600 text-white rounded text-[10px] font-bold shrink-0">
+                            <span className="px-2 py-0.5 bg-success-bright text-on-primary rounded text-[10px] font-bold shrink-0">
                               Kunci Benar ✓
                             </span>
                           )}
@@ -546,29 +648,88 @@ export default function GuruKuisPage({ tipe = "kuis" }: { tipe?: "kuis" | "ujian
 
               <button
                 type="button"
-                className="mt-2 text-xs font-bold text-[#003399] hover:underline flex items-center gap-1 cursor-pointer"
+                className="mt-2 text-xs font-bold text-primary-text hover:underline flex items-center gap-1 cursor-pointer"
                 onClick={() => setForm({ ...form, soal: [...form.soal, soalBaru()] })}
               >
                 <span>+ Tambah Soal Manual</span>
               </button>
             </div>
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 mt-2">
+            <div className="flex justify-end gap-2 pt-3 border-t border-line-subtle mt-2">
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="border border-slate-300 rounded-xl px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 transition cursor-pointer"
+                className="border border-line-strong rounded-xl px-4 py-2 text-xs font-bold text-ink-secondary hover:bg-app transition cursor-pointer"
               >
                 Batal
               </button>
               <button
                 disabled={saving}
-                className="bg-[#003399] hover:bg-blue-800 text-white rounded-xl px-5 py-2 text-xs font-bold transition shadow-xs cursor-pointer disabled:opacity-50"
+                className="bg-primary hover:bg-primary-hover text-on-primary rounded-xl px-5 py-2 text-xs font-bold transition shadow-xs cursor-pointer disabled:opacity-50"
               >
                 {saving ? "Menyimpan..." : `Simpan ${label}`}
               </button>
             </div>
           </form>
+        </div>
+      )}
+
+      {/* Modal Konfirmasi Hapus Kuis / Ujian */}
+      {deleteTarget && (
+        <div
+          className="fixed inset-0 bg-overlay/60 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+          onClick={() => !deleting && setDeleteTarget(null)}
+        >
+          <div
+            className="w-full max-w-md bg-surface rounded-2xl border border-line shadow-2xl p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-line pb-3">
+              <div>
+                <h3 className="text-lg font-bold text-ink-strong">Hapus {label}?</h3>
+                <p className="text-xs text-ink-muted mt-0.5">
+                  Tindakan ini akan menghapus seluruh soal dan pengaturan {label.toLowerCase()} ini.
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => setDeleteTarget(null)}
+                className="rounded-lg px-2 py-1 text-sm text-ink-muted hover:bg-surface-muted hover:text-ink-strong transition cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-app border border-line-subtle space-y-1">
+              <p className="text-sm font-bold text-ink-strong">{deleteTarget.judul}</p>
+              <p className="text-xs text-ink-secondary">
+                {deleteTarget.nama_mapel} • Kelas {deleteTarget.nama_kelas} • {deleteTarget.jumlah_soal} Soal
+              </p>
+              <p className="text-[11px] text-ink-muted">
+                Status: {deleteTarget.status === "aktif" ? "Publik (belum dikerjakan siswa)" : "Draft"}
+              </p>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => setDeleteTarget(null)}
+                className="border border-line-strong rounded-xl px-4 py-2 text-xs font-bold text-ink-secondary hover:bg-app transition cursor-pointer disabled:opacity-50"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={confirmDelete}
+                className="bg-danger hover:bg-danger-strong text-on-primary rounded-xl px-4 py-2 text-xs font-bold transition shadow-xs cursor-pointer disabled:opacity-50"
+              >
+                {deleting ? "Menghapus..." : `Ya, Hapus ${label}`}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

@@ -89,30 +89,30 @@ export default function SiswaMateriPage() {
   return (
     <div className="space-y-6 pb-12">
       {/* Header Halaman */}
-      <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-surface rounded-2xl p-6 border border-line/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#003399] flex items-center justify-center text-2xl font-bold border border-blue-100 shadow-xs">
+          <div className="w-12 h-12 rounded-xl bg-primary-soft text-primary-text flex items-center justify-center text-2xl font-bold border border-on-primary-muted shadow-xs">
             📚
           </div>
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-[#1d3557]">
+            <h1 className="text-xl sm:text-2xl font-bold text-ink-strong">
               Materi Pembelajaran
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+            <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
               Pelajari modul pembelajaran, rangkuman, modul multi-file, dan tangkapan layar panduan dari bapak/ibu guru.
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 self-start md:self-auto">
-          <span className="text-xs font-semibold px-3 py-1.5 bg-slate-100 text-slate-600 rounded-lg">
+          <span className="text-xs font-semibold px-3 py-1.5 bg-surface-muted text-ink-secondary rounded-lg">
             Total {materiList.length} Materi
           </span>
         </div>
       </div>
 
       {/* Filter & Pencarian */}
-      <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-surface rounded-2xl p-4 border border-line/80 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Search Input */}
         <div className="relative flex-1">
           <input
@@ -120,13 +120,13 @@ export default function SiswaMateriPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari materi berdasarkan judul, guru, atau isi..."
-            className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-[#003399] focus:ring-1 focus:ring-[#003399] transition"
+            className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-app border border-line rounded-xl focus:outline-none focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary transition"
           />
-          <span className="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
+          <span className="absolute left-3 top-2.5 text-ink-subtle text-sm">🔍</span>
           {search && (
             <button
               onClick={() => setSearch("")}
-              className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 text-xs"
+              className="absolute right-3 top-2.5 text-ink-subtle hover:text-ink-secondary text-xs"
             >
               ✕
             </button>
@@ -138,7 +138,7 @@ export default function SiswaMateriPage() {
           <select
             value={selectedMapel}
             onChange={(e) => setSelectedMapel(e.target.value)}
-            className="w-full py-2 px-3 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-[#003399] focus:ring-1 focus:ring-[#003399] transition font-medium text-slate-700"
+            className="w-full py-2 px-3 text-xs sm:text-sm bg-app border border-line rounded-xl focus:outline-none focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary transition font-medium text-ink-body"
           >
             <option value="all">Semua Mata Pelajaran</option>
             {mapelOptions.map((mapel) => (
@@ -152,15 +152,15 @@ export default function SiswaMateriPage() {
 
       {/* Grid Materi */}
       {loading ? (
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center text-slate-400 text-sm">
-          <div className="animate-spin w-8 h-8 border-3 border-[#003399] border-t-transparent rounded-full mx-auto mb-3"></div>
+        <div className="bg-surface rounded-2xl border border-line/80 p-12 text-center text-ink-subtle text-sm">
+          <div className="animate-spin w-8 h-8 border-3 border-primary border-t-transparent rounded-full mx-auto mb-3"></div>
           Memuat materi pembelajaran...
         </div>
       ) : filteredMateri.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center text-slate-500">
+        <div className="bg-surface rounded-2xl border border-line/80 p-12 text-center text-ink-muted">
           <div className="text-4xl mb-3">📖</div>
-          <p className="font-bold text-slate-700 text-base">Tidak ada materi yang ditemukan</p>
-          <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+          <p className="font-bold text-ink-body text-base">Tidak ada materi yang ditemukan</p>
+          <p className="text-xs text-ink-subtle mt-1 max-w-sm mx-auto">
             {search || selectedMapel !== "all"
               ? "Coba sesuaikan kata kunci pencarian atau ganti filter mata pelajaran."
               : "Belum ada materi pelajaran yang dibagikan guru untuk kelas kamu saat ini."}
@@ -175,45 +175,45 @@ export default function SiswaMateriPage() {
             return (
               <div
                 key={materi.id}
-                className="bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all duration-200 p-5 flex flex-col justify-between group"
+                className="bg-surface rounded-2xl border border-line/80 shadow-xs hover:shadow-md transition-all duration-200 p-5 flex flex-col justify-between group"
               >
                 <div>
                   {/* Header Kartu: Badge Mapel & Tanggal */}
                   <div className="flex items-start justify-between gap-2 mb-3">
-                    <span className="px-2.5 py-1 bg-blue-50 text-[#003399] border border-blue-100 rounded-lg text-[11px] font-bold">
+                    <span className="px-2.5 py-1 bg-primary-soft text-primary-text border border-on-primary-muted rounded-lg text-[11px] font-bold">
                       {materi.mata_pelajaran || "Mata Pelajaran"}
                     </span>
-                    <span className="text-[11px] text-slate-400 font-medium">
+                    <span className="text-[11px] text-ink-subtle font-medium">
                       {materi.created_at ? materi.created_at.split(" ")[0] : ""}
                     </span>
                   </div>
 
                   {/* Judul Materi */}
-                  <h3 className="font-bold text-[#1d3557] text-base line-clamp-2 group-hover:text-[#003399] transition mb-2">
+                  <h3 className="font-bold text-ink-strong text-base line-clamp-2 group-hover:text-primary-text transition mb-2">
                     {materi.judul}
                   </h3>
 
                   {/* Cuplikan Deskripsi */}
-                  <p className="text-xs text-slate-600 line-clamp-3 mb-4 leading-relaxed">
+                  <p className="text-xs text-ink-secondary line-clamp-3 mb-4 leading-relaxed">
                     {materi.deskripsi || "Tidak ada deskripsi pengantar untuk materi ini."}
                   </p>
                 </div>
 
                 <div>
                   {/* Info Guru & Lampiran Indicator */}
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 mb-3.5">
+                  <div className="pt-3 border-t border-line-subtle flex items-center justify-between text-xs text-ink-muted mb-3.5">
                     <div className="flex items-center gap-1.5 truncate">
-                      <span className="text-slate-400">👤</span>
+                      <span className="text-ink-subtle">👤</span>
                       <span className="font-medium truncate">{materi.guru || "Guru Pengajar"}</span>
                     </div>
                     <div className="flex items-center gap-1.5 text-[11px]">
                       {files.length > 0 && (
-                        <span className="px-1.5 py-0.5 bg-emerald-50 text-emerald-700 rounded border border-emerald-100 font-semibold" title={`${files.length} Berkas Lampiran`}>
+                        <span className="px-1.5 py-0.5 bg-success-soft text-success rounded border border-success-soft-strong font-semibold" title={`${files.length} Berkas Lampiran`}>
                           📁 {files.length} File{hasImages ? " (📸)" : ""}
                         </span>
                       )}
                       {materi.tautan_eksternal && (
-                        <span className="px-1.5 py-0.5 bg-purple-50 text-purple-700 rounded border border-purple-100 font-semibold" title="Ada Tautan Web">
+                        <span className="px-1.5 py-0.5 bg-accent-purple-soft text-accent-purple rounded border border-accent-purple-soft font-semibold" title="Ada Tautan Web">
                           Link
                         </span>
                       )}
@@ -224,7 +224,7 @@ export default function SiswaMateriPage() {
                   <button
                     type="button"
                     onClick={() => setDetailModal(materi)}
-                    className="w-full py-2 px-3 rounded-xl bg-slate-50 hover:bg-[#003399] text-[#003399] hover:text-white border border-slate-200 hover:border-[#003399] text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                    className="w-full py-2 px-3 rounded-xl bg-app hover:bg-primary text-primary-text hover:text-on-primary border border-line hover:border-primary text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                   >
                     <span>👁️ Lihat Detail Materi</span>
                   </button>
@@ -237,55 +237,55 @@ export default function SiswaMateriPage() {
 
       {/* Modal Detail Materi */}
       {detailModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="bg-white rounded-2xl shadow-xl border border-slate-100 w-full max-w-2xl overflow-hidden max-h-[90vh] flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay/40 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="bg-surface rounded-2xl shadow-xl border border-line-subtle w-full max-w-2xl overflow-hidden max-h-[90vh] flex flex-col">
             {/* Header Modal */}
-            <div className="p-5 border-b border-slate-100 flex items-start justify-between gap-4 bg-slate-50/50">
+            <div className="p-5 border-b border-line-subtle flex items-start justify-between gap-4 bg-app/50">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-100 text-[#003399] flex items-center justify-center text-xl shrink-0 mt-0.5">
+                <div className="w-10 h-10 rounded-xl bg-on-primary-muted text-primary-text flex items-center justify-center text-xl shrink-0 mt-0.5">
                   📖
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2 py-0.5 bg-blue-50 text-[#003399] rounded text-[11px] font-bold border border-blue-200">
+                    <span className="px-2 py-0.5 bg-primary-soft text-primary-text rounded text-[11px] font-bold border border-primary-border">
                       {detailModal.mata_pelajaran}
                     </span>
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-ink-subtle">
                       Rilis: {detailModal.created_at}
                     </span>
                   </div>
-                  <h2 className="text-lg font-bold text-[#1d3557] leading-snug">
+                  <h2 className="text-lg font-bold text-ink-strong leading-snug">
                     {detailModal.judul}
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Disusun oleh: <strong className="text-slate-700">{detailModal.guru}</strong>
+                  <p className="text-xs text-ink-muted mt-0.5">
+                    Disusun oleh: <strong className="text-ink-body">{detailModal.guru}</strong>
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setDetailModal(null)}
-                className="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer text-sm"
+                className="w-8 h-8 rounded-lg text-ink-subtle hover:text-ink-secondary hover:bg-surface-muted flex items-center justify-center transition cursor-pointer text-sm"
               >
                 ✕
               </button>
             </div>
 
             {/* Isi Konten Modal (Scrollable) */}
-            <div className="p-6 overflow-y-auto space-y-6 flex-1 text-slate-700">
+            <div className="p-6 overflow-y-auto space-y-6 flex-1 text-ink-body">
               {/* Uraian Materi */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-ink-subtle mb-2">
                   Penjelasan & Instruksi Pembelajaran
                 </h4>
-                <div className="bg-slate-50 rounded-xl p-4 border border-slate-200/80 text-sm leading-relaxed whitespace-pre-line text-slate-800">
+                <div className="bg-app rounded-xl p-4 border border-line/80 text-sm leading-relaxed whitespace-pre-line text-ink">
                   {detailModal.deskripsi || "Tidak ada deskripsi detail pada materi ini."}
                 </div>
               </div>
 
               {/* Berkas Lampiran Multi-File */}
               <div className="space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-ink-subtle">
                   Lampiran Berkas & Tangkapan Layar ({detailModal.lampiran && detailModal.lampiran.length > 0 ? detailModal.lampiran.length : detailModal.file_url ? 1 : 0} Berkas)
                 </h4>
 
@@ -298,7 +298,7 @@ export default function SiswaMateriPage() {
 
                   if (files.length === 0) {
                     return (
-                      <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-400 text-xs flex items-center gap-2.5">
+                      <div className="p-3.5 bg-app border border-line rounded-xl text-ink-subtle text-xs flex items-center gap-2.5">
                         <span>📄</span>
                         <span>Tidak ada berkas file materi yang diunggah.</span>
                       </div>
@@ -312,8 +312,8 @@ export default function SiswaMateriPage() {
 
                         if (isImage) {
                           return (
-                            <div key={idx} className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex flex-col justify-between space-y-2">
-                              <a href={getFullFileUrl(file.file_url)} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-lg border border-slate-200 bg-white">
+                            <div key={idx} className="p-3 bg-app border border-line rounded-xl flex flex-col justify-between space-y-2">
+                              <a href={getFullFileUrl(file.file_url)} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-lg border border-line bg-surface">
                                 <img
                                   src={getFullFileUrl(file.file_url)}
                                   alt={file.nama_file}
@@ -321,14 +321,14 @@ export default function SiswaMateriPage() {
                                 />
                               </a>
                               <div className="flex items-center justify-between text-xs">
-                                <span className="font-semibold text-slate-700 truncate" title={file.nama_file}>
+                                <span className="font-semibold text-ink-body truncate" title={file.nama_file}>
                                   📸 {file.nama_file}
                                 </span>
                                 <a
                                   href={getFullFileUrl(file.file_url)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-blue-600 font-bold hover:underline shrink-0 ml-1"
+                                  className="text-info font-bold hover:underline shrink-0 ml-1"
                                 >
                                   Buka ↗
                                 </a>
@@ -343,20 +343,20 @@ export default function SiswaMateriPage() {
                             href={getFullFileUrl(file.file_url)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-3 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 rounded-xl transition flex items-center justify-between group cursor-pointer"
+                            className="p-3 bg-success-soft hover:bg-success-soft-strong/80 border border-success-border rounded-xl transition flex items-center justify-between group cursor-pointer"
                           >
                             <div className="flex items-center gap-2.5 truncate">
                               <span className="text-2xl">📄</span>
                               <div className="truncate">
-                                <p className="text-xs font-bold text-emerald-900 truncate" title={file.nama_file}>
+                                <p className="text-xs font-bold text-success-strong truncate" title={file.nama_file}>
                                   {file.nama_file}
                                 </p>
-                                <p className="text-[11px] text-emerald-700">
+                                <p className="text-[11px] text-success">
                                   {file.ukuran_file ? formatFileSize(file.ukuran_file) : "Klik untuk membuka berkas"}
                                 </p>
                               </div>
                             </div>
-                            <span className="text-xs text-emerald-800 font-bold group-hover:translate-x-0.5 transition">
+                            <span className="text-xs text-success-strong font-bold group-hover:translate-x-0.5 transition">
                               ↗
                             </span>
                           </a>
@@ -369,28 +369,28 @@ export default function SiswaMateriPage() {
 
               {/* Tautan Web Eksternal */}
               {detailModal.tautan_eksternal && (
-                <div className="space-y-2 pt-2 border-t border-slate-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                <div className="space-y-2 pt-2 border-t border-line-subtle">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-ink-subtle">
                     Referensi Eksternal
                   </h4>
                   <a
                     href={detailModal.tautan_eksternal}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3.5 bg-purple-50 hover:bg-purple-100/80 border border-purple-200 rounded-xl transition flex items-center justify-between group cursor-pointer"
+                    className="p-3.5 bg-accent-purple-soft hover:bg-accent-purple-soft/80 border border-accent-purple-border rounded-xl transition flex items-center justify-between group cursor-pointer"
                   >
                     <div className="flex items-center gap-2.5 truncate">
                       <span className="text-2xl">🔗</span>
                       <div className="truncate">
-                        <p className="text-xs font-bold text-purple-900 truncate">
+                        <p className="text-xs font-bold text-accent-purple truncate">
                           Tautan Pembelajaran / Video
                         </p>
-                        <p className="text-[11px] text-purple-700 truncate">
+                        <p className="text-[11px] text-accent-purple truncate">
                           {detailModal.tautan_eksternal}
                         </p>
                       </div>
                     </div>
-                    <span className="text-xs text-purple-800 font-bold group-hover:translate-x-0.5 transition">
+                    <span className="text-xs text-accent-purple font-bold group-hover:translate-x-0.5 transition">
                       Buka Link ↗
                     </span>
                   </a>
@@ -399,11 +399,11 @@ export default function SiswaMateriPage() {
             </div>
 
             {/* Footer Modal */}
-            <div className="p-4 border-t border-slate-100 bg-slate-50/50 flex justify-end">
+            <div className="p-4 border-t border-line-subtle bg-app/50 flex justify-end">
               <button
                 type="button"
                 onClick={() => setDetailModal(null)}
-                className="px-5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-line hover:bg-line-strong text-ink-body text-xs font-bold transition cursor-pointer"
               >
                 Tutup
               </button>

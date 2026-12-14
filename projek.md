@@ -373,3 +373,62 @@ npm install
 npm run dev
 ```
 *Frontend berjalan di: `http://localhost:3000`*
+
+---
+
+### [SELESAI] Sentralisasi Total Styling & Typography ke `app/globals.css`
+- [x] **Design Tokens & Dual Mode (`app/globals.css`)**: Mendefinisikan seluruh token warna utama, background (`--bg-app`, `--bg-surface`), border (`--border-line`), teks (`--text-ink*`), status semantik (`--success*`, `--warning*`, `--danger*`, `--info*`), aksen mapel/chart (`--accent-*`), dan tipografi (`--font-family-sans`, `--font-family-display`, `--font-family-mono`) pada `:root` (Light Mode) dan `html.dark` (Dark Mode) serta memetakannya ke `@theme inline`.
+- [x] **Sentralisasi Font (`app/layout.tsx`)**: Menghapus import `next/font/google` (`Geist`) dari `app/layout.tsx` sehingga pemuatan font dan styling dasar sepenuhnya dikontrol dari `app/globals.css`.
+- [x] **Migrasi 45 File Halaman & Layout (`app/**/*.tsx`)**: Mengganti seluruh hardcode warna hex dan kelas palet bawaan Tailwind dengan semantic token (`bg-primary`, `bg-surface`, `bg-app`, `text-ink`, `bg-success-soft`, dll.) — terverifikasi 0 sisa hardcode hex & palet bawaan di luar `app/globals.css`.
+- [x] **Pembaruan `DESIGN.md`**: Menambahkan dokumentasi token CSS terpusat.
+
+---
+
+### [SELESAI] Penerapan Tema Utama Obsidian Purple (`#14121A`, `#9333EA`, `#DDD6FE`)
+- [x] **Pembaruan Token `:root` & `html.dark` (`app/globals.css`)**: Mengganti tema default menjadi **Obsidian Purple** (`--bg-app: #14121A`, `--bg-surface: #1C1926`, `--border-line: #2D283E`, `--primary: #9333EA`, `--primary-text: #DDD6FE`, `--text-ink: #F5F3FF`) beserta warna status semantik yang dioptimalkan untuk latar gelap — tanpa mengubah satu pun file `page.tsx` atau `layout.tsx`.
+- [x] **Pembaruan `DESIGN.md`**: Menambahkan dokumentasi palet resmi **Obsidian Purple**.
+
+---
+
+### [SELESAI] Penyesuaian Kontras Warna Font untuk Palet Obsidian Purple
+- [x] **Upgrade Kontras Token Ink (`app/globals.css`)**: Meningkatkan kecerahan `--text-ink-secondary` (`#DDD6FE`), `--text-ink-muted` (`#C4B5FD`), dan `--text-ink-subtle` (`#A7A0BD`) agar memenuhi standar keterbacaan WCAG AA di atas `#14121A` & `#1C1926`.
+- [x] **Pemisahan Token Teks vs Background Banner (43 file `app/**/*.tsx`)**: Mengganti `text-primary-deep`, `text-primary-midnight`, `text-primary-navy` menjadi `text-ink-strong`, serta mengganti `text-primary`, `text-primary-hover`, `text-primary-soft-strong` menjadi `text-primary-text` (`#DDD6FE`).
+
+---
+
+### [SELESAI] Perbaikan Kontras Teks Panel Kiri Login & Eliminasi `text-line*`
+- [x] **Panel Kiri Login (`app/login/page.tsx`)**: Mengganti seluruh `text-line-strong` dan `text-ink-subtle` pada deskripsi utama, 3 kartu fitur, dan footer menjadi `text-ink-body` (`#E4E0F0`) & `text-ink-muted` (`#C4B5FD`) agar terbaca jelas di atas latar gelap.
+- [x] **Landing Page & Kepsek (`app/page.tsx`, `app/kepala-sekolah/dashboard/page.tsx`, `app/kepala-sekolah/laporan/page.tsx`)**: Mengganti seluruh sisa `text-line` / `text-line-strong` menjadi `text-ink-body` & `text-ink-muted`.
+
+---
+
+### [SELESAI] Aktivasi Cardbox Interaktif Dashboard Guru (`app/guru/dashboard/page.tsx`)
+- [x] **Navigasi & Aksi 4 Cardbox Statistik**:
+  - `Kelas Diampu`: Smooth scroll ke tabel **Daftar Kelas & Mata Pelajaran** (`#daftar-kelas`) dengan efek highlight ring ungu sesaat.
+  - `Materi Aktif`: Navigasi langsung ke `/guru/materi`.
+  - `Tugas Diberikan`: Navigasi langsung ke `/guru/tugas`.
+  - `Kuis & Ujian`: Navigasi kartu ke `/guru/kuis`, disertai tautan cepat terpisah pada sub-label `Kuis` (`/guru/kuis`) dan `Ujian` (`/guru/ujian`).
+- [x] **Micro-Interaction Sesuai `DESIGN.md`**: Menambahkan efek hover terangkat (`hover:-translate-y-1`), sorot border aksen (`hover:border-primary/50`), kursor pointer, dan indikator panah `→`.
+
+---
+
+### [SELESAI] Detail Kelas Diampu & Dual Pilihan Kuis/Ujian pada Cardbox Guru (`app/guru/dashboard/page.tsx`)
+- [x] **Cardbox `Kelas Diampu`**: Menampilkan badge nama kelas yang diampu langsung di dalam cardbox, dan membuka **Modal Detail Kelas Diampu** saat diklik (daftar kelas, mata pelajaran, kode mapel, dan tombol `Buka Nilai →`).
+- [x] **Cardbox `Kuis & Ujian`**: Menampilkan pill interaktif **Kuis** dan **Ujian** secara jelas di dalam cardbox, serta membuka **Modal Pilihan Kuis & Ujian** saat diklik agar guru dapat langsung memilih `/guru/kuis` atau `/guru/ujian`.
+
+---
+
+### [SELESAI] Fitur Draft/Publik & Hapus Kuis/Ujian Guru (`app/guru/kuis/page.tsx`)
+- [x] **Kolom Aksi & Status Draft/Publik**: Menambahkan tombol **Publikasikan** (mengubah `draft` → `aktif`) dan **Jadikan Draft** (jika belum dikerjakan siswa).
+- [x] **Tombol Hapus & Modal Konfirmasi Kustom**: Menambahkan tombol **Hapus** beserta modal konfirmasi kustom untuk Kuis Harian (`/guru/kuis`) dan Ujian Semester (`/guru/ujian`). Evaluasi yang sudah dipublikasi dan dikerjakan siswa otomatis terkunci (**Terkunci**) sehingga tidak dapat dihapus.
+
+---
+
+### [SELESAI] Pengetatan Tombol Hapus Kuis/Ujian (Khusus Status `Draft`)
+- [x] **Frontend (`app/guru/kuis/page.tsx`)**: Menyembunyikan tombol **Hapus** sepenuhnya pada baris berstatus **Publik**; tombol **Hapus** hanya tersedia untuk baris berstatus **Draft**.
+
+---
+
+### [SELESAI] Tampilan Kolom & Multi-Select Kelas Diampu pada Manajemen Guru Admin (`app/admin/guru/page.tsx`)
+- [x] **Kolom Tabel `Kelas Diampu`**: Menampilkan daftar badge kelas yang diampu guru (`🏫 nama_kelas`) di sebelah kolom `Mata Pelajaran Diampu`.
+- [x] **Form Multi-Select `Kelas Diampu`**: Menambahkan pemilih multi-select badge kelas pada modal Tambah & Edit Guru Admin.

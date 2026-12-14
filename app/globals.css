@@ -1,26 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap');
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   EDU CLASS — CENTRALIZED DESIGN TOKENS (OBSIDIAN PURPLE THEME + TYPOGRAPHY)
+   Ubah seluruh warna, background, border, status, dan font aplikasi cukup dari file ini.
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* --- Typography --- */
+  --font-family-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* --- Brand, Accent & Highlight (Obsidian Purple) --- */
+  --primary: #9333EA;
+  --primary-hover: #A855F7;
+  --primary-active: #7E22CE;
+  --primary-deep: #1E182B;
+  --primary-midnight: #161221;
+  --primary-ocean: #2E2244;
+  --primary-navy: #1A1526;
+  --primary-soft: rgba(147, 51, 234, 0.16);
+  --primary-soft-strong: rgba(147, 51, 234, 0.28);
+  --primary-border: rgba(221, 214, 254, 0.30);
+  --primary-text: #DDD6FE;
+  --on-primary: #FFFFFF;
+  --on-primary-muted: #DDD6FE;
+
+  /* --- Surfaces & Backgrounds --- */
+  --bg-app: #14121A;
+  --bg-surface: #1C1926;
+  --bg-surface-muted: #242031;
+  --bg-surface-subtle: #2D283E;
+  --bg-overlay: #09080D;
+
+  /* --- Borders & Dividers --- */
+  --border-line: #2D283E;
+  --border-line-subtle: #242031;
+  --border-line-strong: #3E3756;
+
+  /* --- Text / Ink --- */
+  --text-ink-strong: #FFFFFF;
+  --text-ink: #F5F3FF;
+  --text-ink-body: #E4E0F0;
+  --text-ink-secondary: #DDD6FE;
+  --text-ink-muted: #C4B5FD;
+  --text-ink-subtle: #A7A0BD;
+
+  /* --- Semantic Status (Dark-Optimized) --- */
+  --success: #34D399;
+  --success-bright: #10B981;
+  --success-strong: #6EE7B7;
+  --success-soft: rgba(16, 185, 129, 0.15);
+  --success-soft-strong: rgba(16, 185, 129, 0.25);
+  --success-border: rgba(52, 211, 153, 0.35);
+
+  --warning: #FBBF24;
+  --warning-bright: #F59E0B;
+  --warning-strong: #FDE68A;
+  --warning-soft: rgba(245, 158, 11, 0.15);
+  --warning-soft-strong: rgba(245, 158, 11, 0.25);
+  --warning-border: rgba(251, 191, 36, 0.35);
+
+  --danger: #F87171;
+  --danger-strong: #FCA5A5;
+  --danger-soft: rgba(239, 68, 68, 0.15);
+  --danger-soft-strong: rgba(239, 68, 68, 0.25);
+  --danger-border: rgba(248, 113, 113, 0.35);
+
+  --info: #A78BFA;
+  --info-strong: #DDD6FE;
+  --info-soft: rgba(147, 51, 234, 0.16);
+  --info-soft-strong: rgba(147, 51, 234, 0.28);
+  --info-border: rgba(221, 214, 254, 0.30);
+
+  /* --- Accents (Mapel, Role & Chart) --- */
+  --accent-indigo: #A5B4FC;
+  --accent-indigo-soft: rgba(99, 102, 241, 0.18);
+  --accent-indigo-border: rgba(165, 180, 252, 0.35);
+
+  --accent-teal: #5EEAD4;
+  --accent-teal-soft: rgba(20, 184, 166, 0.18);
+  --accent-teal-border: rgba(94, 234, 212, 0.35);
+
+  --accent-purple: #DDD6FE;
+  --accent-purple-soft: rgba(147, 51, 234, 0.20);
+  --accent-purple-border: rgba(221, 214, 254, 0.35);
+
+  --accent-rose: #FDA4AF;
+  --accent-rose-soft: rgba(244, 63, 94, 0.18);
+  --accent-rose-border: rgba(253, 164, 175, 0.35);
+}
+
+html.dark {
+  --primary: #9333EA;
+  --primary-hover: #A855F7;
+  --primary-active: #7E22CE;
+  --primary-deep: #1E182B;
+  --primary-midnight: #161221;
+  --primary-ocean: #2E2244;
+  --primary-navy: #1A1526;
+  --primary-soft: rgba(147, 51, 234, 0.16);
+  --primary-soft-strong: rgba(147, 51, 234, 0.28);
+  --primary-border: rgba(221, 214, 254, 0.30);
+  --primary-text: #DDD6FE;
+  --on-primary: #FFFFFF;
+  --on-primary-muted: #DDD6FE;
+
+  --bg-app: #14121A;
+  --bg-surface: #1C1926;
+  --bg-surface-muted: #242031;
+  --bg-surface-subtle: #2D283E;
+  --bg-overlay: #09080D;
+
+  --border-line: #2D283E;
+  --border-line-subtle: #242031;
+  --border-line-strong: #3E3756;
+
+  --text-ink-strong: #FFFFFF;
+  --text-ink: #F5F3FF;
+  --text-ink-body: #E4E0F0;
+  --text-ink-secondary: #DDD6FE;
+  --text-ink-muted: #C4B5FD;
+  --text-ink-subtle: #A7A0BD;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-family-sans);
+  --font-display: var(--font-family-display);
+  --font-mono: var(--font-family-mono);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-midnight: var(--primary-midnight);
+  --color-primary-ocean: var(--primary-ocean);
+  --color-primary-navy: var(--primary-navy);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-strong: var(--primary-soft-strong);
+  --color-primary-border: var(--primary-border);
+  --color-primary-text: var(--primary-text);
+  --color-on-primary: var(--on-primary);
+  --color-on-primary-muted: var(--on-primary-muted);
+
+  --color-app: var(--bg-app);
+  --color-surface: var(--bg-surface);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-surface-subtle: var(--bg-surface-subtle);
+  --color-overlay: var(--bg-overlay);
+
+  --color-line: var(--border-line);
+  --color-line-subtle: var(--border-line-subtle);
+  --color-line-strong: var(--border-line-strong);
+
+  --color-ink-strong: var(--text-ink-strong);
+  --color-ink: var(--text-ink);
+  --color-ink-body: var(--text-ink-body);
+  --color-ink-secondary: var(--text-ink-secondary);
+  --color-ink-muted: var(--text-ink-muted);
+  --color-ink-subtle: var(--text-ink-subtle);
+
+  --color-success: var(--success);
+  --color-success-bright: var(--success-bright);
+  --color-success-strong: var(--success-strong);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-strong: var(--success-soft-strong);
+  --color-success-border: var(--success-border);
+
+  --color-warning: var(--warning);
+  --color-warning-bright: var(--warning-bright);
+  --color-warning-strong: var(--warning-strong);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-strong: var(--warning-soft-strong);
+  --color-warning-border: var(--warning-border);
+
+  --color-danger: var(--danger);
+  --color-danger-strong: var(--danger-strong);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-strong: var(--danger-soft-strong);
+  --color-danger-border: var(--danger-border);
+
+  --color-info: var(--info);
+  --color-info-strong: var(--info-strong);
+  --color-info-soft: var(--info-soft);
+  --color-info-soft-strong: var(--info-soft-strong);
+  --color-info-border: var(--info-border);
+
+  --color-accent-indigo: var(--accent-indigo);
+  --color-accent-indigo-soft: var(--accent-indigo-soft);
+  --color-accent-indigo-border: var(--accent-indigo-border);
+
+  --color-accent-teal: var(--accent-teal);
+  --color-accent-teal-soft: var(--accent-teal-soft);
+  --color-accent-teal-border: var(--accent-teal-border);
+
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-purple-soft: var(--accent-purple-soft);
+  --color-accent-purple-border: var(--accent-purple-border);
+
+  --color-accent-rose: var(--accent-rose);
+  --color-accent-rose-soft: var(--accent-rose-soft);
+  --color-accent-rose-border: var(--accent-rose-border);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-ink);
+    font-family: var(--font-family-sans);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-family-mono);
+  }
 }

@@ -121,16 +121,16 @@ export default function KepalaSekolahGuruPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface p-6 rounded-3xl border border-line/80 shadow-xs">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[11px] font-bold text-[#003399] mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-soft text-[11px] font-bold text-primary-text mb-2">
             <span>👨‍🏫</span>
             <span>Data Tenaga Pendidik & Pengajar (Read-Only)</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-black text-ink tracking-tight">
             Direktori Dewan Guru
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-ink-muted mt-1">
             Informasi profil guru pengampu, NIP kepegawaian, mapel yang diajarkan, dan penugasan kelas.
           </p>
         </div>
@@ -138,14 +138,14 @@ export default function KepalaSekolahGuruPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50 transition shadow-2xs"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-line bg-surface text-ink-body text-xs font-bold hover:bg-app transition shadow-2xs"
           >
             <span>🖨️</span>
             <span>Cetak Rekap Guru</span>
           </button>
           <button
             onClick={fetchGuru}
-            className="p-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition"
+            className="p-2.5 rounded-xl border border-line bg-surface text-ink-secondary hover:bg-app transition"
             title="Refresh Data"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -156,11 +156,11 @@ export default function KepalaSekolahGuruPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
+      <div className="bg-surface p-5 rounded-3xl border border-line/80 shadow-xs space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {/* Search */}
           <div className="sm:col-span-2 relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-ink-subtle">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
@@ -170,7 +170,7 @@ export default function KepalaSekolahGuruPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari nama guru, NIP, mata pelajaran..."
-              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#003399] transition"
+              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-line bg-app text-xs text-ink placeholder:text-ink-subtle focus:bg-surface focus:outline-none focus:border-primary transition"
             />
           </div>
 
@@ -179,7 +179,7 @@ export default function KepalaSekolahGuruPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-700 focus:bg-white focus:outline-none focus:border-[#003399] transition"
+              className="w-full px-3 py-2.5 rounded-xl border border-line bg-app text-xs text-ink-body focus:bg-surface focus:outline-none focus:border-primary transition"
             >
               <option value="all">Semua Status Kepegawaian</option>
               <option value="aktif">Aktif Mengajar</option>
@@ -188,7 +188,7 @@ export default function KepalaSekolahGuruPage() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
+        <div className="flex items-center justify-between text-xs text-ink-muted pt-1">
           <span>Menampilkan <b>{filteredList.length}</b> guru pengampu</span>
           {(search || statusFilter !== "all") && (
             <button
@@ -196,7 +196,7 @@ export default function KepalaSekolahGuruPage() {
                 setSearch("");
                 setStatusFilter("all");
               }}
-              className="text-[#003399] font-bold hover:underline"
+              className="text-primary-text font-bold hover:underline"
             >
               Reset Filter
             </button>
@@ -205,22 +205,22 @@ export default function KepalaSekolahGuruPage() {
       </div>
 
       {/* Table Card */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-surface rounded-3xl border border-line/80 shadow-xs overflow-hidden">
         {loading ? (
-          <div className="py-20 text-center text-slate-400 text-xs">
-            <div className="w-8 h-8 border-3 border-[#003399] border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+          <div className="py-20 text-center text-ink-subtle text-xs">
+            <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
             Memuat data guru...
           </div>
         ) : filteredList.length === 0 ? (
-          <div className="py-16 text-center text-slate-400 text-xs">
+          <div className="py-16 text-center text-ink-subtle text-xs">
             <p className="text-2xl mb-1">🔍</p>
-            <p className="font-semibold text-slate-600">Tidak ada data guru yang cocok.</p>
+            <p className="font-semibold text-ink-secondary">Tidak ada data guru yang cocok.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/70 text-slate-500 font-bold uppercase text-[10px] tracking-wider">
+                <tr className="border-b border-line bg-app/70 text-ink-muted font-bold uppercase text-[10px] tracking-wider">
                   <th className="py-3.5 px-4 w-12 text-center">No</th>
                   <th className="py-3.5 px-4">Nama Pendidik & Gelar</th>
                   <th className="py-3.5 px-4">NIP</th>
@@ -231,41 +231,41 @@ export default function KepalaSekolahGuruPage() {
                   <th className="py-3.5 px-4 text-center">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line-subtle">
                 {filteredList.map((guru, idx) => (
-                  <tr key={guru.id} className="hover:bg-slate-50/80 transition">
-                    <td className="py-3 px-4 text-center text-slate-400 font-medium">
+                  <tr key={guru.id} className="hover:bg-app/80 transition">
+                    <td className="py-3 px-4 text-center text-ink-subtle font-medium">
                       {idx + 1}
                     </td>
                     <td className="py-3 px-4">
                       <div>
-                        <p className="font-bold text-slate-800">{guru.nama_lengkap}</p>
-                        <p className="text-[10px] text-slate-400">{guru.email}</p>
+                        <p className="font-bold text-ink">{guru.nama_lengkap}</p>
+                        <p className="text-[10px] text-ink-subtle">{guru.email}</p>
                       </div>
                     </td>
-                    <td className="py-3 px-4 font-mono text-[11px] text-slate-600">
+                    <td className="py-3 px-4 font-mono text-[11px] text-ink-secondary">
                       {guru.nip || "-"}
                     </td>
                     <td className="py-3 px-4">
                       <span className={`px-2 py-0.5 rounded-md font-bold text-[10px] ${
                         guru.jenis_kelamin === "L"
-                          ? "bg-blue-50 text-blue-700"
-                          : "bg-pink-50 text-pink-700"
+                          ? "bg-primary-soft text-primary-text"
+                          : "bg-accent-rose-soft text-accent-rose"
                       }`}>
                         {guru.jenis_kelamin}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-slate-700 font-medium">
+                    <td className="py-3 px-4 text-ink-body font-medium">
                       {guru.mata_pelajaran || "Guru Pengampu Kurikulum"}
                     </td>
-                    <td className="py-3 px-4 text-slate-600">
+                    <td className="py-3 px-4 text-ink-secondary">
                       {guru.no_telepon || "-"}
                     </td>
                     <td className="py-3 px-4">
                       <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${
                         guru.status === "aktif"
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          : "bg-slate-100 text-slate-600"
+                          ? "bg-success-soft text-success border border-success-border"
+                          : "bg-surface-muted text-ink-secondary"
                       }`}>
                         {guru.status}
                       </span>
@@ -273,7 +273,7 @@ export default function KepalaSekolahGuruPage() {
                     <td className="py-3 px-4 text-center">
                       <button
                         onClick={() => setSelectedGuru(guru)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-[#003399] text-slate-700 hover:text-white font-bold text-[11px] transition"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-muted hover:bg-primary text-ink-body hover:text-on-primary font-bold text-[11px] transition"
                       >
                         <span>👁️</span>
                         <span>Detail</span>
@@ -289,79 +289,79 @@ export default function KepalaSekolahGuruPage() {
 
       {/* ================= MODAL DETAIL GURU ================= */}
       {selectedGuru && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl border border-slate-200 max-w-lg w-full p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay/50 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-surface rounded-3xl border border-line max-w-lg w-full p-6 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-line-subtle">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-700 font-bold text-lg flex items-center justify-center">
+                <div className="w-10 h-10 rounded-2xl bg-accent-indigo-soft text-accent-indigo font-bold text-lg flex items-center justify-center">
                   👨‍🏫
                 </div>
                 <div>
-                  <h3 className="text-base font-extrabold text-slate-800">
+                  <h3 className="text-base font-extrabold text-ink">
                     Detail Profil Pendidik
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-ink-subtle">
                     Akses Tinjauan Pimpinan (Read-Only)
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setSelectedGuru(null)}
-                className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center transition"
+                className="w-8 h-8 rounded-full bg-surface-muted text-ink-muted hover:bg-line flex items-center justify-center transition"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+              <div className="p-3.5 rounded-2xl bg-app border border-line-subtle space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Nama Lengkap & Gelar:</span>
-                  <span className="font-bold text-slate-800">{selectedGuru.nama_lengkap}</span>
+                  <span className="text-ink-subtle">Nama Lengkap & Gelar:</span>
+                  <span className="font-bold text-ink">{selectedGuru.nama_lengkap}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">NIP Kepegawaian:</span>
-                  <span className="font-mono font-bold text-slate-800">{selectedGuru.nip || "-"}</span>
+                  <span className="text-ink-subtle">NIP Kepegawaian:</span>
+                  <span className="font-mono font-bold text-ink">{selectedGuru.nip || "-"}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Jenis Kelamin:</span>
-                  <span className="font-semibold text-slate-700">
+                  <span className="text-ink-subtle">Jenis Kelamin:</span>
+                  <span className="font-semibold text-ink-body">
                     {selectedGuru.jenis_kelamin === "L" ? "Laki-laki" : "Perempuan"}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Status Kepegawaian:</span>
-                  <span className="font-bold text-emerald-600 capitalize">{selectedGuru.status}</span>
+                  <span className="text-ink-subtle">Status Kepegawaian:</span>
+                  <span className="font-bold text-success-bright capitalize">{selectedGuru.status}</span>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+              <div className="p-3.5 rounded-2xl bg-app border border-line-subtle space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Mata Pelajaran:</span>
-                  <span className="font-bold text-[#003399]">
+                  <span className="text-ink-subtle">Mata Pelajaran:</span>
+                  <span className="font-bold text-primary-text">
                     {selectedGuru.mata_pelajaran || "Pendidik Vokasi & Umum"}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Penugasan Kelas:</span>
-                  <span className="font-medium text-slate-700">
+                  <span className="text-ink-subtle">Penugasan Kelas:</span>
+                  <span className="font-medium text-ink-body">
                     {selectedGuru.kelas_mengajar || "Sesuai plotting kurikulum"}
                   </span>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+              <div className="p-3.5 rounded-2xl bg-app border border-line-subtle space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Email Instansi:</span>
-                  <span className="text-slate-700">{selectedGuru.email}</span>
+                  <span className="text-ink-subtle">Email Instansi:</span>
+                  <span className="text-ink-body">{selectedGuru.email}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Nomor WhatsApp / Telp:</span>
-                  <span className="text-slate-700">{selectedGuru.no_telepon || "-"}</span>
+                  <span className="text-ink-subtle">Nomor WhatsApp / Telp:</span>
+                  <span className="text-ink-body">{selectedGuru.no_telepon || "-"}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Alamat Domisili:</span>
-                  <span className="text-slate-700 max-w-[240px] text-right">{selectedGuru.alamat || "-"}</span>
+                  <span className="text-ink-subtle">Alamat Domisili:</span>
+                  <span className="text-ink-body max-w-[240px] text-right">{selectedGuru.alamat || "-"}</span>
                 </div>
               </div>
             </div>
@@ -369,7 +369,7 @@ export default function KepalaSekolahGuruPage() {
             <div className="pt-2">
               <button
                 onClick={() => setSelectedGuru(null)}
-                className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
+                className="w-full py-2.5 px-4 rounded-xl bg-surface-muted hover:bg-line text-ink-body text-xs font-bold transition"
               >
                 Tutup Pratinjau
               </button>

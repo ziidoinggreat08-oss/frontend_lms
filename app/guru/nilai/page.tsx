@@ -135,46 +135,46 @@ export default function GuruNilaiPage() {
   };
 
   const getPredikat = (na: number) => {
-    if (na >= 85) return { label: "A (Sangat Baik)", color: "text-emerald-700 bg-emerald-50 border-emerald-200" };
-    if (na >= 75) return { label: "B (Baik)", color: "text-blue-700 bg-blue-50 border-blue-200" };
-    if (na >= 65) return { label: "C (Cukup)", color: "text-amber-700 bg-amber-50 border-amber-200" };
-    return { label: "D (Kurang)", color: "text-red-700 bg-red-50 border-red-200" };
+    if (na >= 85) return { label: "A (Sangat Baik)", color: "text-success bg-success-soft border-success-border" };
+    if (na >= 75) return { label: "B (Baik)", color: "text-primary-text bg-primary-soft border-primary-border" };
+    if (na >= 65) return { label: "C (Cukup)", color: "text-warning bg-warning-soft border-warning-border" };
+    return { label: "D (Kurang)", color: "text-danger-strong bg-danger-soft border-danger-border" };
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-xs p-6 max-w-6xl mx-auto text-slate-800 border border-slate-200">
+    <div className="bg-surface rounded-xl shadow-xs p-6 max-w-6xl mx-auto text-ink border border-line">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-[#1d3557]">Rekap Nilai Siswa</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-bold text-ink-strong">Rekap Nilai Siswa</h1>
+          <p className="text-xs text-ink-muted mt-1">
             Input & kelola nilai tugas (30%), kuis (30%), dan ujian (40%) untuk siswa Anda
           </p>
         </div>
-        <div className="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-lg font-medium">
+        <div className="text-xs bg-warning-soft border border-warning-border text-warning-strong px-3 py-1.5 rounded-lg font-medium">
           🔒 Aturan: Nilai ini hanya dapat diakses oleh Guru & Admin (disembunyikan dari Siswa)
         </div>
       </div>
 
       {message && (
-        <div className="mb-4 p-3 bg-emerald-50 text-emerald-700 rounded-lg border border-emerald-200 text-sm flex items-center gap-2">
+        <div className="mb-4 p-3 bg-success-soft text-success rounded-lg border border-success-border text-sm flex items-center gap-2">
           <span>✓</span> {message}
         </div>
       )}
 
       {error && (
-        <div className="mb-4 p-3 bg-red-50 text-red-600 rounded-lg border border-red-200 text-sm">
+        <div className="mb-4 p-3 bg-danger-soft text-danger rounded-lg border border-danger-border text-sm">
           ⚠️ {error}
         </div>
       )}
 
       {/* Filter Rombel & Mata Pelajaran */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 bg-app p-4 rounded-xl border border-line">
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+          <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
             Pilih Kelas *
           </label>
           <select
-            className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 bg-white text-sm"
+            className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info bg-surface text-sm"
             value={selectedKelas}
             onChange={(e) => setSelectedKelas(e.target.value)}
           >
@@ -187,11 +187,11 @@ export default function GuruNilaiPage() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider">
+          <label className="block text-xs font-semibold text-ink-body mb-1.5 uppercase tracking-wider">
             Pilih Mata Pelajaran *
           </label>
           <select
-            className="w-full border border-slate-300 p-2.5 rounded-lg outline-none focus:border-blue-500 bg-white text-sm"
+            className="w-full border border-line-strong p-2.5 rounded-lg outline-none focus:border-info bg-surface text-sm"
             value={selectedMapel}
             onChange={(e) => setSelectedMapel(e.target.value)}
           >
@@ -205,10 +205,10 @@ export default function GuruNilaiPage() {
       </div>
 
       {/* Tabel Input Nilai Siswa */}
-      <div className="overflow-x-auto rounded-lg border border-slate-200">
+      <div className="overflow-x-auto rounded-lg border border-line">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
-            <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-xs">
+            <tr className="bg-app border-b border-line text-ink-muted uppercase text-xs">
               <th className="p-4 font-semibold">Siswa</th>
               <th className="p-4 font-semibold w-28 text-center">Tugas (30%)</th>
               <th className="p-4 font-semibold w-28 text-center">Kuis (30%)</th>
@@ -222,11 +222,11 @@ export default function GuruNilaiPage() {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={8} className="p-8 text-center text-slate-500">Memuat siswa dan nilai...</td>
+                <td colSpan={8} className="p-8 text-center text-ink-muted">Memuat siswa dan nilai...</td>
               </tr>
             ) : data.length === 0 ? (
               <tr>
-                <td colSpan={8} className="p-8 text-center text-slate-500">
+                <td colSpan={8} className="p-8 text-center text-ink-muted">
                   Tidak ada data siswa terdaftar di kelas ini
                 </td>
               </tr>
@@ -234,10 +234,10 @@ export default function GuruNilaiPage() {
               data.map((item) => {
                 const pred = getPredikat(item.nilai_akhir || 0);
                 return (
-                  <tr key={item.siswa_id} className="border-b border-slate-100 hover:bg-slate-50/80 transition">
+                  <tr key={item.siswa_id} className="border-b border-line-subtle hover:bg-app/80 transition">
                     <td className="p-4">
-                      <p className="font-bold text-slate-800">{item.nama_siswa}</p>
-                      <p className="text-xs text-slate-500 font-mono mt-0.5">NIS: {item.nis}</p>
+                      <p className="font-bold text-ink">{item.nama_siswa}</p>
+                      <p className="text-xs text-ink-muted font-mono mt-0.5">NIS: {item.nis}</p>
                     </td>
 
                     <td className="p-4 text-center">
@@ -246,7 +246,7 @@ export default function GuruNilaiPage() {
                         min={0}
                         max={100}
                         step="0.1"
-                        className="w-20 text-center border border-slate-300 p-1.5 rounded-md outline-none focus:border-blue-500 text-sm font-semibold"
+                        className="w-20 text-center border border-line-strong p-1.5 rounded-md outline-none focus:border-info text-sm font-semibold"
                         value={item.nilai_tugas ?? 0}
                         onChange={(e) => updateItem(item.siswa_id, "nilai_tugas", parseFloat(e.target.value) || 0)}
                       />
@@ -258,7 +258,7 @@ export default function GuruNilaiPage() {
                         min={0}
                         max={100}
                         step="0.1"
-                        className="w-20 text-center border border-slate-300 p-1.5 rounded-md outline-none focus:border-blue-500 text-sm font-semibold"
+                        className="w-20 text-center border border-line-strong p-1.5 rounded-md outline-none focus:border-info text-sm font-semibold"
                         value={item.nilai_kuis ?? 0}
                         onChange={(e) => updateItem(item.siswa_id, "nilai_kuis", parseFloat(e.target.value) || 0)}
                       />
@@ -270,13 +270,13 @@ export default function GuruNilaiPage() {
                         min={0}
                         max={100}
                         step="0.1"
-                        className="w-20 text-center border border-slate-300 p-1.5 rounded-md outline-none focus:border-blue-500 text-sm font-semibold"
+                        className="w-20 text-center border border-line-strong p-1.5 rounded-md outline-none focus:border-info text-sm font-semibold"
                         value={item.nilai_ujian ?? 0}
                         onChange={(e) => updateItem(item.siswa_id, "nilai_ujian", parseFloat(e.target.value) || 0)}
                       />
                     </td>
 
-                    <td className="p-4 text-center font-bold text-base text-[#1d3557]">
+                    <td className="p-4 text-center font-bold text-base text-ink-strong">
                       {item.nilai_akhir ?? 0}
                     </td>
 
@@ -290,7 +290,7 @@ export default function GuruNilaiPage() {
                       <input
                         type="text"
                         placeholder="Catatan perkembangan..."
-                        className="w-full border border-slate-300 p-1.5 rounded-md outline-none focus:border-blue-500 text-xs"
+                        className="w-full border border-line-strong p-1.5 rounded-md outline-none focus:border-info text-xs"
                         value={item.catatan || ""}
                         onChange={(e) => updateItem(item.siswa_id, "catatan", e.target.value)}
                       />
@@ -300,7 +300,7 @@ export default function GuruNilaiPage() {
                       <button
                         onClick={() => saveSingle(item)}
                         disabled={savingId === item.siswa_id}
-                        className="bg-[#003399] hover:bg-blue-800 disabled:opacity-50 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition shadow-xs"
+                        className="bg-primary hover:bg-primary-hover disabled:opacity-50 text-on-primary px-3 py-1.5 rounded-lg text-xs font-semibold transition shadow-xs"
                       >
                         {savingId === item.siswa_id ? "Menyimpan..." : "Simpan Nilai"}
                       </button>

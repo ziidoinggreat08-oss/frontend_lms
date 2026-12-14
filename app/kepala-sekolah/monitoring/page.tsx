@@ -197,28 +197,28 @@ export default function KepalaSekolahMonitoringPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface p-6 rounded-3xl border border-line/80 shadow-xs">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[11px] font-bold text-[#003399] mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-soft text-[11px] font-bold text-primary-text mb-2">
             <span>📈</span>
             <span>Pengawasan Mutu & Hasil Asesmen (Read-Only)</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-black text-ink tracking-tight">
             Monitoring Perkembangan Akademik
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-ink-muted mt-1">
             Pantau rekapitulasi nilai akhir, statistik kuis & ujian CBT, serta tingkat kepatuhan pengumpulan tugas siswa.
           </p>
         </div>
 
         {/* Tab switch */}
-        <div className="flex p-1 rounded-2xl bg-slate-100 border border-slate-200 shrink-0">
+        <div className="flex p-1 rounded-2xl bg-surface-muted border border-line shrink-0">
           <button
             onClick={() => setActiveSubTab("nilai")}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition ${
               activeSubTab === "nilai"
-                ? "bg-[#003399] text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-primary text-on-primary shadow-xs"
+                : "text-ink-secondary hover:text-ink-strong"
             }`}
           >
             🎯 Rekap Nilai Siswa
@@ -227,8 +227,8 @@ export default function KepalaSekolahMonitoringPage() {
             onClick={() => setActiveSubTab("evaluasi")}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition ${
               activeSubTab === "evaluasi"
-                ? "bg-[#003399] text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-primary text-on-primary shadow-xs"
+                : "text-ink-secondary hover:text-ink-strong"
             }`}
           >
             ⏱️ Kuis & Ujian CBT
@@ -237,8 +237,8 @@ export default function KepalaSekolahMonitoringPage() {
             onClick={() => setActiveSubTab("tugas")}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition ${
               activeSubTab === "tugas"
-                ? "bg-[#003399] text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-primary text-on-primary shadow-xs"
+                : "text-ink-secondary hover:text-ink-strong"
             }`}
           >
             📝 Kepatuhan Tugas
@@ -250,13 +250,13 @@ export default function KepalaSekolahMonitoringPage() {
       {activeSubTab === "nilai" && (
         <div className="space-y-4">
           {/* Filter Bar */}
-          <div className="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="bg-surface p-4 rounded-3xl border border-line/80 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-bold text-slate-600">Filter Rombel:</span>
+              <span className="font-bold text-ink-secondary">Filter Rombel:</span>
               <select
                 value={selectedKelas}
                 onChange={(e) => setSelectedKelas(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-semibold focus:outline-none focus:border-[#003399]"
+                className="px-3 py-2 rounded-xl border border-line bg-app text-ink-body font-semibold focus:outline-none focus:border-primary"
               >
                 <option value="all">Semua Rombel Kelas</option>
                 <option value="X PPLG 1">X PPLG 1</option>
@@ -265,11 +265,11 @@ export default function KepalaSekolahMonitoringPage() {
                 <option value="XII PPLG 1">XII PPLG 1</option>
               </select>
 
-              <span className="font-bold text-slate-600 ml-2">Mata Pelajaran:</span>
+              <span className="font-bold text-ink-secondary ml-2">Mata Pelajaran:</span>
               <select
                 value={selectedMapel}
                 onChange={(e) => setSelectedMapel(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-semibold focus:outline-none focus:border-[#003399]"
+                className="px-3 py-2 rounded-xl border border-line bg-app text-ink-body font-semibold focus:outline-none focus:border-primary"
               >
                 <option value="all">Semua Mata Pelajaran</option>
                 <option value="Pemrograman Web">Pemrograman Web</option>
@@ -278,17 +278,17 @@ export default function KepalaSekolahMonitoringPage() {
               </select>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 text-[11px] font-bold border border-emerald-200">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-success-soft text-success-strong text-[11px] font-bold border border-success-border">
               <span>✓ Standar KKM Sekolah: 75.0</span>
             </div>
           </div>
 
           {/* Table Nilai */}
-          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div className="bg-surface rounded-3xl border border-line/80 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/70 text-slate-500 font-bold uppercase text-[10px] tracking-wider">
+                  <tr className="border-b border-line bg-app/70 text-ink-muted font-bold uppercase text-[10px] tracking-wider">
                     <th className="py-3.5 px-4 w-12 text-center">No</th>
                     <th className="py-3.5 px-4">Nama Siswa</th>
                     <th className="py-3.5 px-4">Kelas</th>
@@ -296,37 +296,37 @@ export default function KepalaSekolahMonitoringPage() {
                     <th className="py-3.5 px-3 text-center">Tugas (30%)</th>
                     <th className="py-3.5 px-3 text-center">Kuis (30%)</th>
                     <th className="py-3.5 px-3 text-center">Ujian (40%)</th>
-                    <th className="py-3.5 px-4 text-center font-black text-[#003399]">Nilai Akhir</th>
+                    <th className="py-3.5 px-4 text-center font-black text-primary-text">Nilai Akhir</th>
                     <th className="py-3.5 px-3 text-center">Predikat</th>
                     <th className="py-3.5 px-4 text-center">Status KKM</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-line-subtle">
                   {filteredNilai.map((item, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/80 transition">
-                      <td className="py-3 px-4 text-center text-slate-400 font-medium">{idx + 1}</td>
+                    <tr key={idx} className="hover:bg-app/80 transition">
+                      <td className="py-3 px-4 text-center text-ink-subtle font-medium">{idx + 1}</td>
                       <td className="py-3 px-4">
-                        <p className="font-bold text-slate-800">{item.nama_siswa}</p>
-                        <p className="text-[10px] text-slate-400 font-mono">NIS: {item.nis}</p>
+                        <p className="font-bold text-ink">{item.nama_siswa}</p>
+                        <p className="text-[10px] text-ink-subtle font-mono">NIS: {item.nis}</p>
                       </td>
                       <td className="py-3 px-4">
-                        <span className="font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md text-[11px]">
+                        <span className="font-bold text-ink-body bg-surface-muted px-2 py-0.5 rounded-md text-[11px]">
                           {item.kelas}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-medium text-slate-700">{item.mapel}</td>
-                      <td className="py-3 px-3 text-center font-semibold text-slate-700">{item.nilai_tugas}</td>
-                      <td className="py-3 px-3 text-center font-semibold text-slate-700">{item.nilai_kuis}</td>
-                      <td className="py-3 px-3 text-center font-semibold text-slate-700">{item.nilai_ujian}</td>
-                      <td className="py-3 px-4 text-center font-black text-sm text-[#003399]">
+                      <td className="py-3 px-4 font-medium text-ink-body">{item.mapel}</td>
+                      <td className="py-3 px-3 text-center font-semibold text-ink-body">{item.nilai_tugas}</td>
+                      <td className="py-3 px-3 text-center font-semibold text-ink-body">{item.nilai_kuis}</td>
+                      <td className="py-3 px-3 text-center font-semibold text-ink-body">{item.nilai_ujian}</td>
+                      <td className="py-3 px-4 text-center font-black text-sm text-primary-text">
                         {item.nilai_akhir}
                       </td>
-                      <td className="py-3 px-3 text-center font-bold text-slate-700">{item.predikat}</td>
+                      <td className="py-3 px-3 text-center font-bold text-ink-body">{item.predikat}</td>
                       <td className="py-3 px-4 text-center">
                         <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${
                           item.status_kkm === "Tuntas"
-                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                            : "bg-rose-50 text-rose-700 border border-rose-200"
+                            ? "bg-success-soft text-success border border-success-border"
+                            : "bg-danger-soft text-accent-rose border border-accent-rose-border"
                         }`}>
                           {item.status_kkm}
                         </span>
@@ -347,43 +347,43 @@ export default function KepalaSekolahMonitoringPage() {
             {evaluasiList.map((ev) => (
               <div
                 key={ev.id}
-                className="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs flex flex-col justify-between"
+                className="bg-surface rounded-3xl border border-line/80 p-5 shadow-xs flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase ${
                       ev.tipe === "ujian"
-                        ? "bg-amber-50 text-amber-800 border border-amber-200"
-                        : "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                        ? "bg-warning-soft text-warning-strong border border-warning-border"
+                        : "bg-success-soft text-success-strong border border-success-border"
                     }`}>
                       {ev.tipe === "ujian" ? "Ujian CBT Semester" : "Kuis Formatif"}
                     </span>
-                    <span className="text-[11px] font-bold text-slate-500">⏱️ {ev.durasi}</span>
+                    <span className="text-[11px] font-bold text-ink-muted">⏱️ {ev.durasi}</span>
                   </div>
 
-                  <h3 className="text-sm font-extrabold text-slate-800 leading-snug">
+                  <h3 className="text-sm font-extrabold text-ink leading-snug">
                     {ev.judul}
                   </h3>
-                  <p className="text-[11px] text-[#003399] font-bold mt-1">{ev.mapel}</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">Guru: {ev.guru}</p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Kelas: {ev.kelas}</p>
+                  <p className="text-[11px] text-primary-text font-bold mt-1">{ev.mapel}</p>
+                  <p className="text-[11px] text-ink-muted mt-0.5">Guru: {ev.guru}</p>
+                  <p className="text-[10px] text-ink-subtle mt-0.5">Kelas: {ev.kelas}</p>
 
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <div className="mt-4 pt-3 border-t border-line-subtle flex items-center justify-between text-xs">
                     <div>
-                      <p className="text-[10px] text-slate-400">Total Soal</p>
-                      <p className="font-extrabold text-slate-800">{ev.total_soal} Butir</p>
+                      <p className="text-[10px] text-ink-subtle">Total Soal</p>
+                      <p className="font-extrabold text-ink">{ev.total_soal} Butir</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-[10px] text-slate-400">Rata-rata Nilai</p>
-                      <p className="font-extrabold text-[#003399]">{ev.rata_nilai || 82.5}</p>
+                      <p className="text-[10px] text-ink-subtle">Rata-rata Nilai</p>
+                      <p className="font-extrabold text-primary-text">{ev.rata_nilai || 82.5}</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100">
+                <div className="mt-4 pt-3 border-t border-line-subtle">
                   <button
                     onClick={() => setSelectedItemDetail(ev)}
-                    className="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-[#003399] text-slate-700 hover:text-white font-bold text-xs transition"
+                    className="w-full py-2 px-3 rounded-xl bg-surface-muted hover:bg-primary text-ink-body hover:text-on-primary font-bold text-xs transition"
                   >
                     Pratinjau Butir Soal &rarr;
                   </button>
@@ -401,48 +401,48 @@ export default function KepalaSekolahMonitoringPage() {
             {tugasList.map((tugas) => (
               <div
                 key={tugas.id}
-                className="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs flex flex-col justify-between"
+                className="bg-surface rounded-3xl border border-line/80 p-5 shadow-xs flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-accent-indigo-soft text-accent-indigo border border-accent-indigo-border">
                       Penugasan Siswa
                     </span>
-                    <span className="text-[10px] font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md">
+                    <span className="text-[10px] font-semibold text-danger bg-danger-soft px-2 py-0.5 rounded-md">
                       Deadline: {tugas.deadline}
                     </span>
                   </div>
 
-                  <h3 className="text-sm font-extrabold text-slate-800 leading-snug">
+                  <h3 className="text-sm font-extrabold text-ink leading-snug">
                     {tugas.judul}
                   </h3>
-                  <p className="text-[11px] text-[#003399] font-bold mt-1">{tugas.mapel}</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">Guru: {tugas.guru}</p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Rombel: {tugas.kelas}</p>
+                  <p className="text-[11px] text-primary-text font-bold mt-1">{tugas.mapel}</p>
+                  <p className="text-[11px] text-ink-muted mt-0.5">Guru: {tugas.guru}</p>
+                  <p className="text-[10px] text-ink-subtle mt-0.5">Rombel: {tugas.kelas}</p>
 
-                  <div className="mt-4 pt-3 border-t border-slate-100 space-y-2">
+                  <div className="mt-4 pt-3 border-t border-line-subtle space-y-2">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="text-slate-600">Tingkat Pengumpulan:</span>
-                      <span className="font-extrabold text-[#003399]">{tugas.persentase}%</span>
+                      <span className="text-ink-secondary">Tingkat Pengumpulan:</span>
+                      <span className="font-extrabold text-primary-text">{tugas.persentase}%</span>
                     </div>
                     {/* Progress */}
-                    <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                    <div className="w-full bg-line rounded-full h-2 overflow-hidden">
                       <div
-                        className="bg-emerald-600 h-2 rounded-full"
+                        className="bg-success-bright h-2 rounded-full"
                         style={{ width: `${tugas.persentase}%` }}
                       />
                     </div>
-                    <div className="flex justify-between text-[11px] text-slate-500 pt-1">
+                    <div className="flex justify-between text-[11px] text-ink-muted pt-1">
                       <span>✓ {tugas.mengumpulkan} Mengumpulkan</span>
-                      <span className="text-rose-600">✗ {tugas.belum_mengumpulkan} Belum</span>
+                      <span className="text-danger">✗ {tugas.belum_mengumpulkan} Belum</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100">
+                <div className="mt-4 pt-3 border-t border-line-subtle">
                   <button
                     onClick={() => setSelectedItemDetail(tugas)}
-                    className="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-[#003399] text-slate-700 hover:text-white font-bold text-xs transition"
+                    className="w-full py-2 px-3 rounded-xl bg-surface-muted hover:bg-primary text-ink-body hover:text-on-primary font-bold text-xs transition"
                   >
                     Detail Penugasan &rarr;
                   </button>
@@ -455,59 +455,59 @@ export default function KepalaSekolahMonitoringPage() {
 
       {/* ================= MODAL DETAIL / PRATINJAU ================= */}
       {selectedItemDetail && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl border border-slate-200 max-w-lg w-full p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay/50 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-surface rounded-3xl border border-line max-w-lg w-full p-6 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-line-subtle">
               <div>
-                <span className="text-[10px] font-bold text-[#003399] bg-blue-50 px-2 py-0.5 rounded-md uppercase">
+                <span className="text-[10px] font-bold text-primary-text bg-primary-soft px-2 py-0.5 rounded-md uppercase">
                   {selectedItemDetail.tipe || "Penugasan"}
                 </span>
-                <h3 className="text-base font-extrabold text-slate-800 mt-1">
+                <h3 className="text-base font-extrabold text-ink mt-1">
                   {selectedItemDetail.judul}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedItemDetail(null)}
-                className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center transition"
+                className="w-8 h-8 rounded-full bg-surface-muted text-ink-muted hover:bg-line flex items-center justify-center transition"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3.5 rounded-2xl bg-slate-50 space-y-2">
+              <div className="p-3.5 rounded-2xl bg-app space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Mata Pelajaran:</span>
-                  <span className="font-bold text-slate-800">{selectedItemDetail.mapel}</span>
+                  <span className="text-ink-subtle">Mata Pelajaran:</span>
+                  <span className="font-bold text-ink">{selectedItemDetail.mapel}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Guru Pendidik:</span>
-                  <span className="font-bold text-[#003399]">{selectedItemDetail.guru}</span>
+                  <span className="text-ink-subtle">Guru Pendidik:</span>
+                  <span className="font-bold text-primary-text">{selectedItemDetail.guru}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Rombel Sasaran:</span>
-                  <span className="font-semibold text-slate-700">{selectedItemDetail.kelas}</span>
+                  <span className="text-ink-subtle">Rombel Sasaran:</span>
+                  <span className="font-semibold text-ink-body">{selectedItemDetail.kelas}</span>
                 </div>
               </div>
 
               {selectedItemDetail.total_soal && (
-                <div className="p-3.5 rounded-2xl bg-blue-50/60 border border-blue-100 space-y-2">
-                  <p className="font-bold text-[#003399]">Konfigurasi Soal CBT:</p>
-                  <p className="text-slate-600 leading-relaxed">
+                <div className="p-3.5 rounded-2xl bg-primary-soft/60 border border-on-primary-muted space-y-2">
+                  <p className="font-bold text-primary-text">Konfigurasi Soal CBT:</p>
+                  <p className="text-ink-secondary leading-relaxed">
                     Ujian ini memuat <b>{selectedItemDetail.total_soal} butir soal pilihan ganda & esai</b> berbobot akademik resmi. Seluruh butir soal telah diverifikasi oleh tim kurikulum sekolah.
                   </p>
                 </div>
               )}
 
               {selectedItemDetail.deadline && (
-                <div className="p-3.5 rounded-2xl bg-slate-50 space-y-2">
+                <div className="p-3.5 rounded-2xl bg-app space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Batas Waktu:</span>
-                    <span className="font-bold text-rose-600">{selectedItemDetail.deadline}</span>
+                    <span className="text-ink-subtle">Batas Waktu:</span>
+                    <span className="font-bold text-danger">{selectedItemDetail.deadline}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Tingkat Penyelesaian:</span>
-                    <span className="font-bold text-emerald-600">{selectedItemDetail.mengumpulkan} dari {selectedItemDetail.total_siswa} Siswa</span>
+                    <span className="text-ink-subtle">Tingkat Penyelesaian:</span>
+                    <span className="font-bold text-success-bright">{selectedItemDetail.mengumpulkan} dari {selectedItemDetail.total_siswa} Siswa</span>
                   </div>
                 </div>
               )}
@@ -515,7 +515,7 @@ export default function KepalaSekolahMonitoringPage() {
 
             <button
               onClick={() => setSelectedItemDetail(null)}
-              className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
+              className="w-full py-2.5 px-4 rounded-xl bg-surface-muted hover:bg-line text-ink-body text-xs font-bold transition"
             >
               Tutup Pratinjau
             </button>

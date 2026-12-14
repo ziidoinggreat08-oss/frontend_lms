@@ -96,68 +96,68 @@ export default function KurikulumNilaiPage() {
       {/* Header Info */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-[#003399]">Rekapitulasi Nilai Siswa</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-black text-primary-text">Rekapitulasi Nilai Siswa</h1>
+          <p className="text-xs text-ink-muted mt-1">
             Pengawasan mutu capaian belajar peserta didik, rata-rata tugas/kuis/ujian, serta predikat ketuntasan belajar.
           </p>
         </div>
         <button
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-xs hover:bg-slate-50"
+          className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-xs font-bold text-ink-body shadow-xs hover:bg-app"
         >
           🖨️ Cetak / Ekspor Laporan
         </button>
       </div>
 
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700">
+        <div className="rounded-xl border border-danger-border bg-danger-soft p-4 text-xs text-danger-strong">
           ✕ {error}
         </div>
       )}
 
       {/* 5 Kartu Rata-Rata Statistik Capaian Akademik */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <span className="block text-[10px] font-bold uppercase text-slate-400">Rata Tugas</span>
-          <span className="text-xl font-black text-slate-800">{avgTugas}</span>
+        <div className="rounded-xl border border-line bg-surface p-4 shadow-xs">
+          <span className="block text-[10px] font-bold uppercase text-ink-subtle">Rata Tugas</span>
+          <span className="text-xl font-black text-ink">{avgTugas}</span>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <span className="block text-[10px] font-bold uppercase text-slate-400">Rata Kuis</span>
-          <span className="text-xl font-black text-slate-800">{avgKuis}</span>
+        <div className="rounded-xl border border-line bg-surface p-4 shadow-xs">
+          <span className="block text-[10px] font-bold uppercase text-ink-subtle">Rata Kuis</span>
+          <span className="text-xl font-black text-ink">{avgKuis}</span>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <span className="block text-[10px] font-bold uppercase text-slate-400">Rata Ujian</span>
-          <span className="text-xl font-black text-slate-800">{avgUjian}</span>
+        <div className="rounded-xl border border-line bg-surface p-4 shadow-xs">
+          <span className="block text-[10px] font-bold uppercase text-ink-subtle">Rata Ujian</span>
+          <span className="text-xl font-black text-ink">{avgUjian}</span>
         </div>
-        <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-4 shadow-xs">
-          <span className="block text-[10px] font-bold uppercase text-[#003399]">Rata Nilai Akhir</span>
-          <span className="text-xl font-black text-[#003399]">{avgAkhir}</span>
+        <div className="rounded-xl border border-primary-border bg-primary-soft/50 p-4 shadow-xs">
+          <span className="block text-[10px] font-bold uppercase text-primary-text">Rata Nilai Akhir</span>
+          <span className="text-xl font-black text-primary-text">{avgAkhir}</span>
         </div>
-        <div className="col-span-2 sm:col-span-1 rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 shadow-xs">
-          <span className="block text-[10px] font-bold uppercase text-emerald-700">Ketuntasan (≥75)</span>
-          <span className="text-xl font-black text-emerald-700">{percentTuntas}% Tuntas</span>
+        <div className="col-span-2 sm:col-span-1 rounded-xl border border-success-border bg-success-soft/50 p-4 shadow-xs">
+          <span className="block text-[10px] font-bold uppercase text-success">Ketuntasan (≥75)</span>
+          <span className="text-xl font-black text-success">{percentTuntas}% Tuntas</span>
         </div>
       </div>
 
       {/* Filter Controls */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="mb-1 block text-[11px] font-bold uppercase text-slate-400">Pencarian Siswa / NIS</label>
+            <label className="mb-1 block text-[11px] font-bold uppercase text-ink-subtle">Pencarian Siswa / NIS</label>
             <input
               type="text"
               placeholder="Ketik nama siswa atau NIS..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs outline-none focus:border-[#003399] focus:ring-1 focus:ring-[#003399]"
+              className="w-full rounded-xl border border-line px-3.5 py-2 text-xs outline-none focus:border-primary focus:ring-1 focus:ring-primary"
             />
           </div>
           <div>
-            <label className="mb-1 block text-[11px] font-bold uppercase text-slate-400">Filter Rombel Kelas</label>
+            <label className="mb-1 block text-[11px] font-bold uppercase text-ink-subtle">Filter Rombel Kelas</label>
             <select
               value={selectedKelas}
               onChange={(e) => setSelectedKelas(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs outline-none focus:border-[#003399] focus:ring-1 focus:ring-[#003399]"
+              className="w-full rounded-xl border border-line px-3.5 py-2 text-xs outline-none focus:border-primary focus:ring-1 focus:ring-primary"
             >
               <option value="">Semua Kelas</option>
               {kelasList.map((k) => (
@@ -168,11 +168,11 @@ export default function KurikulumNilaiPage() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-[11px] font-bold uppercase text-slate-400">Filter Mata Pelajaran</label>
+            <label className="mb-1 block text-[11px] font-bold uppercase text-ink-subtle">Filter Mata Pelajaran</label>
             <select
               value={selectedMapel}
               onChange={(e) => setSelectedMapel(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs outline-none focus:border-[#003399] focus:ring-1 focus:ring-[#003399]"
+              className="w-full rounded-xl border border-line px-3.5 py-2 text-xs outline-none focus:border-primary focus:ring-1 focus:ring-primary"
             >
               <option value="">Semua Mata Pelajaran</option>
               {mapelList.map((m) => (
@@ -186,9 +186,9 @@ export default function KurikulumNilaiPage() {
       </div>
 
       {/* Tabel Nilai Siswa Terpadu */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-xs">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-slate-100 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <thead className="border-b border-line-subtle bg-app text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
             <tr>
               <th className="py-3.5 px-5">NIS & Nama Siswa</th>
               <th className="py-3.5 px-4">Kelas & Mapel</th>
@@ -196,51 +196,51 @@ export default function KurikulumNilaiPage() {
               <th className="py-3.5 px-3 text-center">Tugas</th>
               <th className="py-3.5 px-3 text-center">Kuis</th>
               <th className="py-3.5 px-3 text-center">Ujian</th>
-              <th className="py-3.5 px-3 text-center font-bold text-slate-700">Nilai Akhir</th>
+              <th className="py-3.5 px-3 text-center font-bold text-ink-body">Nilai Akhir</th>
               <th className="py-3.5 px-4">Predikat</th>
               <th className="py-3.5 px-5">Catatan</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-line-subtle">
             {loading ? (
               <tr>
-                <td colSpan={9} className="py-8 text-center text-slate-400">
+                <td colSpan={9} className="py-8 text-center text-ink-subtle">
                   Memuat rekap nilai siswa...
                 </td>
               </tr>
             ) : filtered.length === 0 ? (
               <tr>
-                <td colSpan={9} className="py-8 text-center text-slate-400">
+                <td colSpan={9} className="py-8 text-center text-ink-subtle">
                   Belum ada rekaman nilai siswa untuk filter yang dipilih.
                 </td>
               </tr>
             ) : (
               filtered.map((item) => (
-                <tr key={item.id} className="transition hover:bg-slate-50/70">
+                <tr key={item.id} className="transition hover:bg-app/70">
                   <td className="py-3.5 px-5">
-                    <p className="font-bold text-slate-800 text-sm">{item.nama_siswa}</p>
-                    <p className="text-[11px] text-slate-400 font-mono">NIS: {item.nis}</p>
+                    <p className="font-bold text-ink text-sm">{item.nama_siswa}</p>
+                    <p className="text-[11px] text-ink-subtle font-mono">NIS: {item.nis}</p>
                   </td>
                   <td className="py-3.5 px-4">
-                    <p className="font-semibold text-slate-700">{item.nama_mapel}</p>
-                    <span className="inline-block rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-[#003399]">
+                    <p className="font-semibold text-ink-body">{item.nama_mapel}</p>
+                    <span className="inline-block rounded-md bg-primary-soft px-2 py-0.5 text-[10px] font-bold text-primary-text">
                       {item.nama_kelas}
                     </span>
                   </td>
-                  <td className="py-3.5 px-4 font-medium text-slate-600">
+                  <td className="py-3.5 px-4 font-medium text-ink-secondary">
                     {item.nama_guru}
                   </td>
-                  <td className="py-3.5 px-3 text-center font-mono font-medium text-slate-600">
+                  <td className="py-3.5 px-3 text-center font-mono font-medium text-ink-secondary">
                     {item.nilai_tugas ? item.nilai_tugas.toFixed(1) : "-"}
                   </td>
-                  <td className="py-3.5 px-3 text-center font-mono font-medium text-slate-600">
+                  <td className="py-3.5 px-3 text-center font-mono font-medium text-ink-secondary">
                     {item.nilai_kuis ? item.nilai_kuis.toFixed(1) : "-"}
                   </td>
-                  <td className="py-3.5 px-3 text-center font-mono font-medium text-slate-600">
+                  <td className="py-3.5 px-3 text-center font-mono font-medium text-ink-secondary">
                     {item.nilai_ujian ? item.nilai_ujian.toFixed(1) : "-"}
                   </td>
                   <td className="py-3.5 px-3 text-center">
-                    <span className="inline-block rounded-lg bg-blue-50 px-2.5 py-1 font-mono text-sm font-black text-[#003399]">
+                    <span className="inline-block rounded-lg bg-primary-soft px-2.5 py-1 font-mono text-sm font-black text-primary-text">
                       {item.nilai_akhir ? item.nilai_akhir.toFixed(1) : "-"}
                     </span>
                   </td>
@@ -248,18 +248,18 @@ export default function KurikulumNilaiPage() {
                     <span
                       className={`inline-block rounded-md px-2 py-0.5 text-[10px] font-bold ${
                         item.predikat.startsWith("A")
-                          ? "bg-emerald-100 text-emerald-800"
+                          ? "bg-success-soft-strong text-success-strong"
                           : item.predikat.startsWith("B")
-                          ? "bg-blue-100 text-blue-800"
+                          ? "bg-on-primary-muted text-primary-text"
                           : item.predikat.startsWith("C")
-                          ? "bg-amber-100 text-amber-800"
-                          : "bg-slate-100 text-slate-600"
+                          ? "bg-warning-soft-strong text-warning-strong"
+                          : "bg-surface-muted text-ink-secondary"
                       }`}
                     >
                       {item.predikat}
                     </span>
                   </td>
-                  <td className="py-3.5 px-5 text-slate-500 text-[11px] italic max-w-xs truncate">
+                  <td className="py-3.5 px-5 text-ink-muted text-[11px] italic max-w-xs truncate">
                     {item.catatan || "-"}
                   </td>
                 </tr>
