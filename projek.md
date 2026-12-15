@@ -432,3 +432,20 @@ npm run dev
 ### [SELESAI] Tampilan Kolom & Multi-Select Kelas Diampu pada Manajemen Guru Admin (`app/admin/guru/page.tsx`)
 - [x] **Kolom Tabel `Kelas Diampu`**: Menampilkan daftar badge kelas yang diampu guru (`🏫 nama_kelas`) di sebelah kolom `Mata Pelajaran Diampu`.
 - [x] **Form Multi-Select `Kelas Diampu`**: Menambahkan pemilih multi-select badge kelas pada modal Tambah & Edit Guru Admin.
+
+---
+
+### [SELESAI] Audit & Polish UI/UX Tanpa Mengubah Warna Utama (`Obsidian Purple`)
+- [x] **Tipografi & Custom Scrollbar (`app/globals.css`, `DESIGN.md`)**: Memisahkan `--font-family-display` (`Plus Jakarta Sans`) dari `--font-family-sans` (`Inter`), menambahkan `.tabular-nums`, serta `.custom-scrollbar` bertema Obsidian Purple (`#14121A` / `#3E3756` / `#9333EA`). Menyelaraskan dokumentasi atas `DESIGN.md` ke palet **Obsidian Purple**.
+- [x] **Responsivitas Mobile Drawer & Ikon Vektor `lucide-react` (`app/*/layout.tsx`, `app/page.tsx`, `app/login/page.tsx`)**: Menambahkan *slide-over drawer* mobile + tombol hamburger pada `admin`, `guru`, `siswa`, dan `kurikulum` layout (melengkapi `kepala-sekolah`), serta mengganti ikon emoji navigasi/fitur/tab dengan ikon SVG `lucide-react`.
+- [x] **Komponen `ConfirmModal` & `SkeletonTable` (`components/ui/*`)**: Menggantikan seluruh `window.confirm()` dan `alert()` browser pada halaman `admin/*`, `guru/*`, `kurikulum/pengampu`, `siswa/quiz`, dan `login` dengan `<ConfirmModal />` serta pesan/notice inline bertema Obsidian Purple.
+
+---
+
+### [SELESAI] Template & Import Excel Seluruh User & Data Master Admin
+- [x] **Utilitas & Toolbar Reusable (`lib/excel-import.ts`, `components/admin/ExcelImportToolbar.tsx`)**:
+  - Mendukung unduh template `.xlsx` (lengkap dengan sheet utama + sheet `"Panduan"` berisi keterangan kolom dan referensi kode/nama aktif) serta parsing `.xlsx`/`.xls`/`.csv` via dynamic import `xlsx`.
+  - Dilengkapi **Modal Pratinjau & Validasi** sebelum submit, progress bar import per baris, dan laporan detail baris sukses/gagal.
+- [x] **Integrasi 7 Halaman Admin**:
+  - **User**: `admin/siswa/student-management.tsx`, `admin/guru/page.tsx`, `admin/kurikulum/page.tsx`, `admin/kepala-sekolah/page.tsx`.
+  - **Master Data**: `admin/jurusan/page.tsx`, `admin/kelas/page.tsx`, `admin/mata-pelajaran/page.tsx`.

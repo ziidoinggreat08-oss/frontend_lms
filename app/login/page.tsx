@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { BookOpen, Clock, GraduationCap, Info, ShieldCheck } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -10,6 +11,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [resetNotice, setResetNotice] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -74,8 +76,8 @@ export default function LoginPage() {
       <header className="w-full bg-surface/80 backdrop-blur-md border-b border-line sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary text-lg shadow-sm group-hover:scale-105 transition-transform">
-              🎓
+            <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm group-hover:scale-105 transition-transform">
+              <GraduationCap className="h-5 w-5" />
             </div>
             <div>
               <span className="font-bold text-base tracking-tight text-ink-strong block leading-tight">
@@ -127,8 +129,8 @@ export default function LoginPage() {
               {/* Feature Points */}
               <div className="mt-8 space-y-4">
                 <div className="flex items-start gap-3 p-3 rounded-2xl bg-on-primary/5 border border-on-primary/10 backdrop-blur-sm">
-                  <div className="w-8 h-8 rounded-xl bg-info/20 text-on-primary-muted flex items-center justify-center text-sm shrink-0 mt-0.5">
-                    📚
+                  <div className="w-8 h-8 rounded-xl bg-info/20 text-on-primary-muted flex items-center justify-center shrink-0 mt-0.5">
+                    <BookOpen className="h-4 w-4" />
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-on-primary">Materi & Penugasan Lengkap</h3>
@@ -139,8 +141,8 @@ export default function LoginPage() {
                 </div>
 
                 <div className="flex items-start gap-3 p-3 rounded-2xl bg-on-primary/5 border border-on-primary/10 backdrop-blur-sm">
-                  <div className="w-8 h-8 rounded-xl bg-accent-indigo/20 text-accent-indigo-border flex items-center justify-center text-sm shrink-0 mt-0.5">
-                    ⏱️
+                  <div className="w-8 h-8 rounded-xl bg-accent-indigo/20 text-accent-indigo-border flex items-center justify-center shrink-0 mt-0.5">
+                    <Clock className="h-4 w-4" />
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-on-primary">Kuis & CBT Ujian Mandiri</h3>
@@ -151,8 +153,8 @@ export default function LoginPage() {
                 </div>
 
                 <div className="flex items-start gap-3 p-3 rounded-2xl bg-on-primary/5 border border-on-primary/10 backdrop-blur-sm">
-                  <div className="w-8 h-8 rounded-xl bg-success-bright/20 text-success-border flex items-center justify-center text-sm shrink-0 mt-0.5">
-                    🔒
+                  <div className="w-8 h-8 rounded-xl bg-success-bright/20 text-success-border flex items-center justify-center shrink-0 mt-0.5">
+                    <ShieldCheck className="h-4 w-4" />
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-on-primary">Multi-Role Terproteksi</h3>
@@ -276,17 +278,25 @@ export default function LoginPage() {
                     <span className="text-ink-secondary font-medium">Ingat saya di perangkat ini</span>
                   </label>
 
-                  <a
-                    href="#bantuan"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      alert("Silakan hubungi staf administrator atau tim kurikulum sekolah untuk mereset kata sandi akun Anda.");
-                    }}
-                    className="font-semibold text-primary-text hover:underline"
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setResetNotice(
+                        "Silakan hubungi staf administrator atau tim kurikulum sekolah untuk mereset kata sandi akun Anda."
+                      )
+                    }
+                    className="font-semibold text-primary-text hover:underline cursor-pointer"
                   >
                     Lupa Password?
-                  </a>
+                  </button>
                 </div>
+
+                {resetNotice && (
+                  <div className="flex items-start gap-2.5 rounded-xl border border-info-border bg-info-soft p-3 text-[11px] text-ink-body">
+                    <Info className="h-4 w-4 shrink-0 text-primary-text mt-0.5" />
+                    <span>{resetNotice}</span>
+                  </div>
+                )}
 
                 <button
                   type="submit"
@@ -347,7 +357,7 @@ export default function LoginPage() {
       <footer className="w-full bg-primary-navy text-on-primary py-6 border-t border-ink">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-subtle">
           <div className="flex items-center gap-2">
-            <span className="text-base">🎓</span>
+            <GraduationCap className="h-4 w-4 text-primary-text" />
             <span className="font-bold text-on-primary tracking-wide">EDU CLASS</span>
             <span>— Sistem Pembelajaran Terpadu SMK Citra Negara</span>
           </div>

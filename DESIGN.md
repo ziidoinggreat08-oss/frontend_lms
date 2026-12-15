@@ -4,32 +4,32 @@ Dokumen ini adalah standarisasi desain antarmuka (*User Interface / UI*) dan pen
 
 ---
 
-## 1. 🌈 Palet Warna Utama (*Color Palette*)
+## 1. 🌈 Palet Warna Utama (*Obsidian Purple*)
 
-Identitas visual Edu Class dibangun di atas nuansa **Edu Navy & Deep Classic Blue** yang mencerminkan kredibilitas akademik, ketenangan belajar, kejelasan informasi, dan profesionalisme.
+Identitas visual Edu Class dibangun di atas palet **Obsidian Purple** (`#14121A`, `#9333EA`, `#DDD6FE`) yang modern, nyaman untuk sesi belajar panjang, dan terpusat penuh di `app/globals.css`.
 
-### A. Warna Utama (*Primary Brand*)
-Digunakan untuk navigasi aktif, tombol utama (*Primary CTA*), judul besar, dan identitas logo institusi:
+### A. Warna Utama (*Primary Brand & Accent*)
+Digunakan untuk navigasi aktif, tombol utama (*Primary CTA*), highlight, dan identitas logo institusi:
 
-| Nama Warna | Kode HEX | Tailwind Equivalent | Penggunaan Utama |
-|:---|:---:|:---:|:---|
-| **Edu Classic Navy** | `#003399` | Custom Primary | Warna brand inti, sidebar active state, tombol CTA utama, teks header brand. |
-| **Deep Slate Navy** | `#1d3557` | Custom Dark Navy | Background landing page, welcome banner gradient, header dark theme. |
-| **Dark Indigo Surface**| `#172b4d` | Custom Midnight | Teks judul utama halaman login, sidebar master header. |
-| **Edu Blue Hover** | `#1048b3` | `hover:bg-blue-800` | Status *hover* pada tombol utama dan elemen interaktif. |
-| **Soft Blue Tint** | `#eff6ff` | `bg-blue-50` | Background tag aktif, highlight baris, aksen ikon edukasi. |
+| Nama Warna | Token CSS | Kode HEX | Penggunaan Utama |
+|:---|:---|:---:|:---|
+| **Obsidian Canvas** | `--bg-app` (`bg-app`) | `#14121A` | Latar belakang utama seluruh halaman aplikasi. |
+| **Electric Violet Accent** | `--primary` (`bg-primary`) | `#9333EA` | Warna brand inti, sidebar active state, tombol CTA utama. |
+| **Violet Hover / Active** | `--primary-hover`, `--primary-active` | `#A855F7`, `#7E22CE` | Status *hover* dan tekan pada tombol utama. |
+| **Lavender Highlight** | `--primary-text`, `--on-primary-muted` | `#DDD6FE` | Teks highlight, label aktif, dan aksen sekunder. |
+| **Deep Violet Surface** | `--primary-deep`, `--primary-midnight` | `#1E182B`, `#161221` | Banner header & latar permukaan aksen (khusus background). |
 
 ---
 
-### B. Warna Latar & Permukaan (*Surface & Backgrounds*)
-Menjaga kontras visual agar bersih (*clean*), mudah dibaca (*accessible*), dan nyaman di mata pengguna:
+### B. Warna Permukaan & Border (*Surface & Elevation*)
+Menjaga kontras visual dan keterbacaan (*WCAG AA*) di atas latar gelap:
 
-| Nama Permukaan | Kode HEX | Tailwind Equivalent | Penggunaan |
-|:---|:---:|:---:|:---|
-| **App Canvas** | `#f8fafc` | `bg-slate-50` | Warna latar belakang seluruh halaman dasbor aplikasi. |
-| **Card Surface** | `#ffffff` | `bg-white` | Latar belakang kartu (*card box*), tabel data, dan jendela dialog modal. |
-| **Subtle Border** | `#e2e8f0` | `border-slate-200` | Garis pemisah kartu, batas tabel, dan kotak input formulir. |
-| **Muted Divider** | `#f1f5f9` | `border-slate-100` | Garis pembagi antar baris data (*table divider*). |
+| Nama Permukaan | Token CSS | Kode HEX | Penggunaan |
+|:---|:---|:---:|:---|
+| **Card Surface** | `--bg-surface` (`bg-surface`) | `#1C1926` | Latar belakang kartu (*card box*), tabel data, sidebar, dan modal. |
+| **Elevated Surface** | `--bg-surface-muted` (`bg-surface-muted`) | `#242031` | Header tabel, hover baris, dan elemen interaktif sekunder. |
+| **Subtle Border** | `--border-line` (`border-line`) | `#2D283E` | Garis pemisah kartu, batas tabel, dan kotak input formulir. |
+| **Strong Border** | `--border-line-strong` (`border-line-strong`) | `#3E3756` | Border modal dialog, kontrol aktif, dan thumb scrollbar. |
 
 ---
 

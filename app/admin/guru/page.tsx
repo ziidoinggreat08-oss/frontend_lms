@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { ExcelImportToolbar } from "@/components/admin/ExcelImportToolbar";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
@@ -57,6 +59,8 @@ export default function GuruPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const loadData = async () => {
     try {
@@ -219,19 +223,28 @@ export default function GuruPage() {
     }
   };
 
-  const remove = async (id: number) => {
-    if (!confirm("Apakah Anda yakin ingin menghapus guru ini beserta akun login-nya?")) return;
+  const remove = (id: number) => {
+    setDeleteId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (deleteId === null) return;
     try {
-      const res = await fetch(`${API_URL}/api/guru/${id}`, {
+      setIsDeleting(true);
+      const res = await fetch(`${API_URL}/api/guru/${deleteId}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` },
       });
       if (!res.ok) throw new Error("Gagal menghapus guru");
       setMessage("Data guru berhasil dihapus");
       setTimeout(() => setMessage(""), 3500);
+      setDeleteId(null);
       loadData();
     } catch (e: any) {
-      alert(e.message || "Gagal menghapus data guru");
+      setError(e.message || "Gagal menghapus data guru");
+      setDeleteId(null);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -242,12 +255,121 @@ export default function GuruPage() {
           <h1 className="text-2xl font-bold text-ink-strong">Manajemen Guru</h1>
           <p className="text-xs text-ink-muted mt-1">Kelola data tenaga pendidik, mata pelajaran yang diampu, dan akun login pengajar</p>
         </div>
-        <button
-          onClick={openCreate}
-          className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm"
-        >
-          <span>+</span> Tambah Guru
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <ExcelImportToolbar
+            entityLabel="Guru"
+            templateConfig={{
+              fileName: "template_import_guru.xlsx",
+              sheetName: "Guru",
+              columns: [
+                { key: "nip", label: "NIP", required: true, description: "Nomor Induk Pegawai (unik)", example: "198501012010011001" },
+                { key: "nama_lengkap", label: "Nama Lengkap", required: true, description: "Nama lengkap beserta gelar", example: "Budi Santoso, S.Pd." },
+                { key: "username", label: "Username", required: true, description: "Username login guru (unik)", example: "budi.santoso" },
+                { key: "email", label: "Email", required: true, description: "Email guru (unik)", example: "budi@sekolah.sch.id" },
+                { key: "password", label: "Password", description: "Kosongkan untuk default admin123", example: "admin123" },
+                { key: "jenis_kelamin", label: "Jenis Kelamin", required: true, description: "Isi L atau P", example: "L" },
+                { key: "kode_mapel", label: "Kode Mapel", required: true, description: "Kode atau nama mapel (pisahkan koma jika > 1)", example: mapelList[0]?.kode_mapel || "MTK" },
+                { key: "kelas_diampu", label: "Kelas Diampu", description: "Opsional: nama kelas dipisahkan koma", example: kelasList[0]?.nama_kelas || "X RPL 1" },
+                { key: "no_telepon", label: "No Telepon", description: "Nomor HP aktif", example: "081234567890" },
+                { key: "alamat", label: "Alamat", description: "Alamat rumah", example: "Jl. Pendidikan No. 5" },
+                { key: "status", label: "Status", description: "aktif / nonaktif (default: aktif)", example: "aktif" },
+              ],
+              referenceNotes: [
+                { title: "Kode Mapel", values: mapelList.map((m) => `${m.kode_mapel} (${m.nama_mapel})`) },
+                { title: "Nama Kelas", values: kelasList.map((k) => k.nama_kelas) },
+              ],
+            }}
+            mapAndValidateRow={(raw) => {
+              const nip = raw.nip || "";
+              const nama = raw.nama_lengkap || "";
+              const username = raw.username || "";
+              const email = raw.email || "";
+              const jk = (raw.jenis_kelamin || "").toUpperCase();
+              const summary = `${nama || "(Tanpa Nama)"} (${nip || "-"})`;
+
+              if (!nip || !nama || !username || !email) {
+                return { ok: false, summary, error: "nip, nama_lengkap, username, dan email wajib diisi" };
+              }
+              if (jk !== "L" && jk !== "P") {
+                return { ok: false, summary, error: "jenis_kelamin wajib L atau P" };
+              }
+
+              const mapelTokens = (raw.kode_mapel || raw.mata_pelajaran || "")
+                .split(",")
+                .map((s) => s.trim().toLowerCase())
+                .filter(Boolean);
+              const matchedMapelIds: number[] = [];
+              for (const tok of mapelTokens) {
+                const found = mapelList.find(
+                  (m) => m.kode_mapel.toLowerCase() === tok || m.nama_mapel.toLowerCase() === tok
+                );
+                if (!found) {
+                  return { ok: false, summary, error: `Mapel "${tok}" tidak ditemukan` };
+                }
+                if (!matchedMapelIds.includes(found.id)) matchedMapelIds.push(found.id);
+              }
+              if (matchedMapelIds.length === 0) {
+                return { ok: false, summary, error: "Minimal 1 kode_mapel wajib diisi" };
+              }
+
+              const kelasTokens = (raw.kelas_diampu || "")
+                .split(",")
+                .map((s) => s.trim().toLowerCase())
+                .filter(Boolean);
+              const matchedKelasIds: number[] = [];
+              for (const tok of kelasTokens) {
+                const found = kelasList.find((k) => k.nama_kelas.toLowerCase() === tok);
+                if (!found) {
+                  return { ok: false, summary, error: `Kelas "${tok}" tidak ditemukan` };
+                }
+                if (!matchedKelasIds.includes(found.id)) matchedKelasIds.push(found.id);
+              }
+
+              return {
+                ok: true,
+                summary,
+                payload: {
+                  nip,
+                  nama_lengkap: nama,
+                  username,
+                  email,
+                  password: raw.password || "admin123",
+                  jenis_kelamin: jk as "L" | "P",
+                  no_telepon: raw.no_telepon || "",
+                  alamat: raw.alamat || "",
+                  status: (raw.status === "nonaktif" ? "nonaktif" : "aktif") as "aktif" | "nonaktif",
+                  mata_pelajaran_ids: matchedMapelIds,
+                  kelas_ids: matchedKelasIds,
+                },
+              };
+            }}
+            submitRow={async (payload) => {
+              const res = await fetch(`${API_URL}/api/guru`, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+                },
+                body: JSON.stringify(payload),
+              });
+              if (!res.ok) {
+                const text = await res.text();
+                throw new Error(text || "Gagal menyimpan data guru");
+              }
+            }}
+            onCompleted={(count) => {
+              setMessage(`${count} data guru berhasil diimpor`);
+              setTimeout(() => setMessage(""), 3500);
+              loadData();
+            }}
+          />
+          <button
+            onClick={openCreate}
+            className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm cursor-pointer"
+          >
+            <span>+</span> Tambah Guru
+          </button>
+        </div>
       </div>
 
       {message && (
@@ -256,7 +378,7 @@ export default function GuruPage() {
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-line">
+      <div className="overflow-x-auto custom-scrollbar rounded-lg border border-line">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
             <tr className="bg-app border-b border-line text-ink-muted uppercase text-xs">
@@ -621,6 +743,16 @@ export default function GuruPage() {
           </form>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={deleteId !== null}
+        title="Hapus Data Guru"
+        message="Apakah Anda yakin ingin menghapus guru ini beserta akun login-nya?"
+        confirmLabel="Ya, Hapus"
+        isLoading={isDeleting}
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setDeleteId(null)}
+      />
     </div>
   );
 }

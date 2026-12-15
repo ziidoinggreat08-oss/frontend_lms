@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { ExcelImportToolbar } from "@/components/admin/ExcelImportToolbar";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
@@ -25,6 +27,8 @@ export default function MataPelajaranPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const loadData = async () => {
     try {
@@ -94,19 +98,28 @@ export default function MataPelajaranPage() {
     }
   };
 
-  const remove = async (id: number) => {
-    if (!confirm("Apakah Anda yakin ingin menghapus mata pelajaran ini?")) return;
+  const remove = (id: number) => {
+    setDeleteId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (deleteId === null) return;
     try {
-      const res = await fetch(`${API_URL}/api/mata-pelajaran/${id}`, {
+      setIsDeleting(true);
+      const res = await fetch(`${API_URL}/api/mata-pelajaran/${deleteId}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` }
       });
       if (!res.ok) throw new Error("Gagal menghapus data");
       setMessage("Mata pelajaran berhasil dihapus");
       setTimeout(() => setMessage(""), 3500);
+      setDeleteId(null);
       loadData();
     } catch (e: any) {
-      alert(e.message || "Gagal menghapus mata pelajaran");
+      setError(e.message || "Gagal menghapus mata pelajaran");
+      setDeleteId(null);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -143,12 +156,74 @@ export default function MataPelajaranPage() {
           <h1 className="text-2xl font-bold text-ink-strong">Manajemen Mata Pelajaran</h1>
           <p className="text-xs text-ink-muted mt-1">Kelola kurikulum dan daftar mata pelajaran sekolah</p>
         </div>
-        <button
-          onClick={openCreate}
-          className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm"
-        >
-          <span>+</span> Tambah Mata Pelajaran
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <ExcelImportToolbar
+            entityLabel="Mata Pelajaran"
+            templateConfig={{
+              fileName: "template_import_mata_pelajaran.xlsx",
+              sheetName: "MataPelajaran",
+              columns: [
+                { key: "kode_mapel", label: "Kode Mapel", required: true, description: "Kode unik mata pelajaran", example: "PBO-XI" },
+                { key: "nama_mapel", label: "Nama Mapel", required: true, description: "Nama mata pelajaran", example: "Pemrograman Berorientasi Objek" },
+                { key: "kelompok", label: "Kelompok", required: true, description: "umum / kejuruan / muatan_lokal", example: "kejuruan" },
+                { key: "deskripsi", label: "Deskripsi", description: "Deskripsi singkat mata pelajaran", example: "Konsep OOP dengan Java & TypeScript" },
+              ],
+            }}
+            mapAndValidateRow={(raw) => {
+              const kode = (raw.kode_mapel || "").toUpperCase();
+              const nama = raw.nama_mapel || "";
+              const kelompokRaw = (raw.kelompok || "kejuruan").toLowerCase().replace(/\s+/g, "_");
+              const summary = `${kode || "-"} - ${nama || "(Tanpa Nama)"}`;
+
+              if (!kode || !nama) {
+                return { ok: false, summary, error: "kode_mapel dan nama_mapel wajib diisi" };
+              }
+              if (
+                kelompokRaw !== "umum" &&
+                kelompokRaw !== "kejuruan" &&
+                kelompokRaw !== "muatan_lokal"
+              ) {
+                return { ok: false, summary, error: "kelompok wajib umum, kejuruan, atau muatan_lokal" };
+              }
+
+              return {
+                ok: true,
+                summary,
+                payload: {
+                  kode_mapel: kode,
+                  nama_mapel: nama,
+                  kelompok: kelompokRaw as "umum" | "kejuruan" | "muatan_lokal",
+                  deskripsi: raw.deskripsi || "",
+                },
+              };
+            }}
+            submitRow={async (payload) => {
+              const res = await fetch(`${API_URL}/api/mata-pelajaran`, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+                },
+                body: JSON.stringify(payload),
+              });
+              if (!res.ok) {
+                const text = await res.text();
+                throw new Error(text || "Gagal menyimpan mata pelajaran");
+              }
+            }}
+            onCompleted={(count) => {
+              setMessage(`${count} mata pelajaran berhasil diimpor`);
+              setTimeout(() => setMessage(""), 3500);
+              loadData();
+            }}
+          />
+          <button
+            onClick={openCreate}
+            className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm cursor-pointer"
+          >
+            <span>+</span> Tambah Mata Pelajaran
+          </button>
+        </div>
       </div>
 
       {message && (
@@ -157,7 +232,7 @@ export default function MataPelajaranPage() {
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-line">
+      <div className="overflow-x-auto custom-scrollbar rounded-lg border border-line">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
             <tr className="bg-app border-b border-line text-ink-muted uppercase text-xs">
@@ -305,6 +380,16 @@ export default function MataPelajaranPage() {
           </form>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={deleteId !== null}
+        title="Hapus Mata Pelajaran"
+        message="Apakah Anda yakin ingin menghapus mata pelajaran ini?"
+        confirmLabel="Ya, Hapus"
+        isLoading={isDeleting}
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setDeleteId(null)}
+      />
     </div>
   );
 }

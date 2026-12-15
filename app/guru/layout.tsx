@@ -3,11 +3,24 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import {
+  Award,
+  BookOpen,
+  ClipboardList,
+  Clock,
+  FileText,
+  GraduationCap,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  User,
+} from "lucide-react";
 
 export default function GuruLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<any>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -63,10 +76,14 @@ export default function GuruLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="flex h-screen overflow-hidden bg-app text-ink">
       {/* Sidebar Guru */}
-      <aside className="w-[260px] bg-surface border-r border-line shadow-xs flex flex-col z-10 shrink-0">
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 w-[260px] bg-surface border-r border-line shadow-xs flex flex-col shrink-0 transition-transform duration-200 lg:static lg:translate-x-0 ${
+          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
         <div className="flex h-16 items-center px-6 border-b border-line-subtle gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-on-primary font-black text-lg shadow-xs">
-            🎓
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-on-primary shadow-xs">
+            <GraduationCap className="h-5 w-5" />
           </div>
           <div>
             <h1 className="text-base font-extrabold text-primary-text tracking-wider leading-none">EDU CLASS</h1>
@@ -74,11 +91,15 @@ export default function GuruLayout({ children }: { children: React.ReactNode }) 
           </div>
         </div>
 
-        <div className="p-4 flex-1 overflow-y-auto space-y-5">
+        <div className="p-4 flex-1 overflow-y-auto custom-scrollbar space-y-5">
           {/* Dashboard */}
           <div>
-            <Link href="/guru/dashboard" className={navItemClass(isActive("/guru/dashboard"))}>
-              <span className="text-base">📊</span>
+            <Link
+              href="/guru/dashboard"
+              onClick={() => setMobileMenuOpen(false)}
+              className={navItemClass(isActive("/guru/dashboard"))}
+            >
+              <LayoutDashboard className="h-4 w-4 shrink-0" />
               <span>Dashboard</span>
             </Link>
           </div>
@@ -89,20 +110,36 @@ export default function GuruLayout({ children }: { children: React.ReactNode }) 
               Kegiatan Belajar
             </h3>
             <div className="space-y-1">
-              <Link href="/guru/materi" className={navItemClass(isActive("/guru/materi"))}>
-                <span className="text-base">📖</span>
+              <Link
+                href="/guru/materi"
+                onClick={() => setMobileMenuOpen(false)}
+                className={navItemClass(isActive("/guru/materi"))}
+              >
+                <BookOpen className="h-4 w-4 shrink-0" />
                 <span>Materi Belajar</span>
               </Link>
-              <Link href="/guru/tugas" className={navItemClass(isActive("/guru/tugas"))}>
-                <span className="text-base">📝</span>
+              <Link
+                href="/guru/tugas"
+                onClick={() => setMobileMenuOpen(false)}
+                className={navItemClass(isActive("/guru/tugas"))}
+              >
+                <ClipboardList className="h-4 w-4 shrink-0" />
                 <span>Tugas Siswa</span>
               </Link>
-              <Link href="/guru/kuis" className={navItemClass(isActive("/guru/kuis"))}>
-                <span className="text-base">⏱️</span>
+              <Link
+                href="/guru/kuis"
+                onClick={() => setMobileMenuOpen(false)}
+                className={navItemClass(isActive("/guru/kuis"))}
+              >
+                <Clock className="h-4 w-4 shrink-0" />
                 <span>Kuis Harian</span>
               </Link>
-              <Link href="/guru/ujian" className={navItemClass(isActive("/guru/ujian"))}>
-                <span className="text-base">📋</span>
+              <Link
+                href="/guru/ujian"
+                onClick={() => setMobileMenuOpen(false)}
+                className={navItemClass(isActive("/guru/ujian"))}
+              >
+                <FileText className="h-4 w-4 shrink-0" />
                 <span>Ujian Semester</span>
               </Link>
             </div>
@@ -114,8 +151,12 @@ export default function GuruLayout({ children }: { children: React.ReactNode }) 
               Evaluasi &amp; Nilai
             </h3>
             <div className="space-y-1">
-              <Link href="/guru/nilai" className={navItemClass(isActive("/guru/nilai"))}>
-                <span className="text-base">🎯</span>
+              <Link
+                href="/guru/nilai"
+                onClick={() => setMobileMenuOpen(false)}
+                className={navItemClass(isActive("/guru/nilai"))}
+              >
+                <Award className="h-4 w-4 shrink-0" />
                 <span>Rekap Nilai Siswa</span>
               </Link>
             </div>
@@ -127,8 +168,12 @@ export default function GuruLayout({ children }: { children: React.ReactNode }) 
               Akun Saya
             </h3>
             <div className="space-y-1">
-              <Link href="/guru/profil" className={navItemClass(isActive("/guru/profil"))}>
-                <span className="text-base">👤</span>
+              <Link
+                href="/guru/profil"
+                onClick={() => setMobileMenuOpen(false)}
+                className={navItemClass(isActive("/guru/profil"))}
+              >
+                <User className="h-4 w-4 shrink-0" />
                 <span>Profil Pendidik</span>
               </Link>
             </div>
@@ -148,28 +193,47 @@ export default function GuruLayout({ children }: { children: React.ReactNode }) 
           </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 rounded-xl border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger hover:bg-danger-soft transition"
+            className="w-full flex items-center justify-center gap-2 rounded-xl border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger hover:bg-danger-soft transition cursor-pointer"
           >
-            Logout Keluar
+            <LogOut className="h-3.5 w-3.5" />
+            <span>Logout Keluar</span>
           </button>
         </div>
       </aside>
 
+      {/* Mobile Backdrop */}
+      {mobileMenuOpen && (
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-30 bg-overlay/70 backdrop-blur-xs lg:hidden"
+        />
+      )}
+
       {/* Main Content Area */}
-      <div className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex h-16 items-center justify-between border-b border-line bg-surface/95 px-8 shadow-xs shrink-0 backdrop-blur-md">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-ink-subtle">Edu Class / Guru</p>
-            <h2 className="text-base font-bold text-primary-text capitalize leading-tight">
-              {getPageTitle()}
-            </h2>
+      <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
+        <header className="flex h-16 items-center justify-between border-b border-line bg-surface/95 px-4 sm:px-8 shadow-xs shrink-0 backdrop-blur-md">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle Menu"
+              className="lg:hidden rounded-xl p-2 text-ink-muted hover:bg-surface-muted hover:text-ink-strong transition cursor-pointer"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-ink-subtle">Edu Class / Guru</p>
+              <h2 className="text-base font-bold text-primary-text capitalize leading-tight">
+                {getPageTitle()}
+              </h2>
+            </div>
           </div>
-          <div className="flex items-center gap-2 text-xs text-ink-secondary bg-surface-muted px-3 py-1.5 rounded-full font-medium">
+          <div className="hidden sm:flex items-center gap-2 text-xs text-ink-secondary bg-surface-muted px-3 py-1.5 rounded-full font-medium">
             <span className="w-2 h-2 rounded-full bg-success-bright inline-block animate-pulse"></span>
             Semester Aktif: 2025/2026 Ganjil
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto p-6 md:p-8">{children}</main>
+        <main className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 md:p-8">{children}</main>
       </div>
     </div>
   );

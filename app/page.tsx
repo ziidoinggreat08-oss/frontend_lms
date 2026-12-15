@@ -2,6 +2,17 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import {
+  Award,
+  BookOpen,
+  ClipboardList,
+  Clock,
+  GraduationCap,
+  LineChart,
+  Settings,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -21,7 +32,7 @@ export default function Home() {
     guru: {
       title: "Guru Pendidik",
       badge: "Pembelajaran & Evaluasi Digital",
-      icon: "👨‍🏫",
+      icon: GraduationCap,
       desc: "Unggah materi modul ajar digital, terbitkan tugas berbatas waktu, buat kuis formatif & ujian CBT dengan butir soal langsung, serta rekap nilai otomatis sesuai bobot akademik.",
       highlights: [
         "Materi Modul PDF & Tautan Web Eksternal",
@@ -34,7 +45,7 @@ export default function Home() {
     siswa: {
       title: "Siswa Peserta Didik",
       badge: "E-Learning Mandiri & Tugas",
-      icon: "👩‍🎓",
+      icon: Users,
       desc: "Ruang belajar mandiri bagi siswa untuk membaca materi modul, mengumpulkan berkas penugasan tepat waktu, serta mengikuti evaluasi kuis dan ujian secara daring tanpa kendala.",
       highlights: [
         "Login Fleksibel Menggunakan NIS, Username, atau Email",
@@ -47,7 +58,7 @@ export default function Home() {
     admin: {
       title: "Administrator Sekolah",
       badge: "Master Data & Manajemen Akun",
-      icon: "⚙️",
+      icon: Settings,
       desc: "Pengelolaan terpusat seluruh master data institusi sekolah: data siswa, data guru, tingkat kelas, konsentrasi jurusan, serta daftar mata pelajaran kurikulum.",
       highlights: [
         "CRUD Siswa, Guru, Kelas, Jurusan, & Mapel",
@@ -60,7 +71,7 @@ export default function Home() {
     kurikulum: {
       title: "Bidang Kurikulum",
       badge: "Monitoring & Mutu Akademik",
-      icon: "🎓",
+      icon: BookOpen,
       desc: "Pengawasan mutu pembelajaran sekolah: plotting alokasi guru pengampu ke kelas (guru_mengajar), penetapan wali kelas rombel, monitoring butir soal ujian, dan rekapitulasi nilai.",
       highlights: [
         "Plotting Alokasi Guru Pengampu Mapel & Rombel",
@@ -73,7 +84,7 @@ export default function Home() {
     kepala_sekolah: {
       title: "Kepala Sekolah",
       badge: "Eksekutif & Laporan Sekolah",
-      icon: "👔",
+      icon: ShieldCheck,
       desc: "Tinjauan makro bagi pimpinan sekolah untuk memantau produktivitas belajar mengajar, kinerja pengajar, serta arsip ketercapaian target kurikulum dalam format siap cetak.",
       highlights: [
         "Executive Dashboard Statistik Kinerja Sekolah",
@@ -86,6 +97,7 @@ export default function Home() {
   };
 
   const currentRole = rolesData[activeRoleTab];
+  const CurrentRoleIcon = currentRole.icon;
 
   const faqs = [
     {
@@ -119,8 +131,8 @@ export default function Home() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6">
           {/* Logo */}
           <Link href="#beranda" className="flex items-center gap-3 group">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-on-primary/10 border border-on-primary/20 text-on-primary font-black text-lg shadow-inner transition group-hover:scale-105 group-hover:bg-primary">
-              🎓
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-on-primary/10 border border-on-primary/20 text-on-primary shadow-inner transition group-hover:scale-105 group-hover:bg-primary">
+              <GraduationCap className="h-5 w-5" />
             </div>
             <div>
               <span className="font-extrabold text-base tracking-wider text-on-primary flex items-center gap-1.5 leading-none">
@@ -310,53 +322,56 @@ export default function Home() {
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              icon: "📖",
-              title: "Materi & Modul Digital",
-              desc: "Unggah modul ajar PDF, dokumen, dan tautan referensi terfilter per rombel & mapel.",
-            },
-            {
-              icon: "📝",
-              title: "Penugasan & Batas Waktu",
-              desc: "Pengumpulan tugas siswa secara digital dengan deadline otomatis dan counter pengumpulan.",
-            },
-            {
-              icon: "⏱️",
-              title: "Kuis Harian Terpisah",
-              desc: "Evaluasi harian cepat berdurasi menit dengan pembuatan butir pertanyaan & kunci jawaban.",
-            },
-            {
-              icon: "🎯",
-              title: "Ujian Semester (PTS/PAS)",
-              desc: "Pelaksanaan ujian formal terjadwal khusus tanpa tercampur kuis harian, berbobot nilai resmi.",
-            },
-            {
-              icon: "📊",
-              title: "Kalkulasi Nilai Otomatis",
-              desc: "Perhitungan bobot 30% tugas + 30% kuis + 40% ujian dan predikat A/B/C/D tanpa hitung manual.",
-            },
-            {
-              icon: "👨‍🏫",
-              title: "Plotting Guru Mengajar",
-              desc: "Alokasi penugasan pendidik ke kelas dan mata pelajaran serta penetapan wali kelas oleh Kurikulum.",
-            },
-          ].map((f, i) => (
-            <div
-              key={i}
-              className="rounded-2xl border border-line bg-surface p-5 shadow-xs transition duration-200 hover:-translate-y-1 hover:shadow-md hover:border-primary/40 group"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-xl transition group-hover:bg-primary group-hover:scale-105">
-                {f.icon}
-              </div>
-              <h3 className="mt-3.5 text-sm font-bold text-ink group-hover:text-primary-text transition">
-                {f.title}
-              </h3>
-              <p className="mt-1 text-xs text-ink-muted leading-relaxed">
-                {f.desc}
-              </p>
-            </div>
-          ))}
+            {[
+              {
+                icon: BookOpen,
+                title: "Materi & Modul Digital",
+                desc: "Unggah modul ajar PDF, dokumen, dan tautan referensi terfilter per rombel & mapel.",
+              },
+              {
+                icon: ClipboardList,
+                title: "Penugasan & Batas Waktu",
+                desc: "Pengumpulan tugas siswa secara digital dengan deadline otomatis dan counter pengumpulan.",
+              },
+              {
+                icon: Clock,
+                title: "Kuis Harian Terpisah",
+                desc: "Evaluasi harian cepat berdurasi menit dengan pembuatan butir pertanyaan & kunci jawaban.",
+              },
+              {
+                icon: Award,
+                title: "Ujian Semester (PTS/PAS)",
+                desc: "Pelaksanaan ujian formal terjadwal khusus tanpa tercampur kuis harian, berbobot nilai resmi.",
+              },
+              {
+                icon: LineChart,
+                title: "Kalkulasi Nilai Otomatis",
+                desc: "Perhitungan bobot 30% tugas + 30% kuis + 40% ujian dan predikat A/B/C/D tanpa hitung manual.",
+              },
+              {
+                icon: Users,
+                title: "Plotting Guru Mengajar",
+                desc: "Alokasi penugasan pendidik ke kelas dan mata pelajaran serta penetapan wali kelas oleh Kurikulum.",
+              },
+            ].map((f, i) => {
+              const FeatureIcon = f.icon;
+              return (
+                <div
+                  key={i}
+                  className="rounded-2xl border border-line bg-surface p-5 shadow-xs transition duration-200 hover:-translate-y-1 hover:shadow-md hover:border-line-strong group"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary-text transition group-hover:bg-primary group-hover:text-on-primary group-hover:scale-105">
+                    <FeatureIcon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-3.5 text-sm font-bold text-ink group-hover:text-primary-text transition">
+                    {f.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-ink-muted leading-relaxed">
+                    {f.desc}
+                  </p>
+                </div>
+              );
+            })}
         </div>
       </section>
 
@@ -378,32 +393,36 @@ export default function Home() {
           {/* Interactive Role Tabs */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
             {[
-              { id: "guru", label: "👨‍🏫 Guru" },
-              { id: "siswa", label: "👩‍🎓 Siswa" },
-              { id: "admin", label: "⚙️ Admin" },
-              { id: "kurikulum", label: "🎓 Kurikulum" },
-              { id: "kepala_sekolah", label: "👔 Kepsek" },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveRoleTab(tab.id as any)}
-                className={`rounded-xl px-4 py-2 text-xs font-bold transition duration-200 ${
-                  activeRoleTab === tab.id
-                    ? "bg-primary text-on-primary shadow-sm scale-105"
-                    : "bg-surface text-ink-secondary hover:bg-app border border-line"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+              { id: "guru", label: "Guru", icon: GraduationCap },
+              { id: "siswa", label: "Siswa", icon: Users },
+              { id: "admin", label: "Admin", icon: Settings },
+              { id: "kurikulum", label: "Kurikulum", icon: BookOpen },
+              { id: "kepala_sekolah", label: "Kepsek", icon: ShieldCheck },
+            ].map((tab) => {
+              const TabIcon = tab.icon;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveRoleTab(tab.id as any)}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition duration-200 cursor-pointer ${
+                    activeRoleTab === tab.id
+                      ? "bg-primary text-on-primary shadow-sm scale-105"
+                      : "bg-surface text-ink-secondary hover:bg-app border border-line hover:border-line-strong"
+                  }`}
+                >
+                  <TabIcon className="h-3.5 w-3.5" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Active Role Content Card */}
-          <div className="mt-6 rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-sm">
+          <div className="mt-6 rounded-2xl border border-line-strong bg-surface p-6 sm:p-8 shadow-sm">
             <div className="grid items-center gap-6 md:grid-cols-12">
               <div className="md:col-span-7 space-y-3">
                 <div className="inline-flex items-center gap-1.5 rounded-lg bg-primary-soft px-2.5 py-1 text-[11px] font-bold text-primary-text">
-                  <span>{currentRole.icon}</span>
+                  <CurrentRoleIcon className="h-3.5 w-3.5" />
                   <span>{currentRole.badge}</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-ink-strong">
@@ -507,7 +526,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 grid gap-8 md:grid-cols-3">
           <div className="space-y-2.5">
             <div className="flex items-center gap-2">
-              <span className="text-lg">🎓</span>
+              <GraduationCap className="h-4 w-4 text-primary-text" />
               <span className="font-extrabold text-sm tracking-wider text-on-primary">EDU CLASS</span>
             </div>
             <p className="text-ink-body leading-relaxed text-[11px]">

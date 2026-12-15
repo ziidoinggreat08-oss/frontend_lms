@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
@@ -45,6 +46,8 @@ export default function GuruKuisUjianPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   // Bookmark lama tetap aman setelah menu dipisah menjadi Kuis dan Ujian.
   useEffect(() => { router.replace("/guru/kuis"); }, [router]);
@@ -144,19 +147,28 @@ export default function GuruKuisUjianPage() {
     }
   };
 
-  const remove = async (id: number) => {
-    if (!confirm("Apakah Anda yakin ingin menghapus kuis/ujian ini?")) return;
+  const remove = (id: number) => {
+    setDeleteId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (deleteId === null) return;
     try {
-      const res = await fetch(`${API_URL}/api/guru/kuis-ujian/${id}`, {
+      setIsDeleting(true);
+      const res = await fetch(`${API_URL}/api/guru/kuis-ujian/${deleteId}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` },
       });
       if (!res.ok) throw new Error("Gagal menghapus");
       setMessage("Berhasil dihapus");
       setTimeout(() => setMessage(""), 3500);
+      setDeleteId(null);
       loadData();
     } catch (e: any) {
-      alert(e.message || "Gagal menghapus");
+      setError(e.message || "Gagal menghapus");
+      setDeleteId(null);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -445,6 +457,16 @@ export default function GuruKuisUjianPage() {
           </form>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={deleteId !== null}
+        title="Hapus Evaluasi"
+        message="Apakah Anda yakin ingin menghapus kuis/ujian ini?"
+        confirmLabel="Ya, Hapus"
+        isLoading={isDeleting}
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setDeleteId(null)}
+      />
     </div>
   );
 }

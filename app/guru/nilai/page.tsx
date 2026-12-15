@@ -128,7 +128,7 @@ export default function GuruNilaiPage() {
       setMessage(`Nilai ${item.nama_siswa} berhasil disimpan!`);
       setTimeout(() => setMessage(""), 3000);
     } catch (e: any) {
-      alert(e.message || "Gagal menyimpan nilai");
+      setError(e.message || "Gagal menyimpan nilai");
     } finally {
       setSavingId(null);
     }

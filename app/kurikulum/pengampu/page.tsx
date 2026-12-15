@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
@@ -48,6 +49,13 @@ export default function KurikulumPengampuPage() {
     kelas_id: "",
   });
   const [saving, setSaving] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<{
+    id: number;
+    namaGuru: string;
+    namaMapel: string;
+    namaKelas: string;
+  } | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const headers = () => ({
     Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
@@ -152,14 +160,16 @@ export default function KurikulumPengampuPage() {
     }
   };
 
-  const handleDelete = async (id: number, namaGuru: string, namaMapel: string, namaKelas: string) => {
-    if (!confirm(`Hapus alokasi mengajar ${namaGuru} untuk ${namaMapel} di kelas ${namaKelas}?`)) {
-      return;
-    }
+  const handleDelete = (id: number, namaGuru: string, namaMapel: string, namaKelas: string) => {
+    setDeleteTarget({ id, namaGuru, namaMapel, namaKelas });
+  };
 
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
     try {
+      setIsDeleting(true);
       setError("");
-      const res = await fetch(`${API_URL}/api/kurikulum/pengampu/${id}`, {
+      const res = await fetch(`${API_URL}/api/kurikulum/pengampu/${deleteTarget.id}`, {
         method: "DELETE",
         headers: headers(),
       });
@@ -168,9 +178,13 @@ export default function KurikulumPengampuPage() {
       if (!res.ok) throw new Error(resJson.message || "Gagal menghapus alokasi pengajar");
 
       setSuccessMsg("Alokasi guru pengampu berhasil dihapus");
+      setDeleteTarget(null);
       loadData();
     } catch (err: any) {
       setError(err.message || "Gagal menghapus");
+      setDeleteTarget(null);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -426,6 +440,16 @@ export default function KurikulumPengampuPage() {
           </form>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={deleteTarget !== null}
+        title="Hapus Alokasi Pengampu"
+        message={`Hapus alokasi mengajar ${deleteTarget?.namaGuru || ""} untuk ${deleteTarget?.namaMapel || ""} di kelas ${deleteTarget?.namaKelas || ""}?`}
+        confirmLabel="Ya, Hapus"
+        isLoading={isDeleting}
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

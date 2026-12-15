@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
@@ -52,6 +53,8 @@ export default function GuruMateriPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const loadData = async () => {
     try {
@@ -190,19 +193,28 @@ export default function GuruMateriPage() {
     }
   };
 
-  const remove = async (id: number) => {
-    if (!confirm("Apakah Anda yakin ingin menghapus materi ini?")) return;
+  const remove = (id: number) => {
+    setDeleteId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (deleteId === null) return;
     try {
-      const res = await fetch(`${API_URL}/api/guru/materi/${id}`, {
+      setIsDeleting(true);
+      const res = await fetch(`${API_URL}/api/guru/materi/${deleteId}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` },
       });
       if (!res.ok) throw new Error("Gagal menghapus materi");
       setMessage("Materi berhasil dihapus");
       setTimeout(() => setMessage(""), 3500);
+      setDeleteId(null);
       loadData();
     } catch (e: any) {
-      alert(e.message || "Gagal menghapus materi");
+      setError(e.message || "Gagal menghapus materi");
+      setDeleteId(null);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -512,6 +524,16 @@ export default function GuruMateriPage() {
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={deleteId !== null}
+        title="Hapus Materi"
+        message="Apakah Anda yakin ingin menghapus materi ini?"
+        confirmLabel="Ya, Hapus"
+        isLoading={isDeleting}
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setDeleteId(null)}
+      />
     </div>
   );
 }

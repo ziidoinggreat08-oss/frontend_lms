@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { ExcelImportToolbar } from "@/components/admin/ExcelImportToolbar";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
@@ -29,6 +31,8 @@ export default function KurikulumPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const loadData = async () => {
     try {
@@ -112,19 +116,28 @@ export default function KurikulumPage() {
     }
   };
 
-  const remove = async (id: number) => {
-    if (!confirm("Apakah Anda yakin ingin menghapus staf kurikulum ini beserta akunnya?")) return;
+  const remove = (id: number) => {
+    setDeleteId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (deleteId === null) return;
     try {
-      const res = await fetch(`${API_URL}/api/kurikulum/${id}`, {
+      setIsDeleting(true);
+      const res = await fetch(`${API_URL}/api/kurikulum/${deleteId}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` },
       });
       if (!res.ok) throw new Error("Gagal menghapus data");
       setMessage("Data staf kurikulum berhasil dihapus");
       setTimeout(() => setMessage(""), 3500);
+      setDeleteId(null);
       loadData();
     } catch (e: any) {
-      alert(e.message || "Gagal menghapus data");
+      setError(e.message || "Gagal menghapus data");
+      setDeleteId(null);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -135,12 +148,70 @@ export default function KurikulumPage() {
           <h1 className="text-2xl font-bold text-ink-strong">Manajemen Tim Kurikulum</h1>
           <p className="text-xs text-ink-muted mt-1">Kelola data tim penanggung jawab kurikulum dan akun akses sistem</p>
         </div>
-        <button
-          onClick={openCreate}
-          className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm"
-        >
-          <span>+</span> Tambah Kurikulum
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <ExcelImportToolbar
+            entityLabel="Tim Kurikulum"
+            templateConfig={{
+              fileName: "template_import_kurikulum.xlsx",
+              sheetName: "Kurikulum",
+              columns: [
+                { key: "nip", label: "NIP", required: true, description: "Nomor Induk Pegawai (unik)", example: "198705052012011002" },
+                { key: "nama_lengkap", label: "Nama Lengkap", required: true, description: "Nama lengkap staf kurikulum", example: "Siti Aminah, M.Pd." },
+                { key: "username", label: "Username", required: true, description: "Username login (unik)", example: "siti.kurikulum" },
+                { key: "email", label: "Email", required: true, description: "Email aktif (unik)", example: "siti.kurikulum@sekolah.sch.id" },
+                { key: "password", label: "Password", description: "Kosongkan untuk default admin123", example: "admin123" },
+                { key: "no_telepon", label: "No Telepon", description: "Nomor HP aktif", example: "081298765432" },
+              ],
+            }}
+            mapAndValidateRow={(raw) => {
+              const nip = raw.nip || "";
+              const nama = raw.nama_lengkap || "";
+              const username = raw.username || "";
+              const email = raw.email || "";
+              const summary = `${nama || "(Tanpa Nama)"} (${nip || "-"})`;
+              if (!nip || !nama || !username || !email) {
+                return { ok: false, summary, error: "nip, nama_lengkap, username, dan email wajib diisi" };
+              }
+              return {
+                ok: true,
+                summary,
+                payload: {
+                  nip,
+                  nama_lengkap: nama,
+                  username,
+                  email,
+                  password: raw.password || "admin123",
+                  no_telepon: raw.no_telepon || "",
+                },
+              };
+            }}
+            submitRow={async (payload) => {
+              const res = await fetch(`${API_URL}/api/kurikulum`, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+                },
+                body: JSON.stringify(payload),
+              });
+              if (!res.ok) {
+                const text = await res.text();
+                throw new Error(text || "Gagal menyimpan staf kurikulum");
+              }
+            }}
+            onCompleted={(count) => {
+              setMessage(`${count} data staf kurikulum berhasil diimpor`);
+              setTimeout(() => setMessage(""), 3500);
+              loadData();
+            }}
+          />
+          <button
+            onClick={openCreate}
+            className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm cursor-pointer"
+          >
+            <span>+</span> Tambah Kurikulum
+          </button>
+        </div>
       </div>
 
       {message && (
@@ -149,7 +220,7 @@ export default function KurikulumPage() {
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-line">
+      <div className="overflow-x-auto custom-scrollbar rounded-lg border border-line">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
             <tr className="bg-app border-b border-line text-ink-muted uppercase text-xs">
@@ -324,6 +395,16 @@ export default function KurikulumPage() {
           </form>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={deleteId !== null}
+        title="Hapus Staf Kurikulum"
+        message="Apakah Anda yakin ingin menghapus staf kurikulum ini beserta akunnya?"
+        confirmLabel="Ya, Hapus"
+        isLoading={isDeleting}
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setDeleteId(null)}
+      />
     </div>
   );
 }

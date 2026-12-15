@@ -3,11 +3,23 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import {
+  Award,
+  BookOpen,
+  GraduationCap,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  School,
+  Search,
+  User,
+} from "lucide-react";
 
 export default function KurikulumLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<any>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -50,12 +62,12 @@ export default function KurikulumLayout({ children }: { children: React.ReactNod
     }`;
 
   const navLinks = [
-    { href: "/kurikulum/dashboard", label: "Dashboard Monitoring", icon: "📊" },
-    { href: "/kurikulum/akademik", label: "Data Akademik (Kelas & Jurusan)", icon: "🏫" },
-    { href: "/kurikulum/pengampu", label: "Mapel & Guru Pengampu", icon: "📚" },
-    { href: "/kurikulum/monitoring", label: "Monitoring Pembelajaran", icon: "🔍" },
-    { href: "/kurikulum/nilai", label: "Rekap Nilai Siswa", icon: "🎯" },
-    { href: "/kurikulum/profil", label: "Profil Akun", icon: "👤" },
+    { href: "/kurikulum/dashboard", label: "Dashboard Monitoring", icon: LayoutDashboard },
+    { href: "/kurikulum/akademik", label: "Data Akademik (Kelas & Jurusan)", icon: School },
+    { href: "/kurikulum/pengampu", label: "Mapel & Guru Pengampu", icon: BookOpen },
+    { href: "/kurikulum/monitoring", label: "Monitoring Pembelajaran", icon: Search },
+    { href: "/kurikulum/nilai", label: "Rekap Nilai Siswa", icon: Award },
+    { href: "/kurikulum/profil", label: "Profil Akun", icon: User },
   ];
 
   const currentTitle =
@@ -64,10 +76,14 @@ export default function KurikulumLayout({ children }: { children: React.ReactNod
   return (
     <div className="flex h-screen overflow-hidden bg-app">
       {/* Sidebar Kurikulum */}
-      <aside className="w-[270px] bg-surface border-r border-line shadow-xs flex flex-col z-10 shrink-0">
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 w-[270px] bg-surface border-r border-line shadow-xs flex flex-col shrink-0 transition-transform duration-200 lg:static lg:translate-x-0 ${
+          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
         <div className="flex h-16 items-center px-6 border-b border-line-subtle gap-3">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary font-bold text-sm shadow-xs">
-            🎓
+          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-xs">
+            <GraduationCap className="h-4 w-4" />
           </div>
           <div>
             <h1 className="text-base font-bold text-primary-text tracking-wide leading-none">EDU CLASS</h1>
@@ -75,18 +91,26 @@ export default function KurikulumLayout({ children }: { children: React.ReactNod
           </div>
         </div>
 
-        <div className="p-4 flex-1 overflow-y-auto space-y-6">
+        <div className="p-4 flex-1 overflow-y-auto custom-scrollbar space-y-6">
           <div>
             <h3 className="text-ink-subtle text-[11px] font-bold uppercase tracking-wider mb-2 px-3">
               Pengawasan Akademik
             </h3>
             <div className="space-y-1">
-              {navLinks.map((link) => (
-                <Link key={link.href} href={link.href} className={navItemClass(isActive(link.href))}>
-                  <span className="text-lg">{link.icon}</span>
-                  <span className="truncate">{link.label}</span>
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={navItemClass(isActive(link.href))}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span className="truncate">{link.label}</span>
+                  </Link>
+                );
+              })}
             </div>
           </div>
 
@@ -111,27 +135,46 @@ export default function KurikulumLayout({ children }: { children: React.ReactNod
           </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 rounded-lg border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger hover:bg-danger-soft transition"
+            className="w-full flex items-center justify-center gap-2 rounded-lg border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger hover:bg-danger-soft transition cursor-pointer"
           >
-            Logout Keluar
+            <LogOut className="h-3.5 w-3.5" />
+            <span>Logout Keluar</span>
           </button>
         </div>
       </aside>
 
+      {/* Mobile Backdrop */}
+      {mobileMenuOpen && (
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-30 bg-overlay/70 backdrop-blur-xs lg:hidden"
+        />
+      )}
+
       {/* Main Content Area */}
-      <div className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex h-16 items-center justify-between border-b border-line bg-surface px-8 shadow-xs shrink-0">
-          <div>
-            <h2 className="text-base font-bold text-primary-text capitalize">
-              {currentTitle}
-            </h2>
+      <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
+        <header className="flex h-16 items-center justify-between border-b border-line bg-surface px-4 sm:px-8 shadow-xs shrink-0">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle Menu"
+              className="lg:hidden rounded-xl p-2 text-ink-muted hover:bg-surface-muted hover:text-ink-strong transition cursor-pointer"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <div>
+              <h2 className="text-base font-bold text-primary-text capitalize">
+                {currentTitle}
+              </h2>
+            </div>
           </div>
-          <div className="flex items-center gap-2 text-xs text-ink-muted bg-surface-muted px-3 py-1.5 rounded-full font-medium">
+          <div className="hidden sm:flex items-center gap-2 text-xs text-ink-muted bg-surface-muted px-3 py-1.5 rounded-full font-medium">
             <span className="w-2 h-2 rounded-full bg-success-bright inline-block animate-pulse"></span>
             Semester Aktif: 2025/2026 Ganjil
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto p-6 md:p-8">{children}</main>
+        <main className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 md:p-8">{children}</main>
       </div>
     </div>
   );

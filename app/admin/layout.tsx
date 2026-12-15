@@ -3,6 +3,20 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import {
+  BookOpen,
+  Building2,
+  ChevronDown,
+  ClipboardList,
+  GraduationCap,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  School,
+  ShieldCheck,
+  User,
+  Users,
+} from "lucide-react";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -13,6 +27,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     pathname.startsWith("/admin/kelas") ||
     pathname.startsWith("/admin/mata-pelajaran")
   );
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -77,10 +92,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="flex h-screen overflow-hidden bg-app text-ink">
       {/* Sidebar Admin */}
-      <aside className="w-[260px] bg-surface border-r border-line shadow-xs flex flex-col z-10 shrink-0">
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 w-[260px] bg-surface border-r border-line shadow-xs flex flex-col shrink-0 transition-transform duration-200 lg:static lg:translate-x-0 ${
+          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
         <div className="flex h-16 items-center px-6 border-b border-line-subtle gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-on-primary font-black text-lg shadow-xs">
-            🎓
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-on-primary shadow-xs">
+            <GraduationCap className="h-5 w-5" />
           </div>
           <div>
             <h1 className="text-base font-extrabold text-primary-text tracking-wider leading-none">EDU CLASS</h1>
@@ -88,11 +107,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         </div>
 
-        <div className="p-4 flex-1 overflow-y-auto space-y-5">
+        <div className="p-4 flex-1 overflow-y-auto custom-scrollbar space-y-5">
           {/* Dashboard */}
           <div>
-            <Link href="/admin/dashboard" className={navItemClass(isActive("/admin/dashboard"))}>
-              <span className="text-base">📊</span>
+            <Link
+              href="/admin/dashboard"
+              onClick={() => setMobileMenuOpen(false)}
+              className={navItemClass(isActive("/admin/dashboard"))}
+            >
+              <LayoutDashboard className="h-4 w-4 shrink-0" />
               <span>Dashboard</span>
             </Link>
           </div>
@@ -103,12 +126,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               Manajemen Pengguna
             </h3>
             <div className="space-y-1">
-              <Link href="/admin/siswa" className={navItemClass(isActive("/admin/siswa"))}>
-                <span className="text-base">👨‍🎓</span>
+              <Link
+                href="/admin/siswa"
+                onClick={() => setMobileMenuOpen(false)}
+                className={navItemClass(isActive("/admin/siswa"))}
+              >
+                <Users className="h-4 w-4 shrink-0" />
                 <span>Data Siswa</span>
               </Link>
-              <Link href="/admin/guru" className={navItemClass(isActive("/admin/guru"))}>
-                <span className="text-base">👨‍🏫</span>
+              <Link
+                href="/admin/guru"
+                onClick={() => setMobileMenuOpen(false)}
+                className={navItemClass(isActive("/admin/guru"))}
+              >
+                <GraduationCap className="h-4 w-4 shrink-0" />
                 <span>Data Guru</span>
               </Link>
             </div>
@@ -122,33 +153,43 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <div className="space-y-1">
               <button
                 onClick={() => setIsDataAkademikOpen(!isDataAkademikOpen)}
-                className={`flex items-center justify-between w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition ${
+                className={`flex items-center justify-between w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
                   (isActive("/admin/jurusan") || isActive("/admin/kelas") || isActive("/admin/mata-pelajaran")) && !isDataAkademikOpen
                     ? "bg-primary text-on-primary shadow-sm"
                     : "text-ink-body hover:bg-surface-muted"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-base">🏫</span>
+                  <School className="h-4 w-4 shrink-0" />
                   <span>Struktur &amp; Mapel</span>
                 </div>
-                <span className={`text-[10px] transition-transform ${isDataAkademikOpen ? "rotate-180" : ""}`}>
-                  ▼
-                </span>
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isDataAkademikOpen ? "rotate-180" : ""}`} />
               </button>
 
               {isDataAkademikOpen && (
                 <div className="mt-1 pl-3 space-y-1 border-l-2 border-line-subtle ml-4">
-                  <Link href="/admin/jurusan" className={subNavItemClass(isActive("/admin/jurusan"))}>
-                    <span>🏢</span>
+                  <Link
+                    href="/admin/jurusan"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={subNavItemClass(isActive("/admin/jurusan"))}
+                  >
+                    <Building2 className="h-3.5 w-3.5 shrink-0" />
                     <span>Jurusan</span>
                   </Link>
-                  <Link href="/admin/kelas" className={subNavItemClass(isActive("/admin/kelas"))}>
-                    <span>🏫</span>
+                  <Link
+                    href="/admin/kelas"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={subNavItemClass(isActive("/admin/kelas"))}
+                  >
+                    <School className="h-3.5 w-3.5 shrink-0" />
                     <span>Kelas Rombel</span>
                   </Link>
-                  <Link href="/admin/mata-pelajaran" className={subNavItemClass(isActive("/admin/mata-pelajaran"))}>
-                    <span>📚</span>
+                  <Link
+                    href="/admin/mata-pelajaran"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={subNavItemClass(isActive("/admin/mata-pelajaran"))}
+                  >
+                    <BookOpen className="h-3.5 w-3.5 shrink-0" />
                     <span>Mata Pelajaran</span>
                   </Link>
                 </div>
@@ -162,12 +203,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               Pimpinan &amp; Staf
             </h3>
             <div className="space-y-1">
-              <Link href="/admin/kurikulum" className={navItemClass(isActive("/admin/kurikulum"))}>
-                <span className="text-base">📋</span>
+              <Link
+                href="/admin/kurikulum"
+                onClick={() => setMobileMenuOpen(false)}
+                className={navItemClass(isActive("/admin/kurikulum"))}
+              >
+                <ClipboardList className="h-4 w-4 shrink-0" />
                 <span>Tim Kurikulum</span>
               </Link>
-              <Link href="/admin/kepala-sekolah" className={navItemClass(isActive("/admin/kepala-sekolah"))}>
-                <span className="text-base">👔</span>
+              <Link
+                href="/admin/kepala-sekolah"
+                onClick={() => setMobileMenuOpen(false)}
+                className={navItemClass(isActive("/admin/kepala-sekolah"))}
+              >
+                <ShieldCheck className="h-4 w-4 shrink-0" />
                 <span>Kepala Sekolah</span>
               </Link>
             </div>
@@ -179,8 +228,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               Akun Saya
             </h3>
             <div className="space-y-1">
-              <Link href="/admin/profil" className={navItemClass(isActive("/admin/profil"))}>
-                <span className="text-base">👤</span>
+              <Link
+                href="/admin/profil"
+                onClick={() => setMobileMenuOpen(false)}
+                className={navItemClass(isActive("/admin/profil"))}
+              >
+                <User className="h-4 w-4 shrink-0" />
                 <span>Profil Saya</span>
               </Link>
             </div>
@@ -200,29 +253,48 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 rounded-xl border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger hover:bg-danger-soft transition"
+            className="w-full flex items-center justify-center gap-2 rounded-xl border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger hover:bg-danger-soft transition cursor-pointer"
           >
-            Logout Keluar
+            <LogOut className="h-3.5 w-3.5" />
+            <span>Logout Keluar</span>
           </button>
         </div>
       </aside>
 
+      {/* Mobile Backdrop */}
+      {mobileMenuOpen && (
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-30 bg-overlay/70 backdrop-blur-xs lg:hidden"
+        />
+      )}
+
       {/* Main Content Area */}
-      <div className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex h-16 items-center justify-between border-b border-line bg-surface/95 px-8 shadow-xs shrink-0 backdrop-blur-md">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-ink-subtle">Edu Class / Admin</p>
-            <h2 className="text-base font-bold text-primary-text capitalize leading-tight">
-              {getPageTitle()}
-            </h2>
+      <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
+        <header className="flex h-16 items-center justify-between border-b border-line bg-surface/95 px-4 sm:px-8 shadow-xs shrink-0 backdrop-blur-md">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle Menu"
+              className="lg:hidden rounded-xl p-2 text-ink-muted hover:bg-surface-muted hover:text-ink-strong transition cursor-pointer"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-ink-subtle">Edu Class / Admin</p>
+              <h2 className="text-base font-bold text-primary-text capitalize leading-tight">
+                {getPageTitle()}
+              </h2>
+            </div>
           </div>
-          <div className="flex items-center gap-2 text-xs text-ink-secondary bg-surface-muted px-3 py-1.5 rounded-full font-medium">
+          <div className="hidden sm:flex items-center gap-2 text-xs text-ink-secondary bg-surface-muted px-3 py-1.5 rounded-full font-medium">
             <span className="w-2 h-2 rounded-full bg-success-bright inline-block animate-pulse"></span>
             Semester Aktif: 2025/2026 Ganjil
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-6 md:p-8">{children}</main>
+        <main className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 md:p-8">{children}</main>
       </div>
     </div>
   );

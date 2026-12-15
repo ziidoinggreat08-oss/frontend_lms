@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { ExcelImportToolbar } from "@/components/admin/ExcelImportToolbar";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
@@ -29,6 +31,8 @@ export default function KepalaSekolahPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const loadData = async () => {
     try {
@@ -112,19 +116,28 @@ export default function KepalaSekolahPage() {
     }
   };
 
-  const remove = async (id: number) => {
-    if (!confirm("Apakah Anda yakin ingin menghapus data kepala sekolah beserta akunnya?")) return;
+  const remove = (id: number) => {
+    setDeleteId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (deleteId === null) return;
     try {
-      const res = await fetch(`${API_URL}/api/kepala-sekolah/${id}`, {
+      setIsDeleting(true);
+      const res = await fetch(`${API_URL}/api/kepala-sekolah/${deleteId}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` },
       });
       if (!res.ok) throw new Error("Gagal menghapus data");
       setMessage("Data kepala sekolah berhasil dihapus");
       setTimeout(() => setMessage(""), 3500);
+      setDeleteId(null);
       loadData();
     } catch (e: any) {
-      alert(e.message || "Gagal menghapus kepala sekolah");
+      setError(e.message || "Gagal menghapus kepala sekolah");
+      setDeleteId(null);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -135,12 +148,70 @@ export default function KepalaSekolahPage() {
           <h1 className="text-2xl font-bold text-ink-strong">Manajemen Kepala Sekolah</h1>
           <p className="text-xs text-ink-muted mt-1">Kelola data pimpinan sekolah dan akun akses sistem</p>
         </div>
-        <button
-          onClick={openCreate}
-          className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm"
-        >
-          <span>+</span> Tambah Kepala Sekolah
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <ExcelImportToolbar
+            entityLabel="Kepala Sekolah"
+            templateConfig={{
+              fileName: "template_import_kepala_sekolah.xlsx",
+              sheetName: "KepalaSekolah",
+              columns: [
+                { key: "nip", label: "NIP", required: true, description: "Nomor Induk Pegawai (unik)", example: "197501012000011001" },
+                { key: "nama_lengkap", label: "Nama Lengkap", required: true, description: "Nama lengkap kepala sekolah", example: "Drs. H. Mulyadi, M.M." },
+                { key: "username", label: "Username", required: true, description: "Username login (unik)", example: "mulyadi.kepsek" },
+                { key: "email", label: "Email", required: true, description: "Email aktif (unik)", example: "kepsek@sekolah.sch.id" },
+                { key: "password", label: "Password", description: "Kosongkan untuk default admin123", example: "admin123" },
+                { key: "no_telepon", label: "No Telepon", description: "Nomor HP aktif", example: "081312345678" },
+              ],
+            }}
+            mapAndValidateRow={(raw) => {
+              const nip = raw.nip || "";
+              const nama = raw.nama_lengkap || "";
+              const username = raw.username || "";
+              const email = raw.email || "";
+              const summary = `${nama || "(Tanpa Nama)"} (${nip || "-"})`;
+              if (!nip || !nama || !username || !email) {
+                return { ok: false, summary, error: "nip, nama_lengkap, username, dan email wajib diisi" };
+              }
+              return {
+                ok: true,
+                summary,
+                payload: {
+                  nip,
+                  nama_lengkap: nama,
+                  username,
+                  email,
+                  password: raw.password || "admin123",
+                  no_telepon: raw.no_telepon || "",
+                },
+              };
+            }}
+            submitRow={async (payload) => {
+              const res = await fetch(`${API_URL}/api/kepala-sekolah`, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+                },
+                body: JSON.stringify(payload),
+              });
+              if (!res.ok) {
+                const text = await res.text();
+                throw new Error(text || "Gagal menyimpan kepala sekolah");
+              }
+            }}
+            onCompleted={(count) => {
+              setMessage(`${count} data kepala sekolah berhasil diimpor`);
+              setTimeout(() => setMessage(""), 3500);
+              loadData();
+            }}
+          />
+          <button
+            onClick={openCreate}
+            className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm cursor-pointer"
+          >
+            <span>+</span> Tambah Kepala Sekolah
+          </button>
+        </div>
       </div>
 
       {message && (
@@ -149,7 +220,7 @@ export default function KepalaSekolahPage() {
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-line">
+      <div className="overflow-x-auto custom-scrollbar rounded-lg border border-line">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
             <tr className="bg-app border-b border-line text-ink-muted uppercase text-xs">
@@ -324,6 +395,16 @@ export default function KepalaSekolahPage() {
           </form>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={deleteId !== null}
+        title="Hapus Data Kepala Sekolah"
+        message="Apakah Anda yakin ingin menghapus data kepala sekolah beserta akunnya?"
+        confirmLabel="Ya, Hapus"
+        isLoading={isDeleting}
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setDeleteId(null)}
+      />
     </div>
   );
 }

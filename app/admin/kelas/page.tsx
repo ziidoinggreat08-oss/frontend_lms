@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { ExcelImportToolbar } from "@/components/admin/ExcelImportToolbar";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
@@ -56,6 +58,8 @@ export default function KelasPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [deleteTarget, setDeleteTarget] = useState<{ id: number; namaKelas: string } | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const loadData = async () => {
     try {
@@ -306,10 +310,15 @@ export default function KelasPage() {
     }
   };
 
-  const remove = async (id: number, namaKelas: string) => {
-    if (!confirm(`Apakah Anda yakin ingin menghapus rombel kelas "${namaKelas}"?`)) return;
+  const remove = (id: number, namaKelas: string) => {
+    setDeleteTarget({ id, namaKelas });
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
     try {
-      const res = await fetch(`${API_URL}/api/kelas/${id}`, {
+      setIsDeleting(true);
+      const res = await fetch(`${API_URL}/api/kelas/${deleteTarget.id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` },
       });
@@ -317,11 +326,15 @@ export default function KelasPage() {
         const errText = await res.text();
         throw new Error(errText || "Gagal menghapus data kelas");
       }
-      setMessage(`Kelas ${namaKelas} berhasil dihapus`);
+      setMessage(`Kelas ${deleteTarget.namaKelas} berhasil dihapus`);
       setTimeout(() => setMessage(""), 3500);
+      setDeleteTarget(null);
       loadData();
     } catch (e: any) {
-      alert(e.message || "Gagal menghapus kelas");
+      setError(e.message || "Gagal menghapus kelas");
+      setDeleteTarget(null);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -406,7 +419,89 @@ export default function KelasPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <ExcelImportToolbar
+            entityLabel="Kelas"
+            templateConfig={{
+              fileName: "template_import_kelas.xlsx",
+              sheetName: "Kelas",
+              columns: [
+                { key: "nama_kelas", label: "Nama Kelas", required: true, description: "Nama rombel lengkap (unik)", example: "X RPL 1" },
+                { key: "tingkat", label: "Tingkat", required: true, description: "X, XI, atau XII", example: "X" },
+                { key: "kode_jurusan", label: "Kode Jurusan", required: true, description: "Kode atau nama jurusan terdaftar", example: jurusanList[0]?.kode_jurusan || "RPL" },
+                { key: "wali_kelas", label: "Wali Kelas", description: "Opsional: nama lengkap guru wali kelas", example: guruList[0]?.nama_lengkap || "" },
+                { key: "tahun_ajaran_id", label: "ID Tahun Ajaran", description: "Opsional (default: 1)", example: "1" },
+              ],
+              referenceNotes: [
+                { title: "Kode Jurusan", values: jurusanList.map((j) => `${j.kode_jurusan} (${j.nama_jurusan})`) },
+                { title: "Nama Guru", values: guruList.map((g) => g.nama_lengkap) },
+              ],
+            }}
+            mapAndValidateRow={(raw) => {
+              const namaKelas = raw.nama_kelas || "";
+              const tingkat = (raw.tingkat || "").toUpperCase();
+              const jurInput = (raw.kode_jurusan || raw.jurusan || "").toLowerCase();
+              const summary = `${namaKelas || "(Tanpa Nama)"} (${tingkat || "-"})`;
+
+              if (!namaKelas) {
+                return { ok: false, summary, error: "nama_kelas wajib diisi" };
+              }
+              if (tingkat !== "X" && tingkat !== "XI" && tingkat !== "XII") {
+                return { ok: false, summary, error: "tingkat wajib X, XI, atau XII" };
+              }
+
+              const matchedJur = jurusanList.find(
+                (j) =>
+                  j.kode_jurusan.toLowerCase() === jurInput ||
+                  j.nama_jurusan.toLowerCase() === jurInput
+              );
+              if (!matchedJur) {
+                return { ok: false, summary, error: `Jurusan "${raw.kode_jurusan || ""}" tidak ditemukan` };
+              }
+
+              let waliId: number | null = null;
+              if (raw.wali_kelas) {
+                const guruMatch = guruList.find(
+                  (g) => g.nama_lengkap.toLowerCase() === raw.wali_kelas.toLowerCase()
+                );
+                if (!guruMatch) {
+                  return { ok: false, summary, error: `Guru wali kelas "${raw.wali_kelas}" tidak ditemukan` };
+                }
+                waliId = guruMatch.id;
+              }
+
+              return {
+                ok: true,
+                summary,
+                payload: {
+                  nama_kelas: namaKelas,
+                  tingkat: tingkat as "X" | "XI" | "XII",
+                  jurusan_id: matchedJur.id,
+                  tahun_ajaran_id: Number(raw.tahun_ajaran_id || 1) || 1,
+                  wali_kelas_id: waliId,
+                },
+              };
+            }}
+            submitRow={async (payload) => {
+              const res = await fetch(`${API_URL}/api/kelas`, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+                },
+                body: JSON.stringify(payload),
+              });
+              if (!res.ok) {
+                const text = await res.text();
+                throw new Error(text || "Gagal menyimpan kelas");
+              }
+            }}
+            onCompleted={(count) => {
+              setMessage(`${count} rombel kelas berhasil diimpor`);
+              setTimeout(() => setMessage(""), 3500);
+              loadData();
+            }}
+          />
           <button
             onClick={() => openCreate()}
             className="bg-primary hover:bg-primary-hover text-on-primary px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 shadow-sm shadow-primary-soft-strong/10 active:scale-95 cursor-pointer"
@@ -1024,6 +1119,16 @@ export default function KelasPage() {
           </form>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={deleteTarget !== null}
+        title="Hapus Rombel Kelas"
+        message={`Apakah Anda yakin ingin menghapus rombel kelas "${deleteTarget?.namaKelas || ""}"?`}
+        confirmLabel="Ya, Hapus"
+        isLoading={isDeleting}
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

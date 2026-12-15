@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { ExcelImportToolbar } from "@/components/admin/ExcelImportToolbar";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
@@ -19,6 +21,8 @@ export default function JurusanPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const loadData = async () => {
     try {
@@ -87,19 +91,28 @@ export default function JurusanPage() {
     }
   };
 
-  const remove = async (id: number) => {
-    if (!confirm("Apakah Anda yakin ingin menghapus jurusan ini?")) return;
+  const remove = (id: number) => {
+    setDeleteId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (deleteId === null) return;
     try {
-      const res = await fetch(`${API_URL}/api/jurusan/${id}`, {
+      setIsDeleting(true);
+      const res = await fetch(`${API_URL}/api/jurusan/${deleteId}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` }
       });
       if (!res.ok) throw new Error("Gagal menghapus data");
       setMessage("Jurusan berhasil dihapus");
       setTimeout(() => setMessage(""), 3500);
+      setDeleteId(null);
       loadData();
     } catch (e: any) {
-      alert(e.message || "Gagal menghapus jurusan");
+      setError(e.message || "Gagal menghapus jurusan");
+      setDeleteId(null);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -110,12 +123,62 @@ export default function JurusanPage() {
           <h1 className="text-2xl font-bold text-ink-strong">Manajemen Jurusan</h1>
           <p className="text-xs text-ink-muted mt-1">Kelola data program & kompetensi keahlian</p>
         </div>
-        <button
-          onClick={openCreate}
-          className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm"
-        >
-          <span>+</span> Tambah Jurusan
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <ExcelImportToolbar
+            entityLabel="Jurusan"
+            templateConfig={{
+              fileName: "template_import_jurusan.xlsx",
+              sheetName: "Jurusan",
+              columns: [
+                { key: "kode_jurusan", label: "Kode Jurusan", required: true, description: "Singkatan kode jurusan (unik)", example: "RPL" },
+                { key: "nama_jurusan", label: "Nama Jurusan", required: true, description: "Nama lengkap program keahlian", example: "Rekayasa Perangkat Lunak" },
+                { key: "deskripsi", label: "Deskripsi", description: "Keterangan singkat kompetensi keahlian", example: "Fokus pada pengembangan perangkat lunak & web" },
+              ],
+            }}
+            mapAndValidateRow={(raw) => {
+              const kode = (raw.kode_jurusan || "").toUpperCase();
+              const nama = raw.nama_jurusan || "";
+              const summary = `${kode || "-"} - ${nama || "(Tanpa Nama)"}`;
+              if (!kode || !nama) {
+                return { ok: false, summary, error: "kode_jurusan dan nama_jurusan wajib diisi" };
+              }
+              return {
+                ok: true,
+                summary,
+                payload: {
+                  kode_jurusan: kode,
+                  nama_jurusan: nama,
+                  deskripsi: raw.deskripsi || "",
+                },
+              };
+            }}
+            submitRow={async (payload) => {
+              const res = await fetch(`${API_URL}/api/jurusan`, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+                },
+                body: JSON.stringify(payload),
+              });
+              if (!res.ok) {
+                const text = await res.text();
+                throw new Error(text || "Gagal menyimpan jurusan");
+              }
+            }}
+            onCompleted={(count) => {
+              setMessage(`${count} data jurusan berhasil diimpor`);
+              setTimeout(() => setMessage(""), 3500);
+              loadData();
+            }}
+          />
+          <button
+            onClick={openCreate}
+            className="bg-primary hover:bg-primary-hover text-on-primary px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm cursor-pointer"
+          >
+            <span>+</span> Tambah Jurusan
+          </button>
+        </div>
       </div>
 
       {message && (
@@ -124,7 +187,7 @@ export default function JurusanPage() {
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-line">
+      <div className="overflow-x-auto custom-scrollbar rounded-lg border border-line">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
             <tr className="bg-app border-b border-line text-ink-muted uppercase text-xs">
@@ -250,6 +313,16 @@ export default function JurusanPage() {
           </form>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={deleteId !== null}
+        title="Hapus Jurusan"
+        message="Apakah Anda yakin ingin menghapus jurusan ini?"
+        confirmLabel="Ya, Hapus"
+        isLoading={isDeleting}
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setDeleteId(null)}
+      />
     </div>
   );
 }
